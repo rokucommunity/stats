@@ -116,6 +116,14 @@
       "ratingCount": 17,
       "averageRating": 4.882,
       "source": "marketplace-api"
+    },
+    "2026-12-13": {
+      "installs": 62605,
+      "updateCount": 551354,
+      "downloadCount": 44907,
+      "ratingCount": 17,
+      "averageRating": 4.882,
+      "source": "marketplace-api"
     }
   }
 }
