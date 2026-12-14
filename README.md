@@ -1,4 +1,4 @@
-# stats-tracking
+# stats
 
 Download history for RokuCommunity's npm packages and VS Code extension, plus a small static site that charts it.
 

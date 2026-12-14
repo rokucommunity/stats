@@ -68,7 +68,7 @@ async function fetchWithBackoff(url) {
 function plainGet(url, redirects = 5) {
     return new Promise((resolve, reject) => {
         const client = url.startsWith('https:') ? https : http;
-        const req = client.get(url, { headers: { 'user-agent': 'rokucommunity-stats-tracking', 'accept-encoding': 'gzip' } }, res => {
+        const req = client.get(url, { headers: { 'user-agent': 'rokucommunity-stats', 'accept-encoding': 'gzip' } }, res => {
             if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirects > 0) {
                 res.resume();
                 resolve(plainGet(new URL(res.headers.location, url).toString(), redirects - 1));

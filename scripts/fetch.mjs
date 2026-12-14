@@ -92,7 +92,7 @@ async function updatePackage(name) {
 async function getJson(url, attempt = 1) {
     // npm rate-limits aggressively; spacing requests out avoids most 429s
     await new Promise(r => setTimeout(r, 500));
-    const res = await fetch(url, { headers: { 'user-agent': 'rokucommunity-stats-tracking' } });
+    const res = await fetch(url, { headers: { 'user-agent': 'rokucommunity-stats' } });
     if (res.ok) {
         return res.json();
     }

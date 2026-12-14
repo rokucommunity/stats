@@ -1,5 +1,5 @@
 {
-    "name": "stats-tracking",
+    "name": "stats",
     "private": true,
     "description": "Download stats tracking for RokuCommunity npm packages and VS Code extensions",
     "type": "module",

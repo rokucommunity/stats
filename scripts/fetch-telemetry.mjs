@@ -78,7 +78,7 @@ async function download() {
         return undefined;
     }
     const res = await fetch(SOURCE, {
-        headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github.raw+json', 'user-agent': 'rokucommunity-stats-tracking' }
+        headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github.raw+json', 'user-agent': 'rokucommunity-stats' }
     });
     if (!res.ok) {
         throw new Error(`${res.status} ${res.statusText} reading telemetry-archive's aggregates`);

@@ -48,7 +48,7 @@ async function getMarketplaceExtension(extensionId) {
         headers: {
             'content-type': 'application/json',
             accept: 'application/json;api-version=3.0-preview.1',
-            'user-agent': 'rokucommunity-stats-tracking'
+            'user-agent': 'rokucommunity-stats'
         },
         // filterType 7 = extension name; flags 1 = include versions, 256 = include statistics
         body: JSON.stringify({ filters: [{ criteria: [{ filterType: 7, value: extensionId }] }], flags: 1 | 256 })
@@ -65,7 +65,7 @@ async function getMarketplaceExtension(extensionId) {
  */
 async function getOpenVsxDownloads(extensionId) {
     const [namespace, name] = extensionId.split('.');
-    const res = await fetch(`https://open-vsx.org/api/${namespace}/${name}`, { headers: { 'user-agent': 'rokucommunity-stats-tracking' } });
+    const res = await fetch(`https://open-vsx.org/api/${namespace}/${name}`, { headers: { 'user-agent': 'rokucommunity-stats' } });
     if (res.status === 404) {
         return undefined;
     }
