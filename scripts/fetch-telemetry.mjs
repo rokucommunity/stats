@@ -15,7 +15,11 @@ import { root } from './vscode-common.mjs';
 const SOURCE = 'https://api.github.com/repos/rokucommunity/telemetry-archive/contents/aggregates/vscode-extension.json';
 const outFile = path.join(root, 'data', 'telemetry', 'vscode-extension.json');
 
-const COUNTS = ['activeMachines', 'activeMachines7d', 'activeMachines28d', 'debuggingMachines', 'startups', 'debugSessions', 'remoteControlToggles'];
+const COUNTS = [
+    'activeMachines', 'activeMachines7d', 'activeMachines28d',
+    'activeMachines30d', 'activeMachines90d', 'activeMachines182d', 'activeMachines365d', 'activeMachines730d', 'activeMachinesYtd', 'activeMachinesAllTime',
+    'debuggingMachines', 'startups', 'debugSessions', 'remoteControlToggles'
+];
 const BREAKDOWNS = ['editor', 'os', 'extensionVersion', 'country', 'rokuOs', 'debugConnection', 'resolution'];
 
 const fromIndex = process.argv.indexOf('--from');
@@ -32,7 +36,8 @@ const days = source.days.map(day => {
     }
     const out = { date: day.date };
     for (const key of COUNTS) {
-        out[key] = count(day[key], `${day.date} ${key}`, true);
+        // a field telemetry-archive doesn't produce yet comes through as null rather than failing the run
+        out[key] = count(day[key] ?? null, `${day.date} ${key}`, true);
     }
     for (const key of BREAKDOWNS) {
         out[key] = {};
