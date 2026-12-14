@@ -147,7 +147,7 @@
         </div>
         <div class="chart-wrap small"><canvas id="vscode-chart"></canvas></div>
         <p class="note" id="vscode-sparse" hidden>Only one point so far for downloads; this chart fills in as the nightly job runs.</p>
-        <p class="note">Downloads count first installs and updates together, the same way in both stores. Open VSX serves Cursor, Windsurf, VSCodium, etc. Both stores only publish running totals, so "per day" is the change between nightly snapshots, averaged over any missed days.</p>
+        <p class="note">All downloads of the extension (first installs and updates) from the VS Code Marketplace and Open VSX (Cursor, Windsurf, VSCodium, etc.) combined. Both stores only publish running totals, so "per day" is the change between nightly snapshots, averaged over any missed days.</p>
     </section>
 
     <section id="usage-section" hidden>
@@ -282,10 +282,11 @@
         ['npm downloads, all time', fmt(allTime), `since ${firstDay}`]
     ];
     // snapshot rows are [date, marketplace installs, source, marketplace updates, open vsx downloads] (see build-site.mjs)
+    // downloads = Marketplace first installs + updates (what Open VSX's single counter measures) + Open VSX downloads;
+    // only known from the first snapshot that has both stores
     const vscodePoints = ext => ext.snapshots.map(([date, installs, , updates, openVsx]) => ({
-        date, installs, openVsx,
-        // Marketplace downloads = first installs + updates, which is what Open VSX's single counter measures
-        marketplace: updates === null ? null : installs + updates
+        date, installs,
+        downloads: updates === null || openVsx === null ? null : installs + updates + openVsx
     }));
     const growth = (points, key) => {
         const known = points.filter(p => p[key] !== null);
@@ -297,14 +298,10 @@
     };
     for (const ext of S.vscode) {
         const points = vscodePoints(ext);
-        const market = points.filter(p => p.marketplace !== null).pop();
-        if (market) {
-            cards.push(['VS Code Marketplace downloads', `${fmt(market.marketplace)} <small>(${fmt(market.installs)} installs)</small>`,
-                `${growth(points, 'marketplace')}<br>installs + updates, from Microsoft's Marketplace`]);
-        }
-        const openVsx = points.filter(p => p.openVsx !== null).pop();
-        if (openVsx) {
-            cards.push(['Open VSX downloads', fmt(openVsx.openVsx), `${growth(points, 'openVsx')}<br>installs + updates; Cursor, Windsurf, VSCodium, etc.`]);
+        const latest = points.filter(p => p.downloads !== null).pop();
+        if (latest) {
+            cards.push(['VS Code extension downloads', `${fmt(latest.downloads)} <small>(${fmt(latest.installs)} installs)</small>`,
+                `${growth(points, 'downloads')}<br>installs + updates, Marketplace and Open VSX combined`]);
         }
     }
     const usageDays = S.telemetry?.days ?? [];
@@ -541,7 +538,7 @@
         $('vscode-section').hidden = false;
         const daily = $('vscode-view').value === 'daily';
         const points = vscodePoints(ext);
-        const trackingStart = points.find(p => p.marketplace !== null || p.openVsx !== null)?.date ?? points[0].date;
+        const trackingStart = points.find(p => p.downloads !== null)?.date ?? points[0].date;
         const inRange = points.filter(p => p.date >= trackingStart);
         const time = date => new Date(date + 'T00:00:00Z').getTime();
         // running totals as-is, or the change since the previous snapshot spread evenly over the days between them
@@ -554,10 +551,7 @@
             const data = series(key);
             return { label, key, data, borderColor: color, backgroundColor: color, pointRadius: data.length > 60 ? 0 : 3, pointHoverRadius: 5, borderWidth: 2, tension: 0, ...extra };
         };
-        const datasets = [
-            line('Marketplace downloads', 'marketplace', '#6c2bd9'),
-            line('Open VSX downloads', 'openVsx', '#f08c00')
-        ];
+        const datasets = [line('Downloads', 'downloads', '#6c2bd9')];
         $('vscode-sparse').hidden = datasets[0].data.length > 1;
         if (vscodeChart) vscodeChart.destroy();
         vscodeChart = new Chart($('vscode-chart'), {
@@ -577,7 +571,7 @@
                     y: { beginAtZero: daily, ticks: { callback: v => fmt(v) } }
                 },
                 plugins: {
-                    legend: { position: 'bottom' },
+                    legend: { display: false },
                     tooltip: {
                         callbacks: {
                             title: items => items[0].raw.p.date,
