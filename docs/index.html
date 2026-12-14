@@ -223,8 +223,8 @@
             <div class="stats-row" id="vscode-stats"></div>
         </div>
         <div class="card">
-            <h3>Marketplace downloads and installs</h3>
-            <p class="sub">Running totals. Downloads use the left axis and are dashed where estimated from install history and releases (before Dec 2026); unique installs use the right axis.</p>
+            <h3>Marketplace downloads</h3>
+            <p class="sub">Running total. Dashed where estimated from install history and releases (before Dec 2026). Hover for installs.</p>
             <div class="chart"><canvas id="vscode-chart"></canvas></div>
         </div>
     </section>
@@ -624,33 +624,28 @@
             pointRadius: 0, pointHoverRadius: 4,
             segment: dashedUntil === undefined ? {} : { borderDash: ctx => ctx.p1DataIndex <= dashedUntil ? [5, 4] : undefined }
         });
-        const axis = (color, position, grid) => ({
-            position, beginAtZero: false, border: { display: false }, grid: { display: grid },
-            ticks: { color, callback: v => compact(v), maxTicksLimit: 6 }
-        });
         draw('vscode-chart', {
             data: {
                 labels,
                 datasets: [
-                    { label: 'Downloads (left axis)', yAxisID: 'y', ...lineOpts(BRAND, dl, estimatedUntil) },
-                    { label: 'Installs (right axis)', yAxisID: 'y1', ...lineOpts(GREEN, bs.map(b => installsOn(b.end))), fill: false }
+                    { label: 'Downloads', ...lineOpts(BRAND, dl, estimatedUntil) }
                 ]
             },
             options: baseOptions({
                 plugins: {
-                    legend: { display: true, position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
-                    tooltip: { padding: 10, usePointStyle: true, callbacks: {
+                    legend: { display: false },
+                    tooltip: { padding: 10, displayColors: false, callbacks: {
                         title: items => nice(bs[items[0].dataIndex].end),
                         label: item => {
-                            const est = item.datasetIndex === 0 && item.dataIndex < estimatedUntil;
-                            return `${item.dataset.label}: ${est ? '~' : ''}${fmt(item.raw)}${est ? ' (estimated)' : ''}`;
-                        }
+                            const est = item.dataIndex < estimatedUntil;
+                            return `Downloads: ${est ? '~' : ''}${fmt(item.raw)}${est ? ' (estimated)' : ''}`;
+                        },
+                        afterLabel: item => `Installs: ${fmt(installsOn(bs[item.dataIndex].end))}`
                     } }
                 },
                 scales: {
                     x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
-                    y: axis(BRAND, 'left', true),
-                    y1: axis(GREEN, 'right', false)
+                    y: { beginAtZero: false, border: { display: false }, ticks: { callback: v => compact(v), maxTicksLimit: 6 } }
                 }
             })
         }, eventMarks(bs));
