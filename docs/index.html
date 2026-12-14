@@ -537,8 +537,9 @@
             // the label and strip carry each source's color; every sparkline stays brand purple
             { label: 'npm downloads', color: C.npm, period, value: compact(npmNow), delta: r.prev ? `${pill(pct(npmNow, npmPrev))} vs previous ${r.len} days` : `across ${pkgs.length} packages`, spark: spark(npmBy) },
             { label: 'VS Code extension downloads', color: C.vscode, period, value: vsNow === null ? '–' : compact(vsNow), delta: r.prev && vsPrev ? `${pill(pct(vsNow, vsPrev))} vs previous ${r.len} days` : 'Marketplace, installs + updates', spark: spark(vsBy) },
-            { label: 'Unique developers', color: C.dev, period: tPeriod, value: uniqueNow === null ? '–' : fmt(uniqueNow), delta: uniquePrev ? `${pill(pct(uniqueNow, uniquePrev))} vs previous ${r.len} days` : uniqueMissing ?? 'using the VS Code extension', spark: spark(weeklyUnique) },
-            { label: 'Debug sessions', color: C.dev, period: tPeriod, value: tNow.length ? compact(sessions) : '–', delta: tNow.length ? tDelta(sessions, tPrev && sum(tPrev, 'debugSessions'), 'launched from VS Code onto a Roku') : 'telemetry starts Sep 2026', spark: spark(weekly(tNow, 'debugSessions')) }
+            { label: 'Debug sessions', color: C.dev, period: tPeriod, value: tNow.length ? compact(sessions) : '–', delta: tNow.length ? tDelta(sessions, tPrev && sum(tPrev, 'debugSessions'), 'launched from VS Code onto a Roku') : 'telemetry starts Sep 2026', spark: spark(weekly(tNow, 'debugSessions')) },
+            // telemetry only sees the VS Code extension, so the label says so outright (npm users aren't in it)
+            { label: 'VS Code extension users', color: C.dev, period: tPeriod, value: uniqueNow === null ? '–' : fmt(uniqueNow), delta: uniquePrev ? `${pill(pct(uniqueNow, uniquePrev))} vs previous ${r.len} days` : uniqueMissing ?? 'unique developers in the extension', spark: spark(weeklyUnique) }
         ].map(card).join('');
     }
     const weekly = (days, key) => {
@@ -565,8 +566,8 @@
             data: {
                 labels: bs.map(b => bucketLabel(b, iv)),
                 datasets: [
-                    { type: 'line', label: 'Trend', data: trend, borderColor: '#e5dbff', borderWidth: 2.5, pointRadius: 0, tension: .35, order: 0 },
-                    { type: 'bar', label: 'Downloads', data: values, backgroundColor: soft(BRAND, .45), hoverBackgroundColor: soft(BRAND, .75), borderRadius: 3, order: 1 }
+                    { type: 'line', label: 'Trend', data: trend, borderColor: '#ffdeeb', borderWidth: 2.5, pointRadius: 0, tension: .35, order: 0 },
+                    { type: 'bar', label: 'Downloads', data: values, backgroundColor: soft(C.npm, .5), hoverBackgroundColor: soft(C.npm, .8), borderRadius: 3, order: 1 }
                 ]
             },
             options: baseOptions({
@@ -585,7 +586,7 @@
         const rows = pkgs.map(p => {
             const value = npmSum(p.series, r.from, r.to);
             const prev = r.prev ? npmSum(p.series, r.prev.from, r.prev.to) : null;
-            return { name: p.name, value, growth: prev ? pct(value, prev) : null, href: `https://www.npmjs.com/package/${p.name}` };
+            return { name: p.name, value, growth: prev ? pct(value, prev) : null, href: `https://www.npmjs.com/package/${p.name}`, color: C.npm };
         }).filter(x => x.value > 0).sort((a, b) => b.value - a.value);
         barList($('top-packages'), rows, { showGrowth: !!r.prev, limit: showAllPackages ? rows.length : 8 });
         $('more-packages').hidden = rows.length <= 8;
