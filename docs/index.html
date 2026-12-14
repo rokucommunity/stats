@@ -160,13 +160,13 @@
         </nav>
         <label class="range"><span>Showing</span>
             <select id="range">
-                <option value="all">All time</option>
-                <option value="730">Last 2 years</option>
-                <option value="365" selected>Last 12 months</option>
-                <option value="ytd">Year to date</option>
-                <option value="182">Last 6 months</option>
-                <option value="90">Last 90 days</option>
                 <option value="30">Last 30 days</option>
+                <option value="90">Last 90 days</option>
+                <option value="182">Last 6 months</option>
+                <option value="ytd">Year to date</option>
+                <option value="365" selected>Last 12 months</option>
+                <option value="730">Last 2 years</option>
+                <option value="all">All time</option>
             </select>
         </label>
     </div>
@@ -726,7 +726,7 @@
     }
     // one range for the whole page: the top picker and the one in each section stay in step
     // an array, not an object: numeric object keys would be reordered ahead of "ytd"
-    const SHORT = [['all', 'ALL'], ['730', '2Y'], ['365', '1Y'], ['ytd', 'YTD'], ['182', '6M'], ['90', '3M'], ['30', '1M']];
+    const SHORT = [['30', '1M'], ['90', '3M'], ['182', '6M'], ['ytd', 'YTD'], ['365', '1Y'], ['730', '2Y'], ['all', 'ALL']];
     const segs = [...document.querySelectorAll('.seg')];
     segs.forEach(seg => {
         seg.setAttribute('role', 'group');
