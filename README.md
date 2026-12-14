@@ -6,10 +6,11 @@ A GitHub Action ([update.yml](.github/workflows/update.yml)) runs nightly, pulls
 
 ## Viewing the site
 
-Clone the repo and open `docs/index.html` in a browser (it works straight from disk). Or serve it:
+Clone the repo and open `docs/index.html` in a browser (it works straight from disk). For development, run the live-reload server, which reloads the page whenever anything in `docs/` changes (including a `npm run build`):
 
 ```sh
-npx http-server docs
+npm run dev               # http://localhost:5150, reachable from the local network
+npm run dev -- --port 5160
 ```
 
 ## Running it yourself
