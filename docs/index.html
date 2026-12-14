@@ -144,16 +144,10 @@
                     <option value="daily">Per day</option>
                 </select>
             </label>
-            <label>Range
-                <select id="vscode-range">
-                    <option value="tracking">Since tracking began</option>
-                    <option value="all">All time (installs from Wayback)</option>
-                </select>
-            </label>
         </div>
         <div class="chart-wrap small"><canvas id="vscode-chart"></canvas></div>
         <p class="note" id="vscode-sparse" hidden>Only one point so far for downloads; this chart fills in as the nightly job runs.</p>
-        <p class="note">Downloads count first installs and updates, which is the only number Open VSX (Cursor, Windsurf, VSCodium, etc.) publishes, so it's the like-for-like comparison. Marketplace installs, in parentheses, count unique installs only. Both stores only publish running totals, so "per day" is the change between nightly snapshots, averaged over any missed days. Marketplace installs before tracking began come from Wayback Machine captures of the extension page.</p>
+        <p class="note">Downloads count first installs and updates together, the same way in both stores. Open VSX serves Cursor, Windsurf, VSCodium, etc. Both stores only publish running totals, so "per day" is the change between nightly snapshots, averaged over any missed days.</p>
     </section>
 
     <section id="usage-section" hidden>
@@ -545,10 +539,10 @@
         const ext = S.vscode.find(e => e.snapshots.length > 0);
         if (!ext) return;
         $('vscode-section').hidden = false;
-        const daily = $('vscode-view').value === 'daily', allTime = $('vscode-range').value === 'all';
+        const daily = $('vscode-view').value === 'daily';
         const points = vscodePoints(ext);
         const trackingStart = points.find(p => p.marketplace !== null || p.openVsx !== null)?.date ?? points[0].date;
-        const inRange = points.filter(p => allTime || p.date >= trackingStart);
+        const inRange = points.filter(p => p.date >= trackingStart);
         const time = date => new Date(date + 'T00:00:00Z').getTime();
         // running totals as-is, or the change since the previous snapshot spread evenly over the days between them
         const series = key => {
@@ -562,8 +556,7 @@
         };
         const datasets = [
             line('Marketplace downloads', 'marketplace', '#6c2bd9'),
-            line('Open VSX downloads', 'openVsx', '#f08c00'),
-            line('Marketplace installs', 'installs', '#6c2bd9', { borderDash: [5, 4], borderWidth: 1.5, backgroundColor: '#fff' })
+            line('Open VSX downloads', 'openVsx', '#f08c00')
         ];
         $('vscode-sparse').hidden = datasets[0].data.length > 1;
         if (vscodeChart) vscodeChart.destroy();
@@ -579,9 +572,7 @@
                     x: {
                         type: 'linear',
                         // whole days only, so short ranges don't repeat a date
-                        ticks: allTime
-                            ? { callback: v => new Date(v).toISOString().slice(0, 7), maxTicksLimit: 12 }
-                            : { callback: v => new Date(v).toISOString().slice(0, 10), stepSize: 86400000 * Math.max(1, Math.ceil(daysBetween(trackingStart, points.at(-1).date) / 10)) }
+                        ticks: { callback: v => new Date(v).toISOString().slice(0, 10), stepSize: 86400000 * Math.max(1, Math.ceil(daysBetween(trackingStart, points.at(-1).date) / 10)) }
                     },
                     y: { beginAtZero: daily, ticks: { callback: v => fmt(v) } }
                 },
@@ -590,12 +581,7 @@
                     tooltip: {
                         callbacks: {
                             title: items => items[0].raw.p.date,
-                            label: item => {
-                                const { p } = item.raw;
-                                const value = `${item.dataset.label}: ${fmt(item.raw.y)}${daily ? ' per day' : ''}`;
-                                // the Marketplace total reads "downloads (installs)"
-                                return item.dataset.key === 'marketplace' && !daily ? `${value} (${fmt(p.installs)} installs)` : value;
-                            }
+                            label: item => `${item.dataset.label}: ${fmt(item.raw.y)}${daily ? ' per day' : ''}`
                         }
                     }
                 }
@@ -675,7 +661,7 @@
     }
 
     ['interval', 'scale', 'range', 'from', 'to', 'trend', 'yoy'].forEach(id => $(id).addEventListener('change', render));
-    ['vscode-view', 'vscode-range'].forEach(id => $(id).addEventListener('change', renderVscode));
+    ['vscode-view'].forEach(id => $(id).addEventListener('change', renderVscode));
     $('from').min = $('to').min = firstDay;
     $('from').max = $('to').max = lastDay;
     render();
