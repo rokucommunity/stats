@@ -48,13 +48,19 @@
         .topnav a { text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: 8px; font-weight: 500; }
         .topnav a:hover { color: var(--text); background: var(--raised); }
         .range { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--muted); }
-        .range select, .range-pick {
+        .range select {
             font: inherit; font-weight: 600; color: var(--text); padding: 7px 34px 7px 12px; border-radius: 10px;
             border: 1px solid var(--border); background: var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239b98ae' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
             appearance: none; cursor: pointer;
         }
-        .range select:focus, .range-pick:focus { outline: 2px solid var(--brand-soft); border-color: var(--brand); }
-        .range-pick { flex-shrink: 0; }
+        .range select:focus { outline: 2px solid var(--brand-soft); border-color: var(--brand); }
+        /* inline range buttons along the top of each chart */
+        .seg { display: flex; justify-content: space-between; gap: 2px; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
+        .seg button { flex: 1; background: none; border: 0; padding: 6px 0; border-radius: 8px; color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; cursor: pointer; }
+        .seg button:hover { color: var(--text); }
+        .seg button.on { background: var(--raised); color: var(--text); }
+        .seg.compact { border: 0; padding: 0; margin: 0; flex-shrink: 0; }
+        .seg.compact button { flex: none; padding: 6px 10px; }
         .head-tools { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
 
         main { max-width: 1200px; margin: 0 auto; padding: 28px 24px 64px; }
@@ -183,13 +189,13 @@
                         <div class="pkgs" id="pkgs"></div>
                     </div>
                 </details>
-                <select class="range-pick" aria-label="Date range"></select>
             </div>
         </div>
         <div class="grid two">
             <div class="card">
                 <h3 id="npm-chart-title"></h3>
                 <p class="sub">Bars are downloads per period; the line is the trend (rolling average).</p>
+                <div class="seg"></div>
                 <div class="chart tall"><canvas id="npm-chart"></canvas></div>
             </div>
             <div class="card">
@@ -207,9 +213,9 @@
                 <h2 class="dot" data-color="total" id="overview-title"></h2>
                 <p id="overview-sub"></p>
             </div>
-            <select class="range-pick" aria-label="Date range"></select>
         </div>
         <div class="card">
+            <div class="seg"></div>
             <div class="chart"><canvas id="overview-chart"></canvas></div>
         </div>
     </section>
@@ -220,7 +226,6 @@
                 <h2 class="dot" data-color="vscode">VS Code extension</h2>
                 <p>BrightScript Language, from the VS Code Marketplace and Open VSX (Cursor, Windsurf, VSCodium and other editors).</p>
             </div>
-            <select class="range-pick" aria-label="Date range"></select>
         </div>
         <div class="card" style="margin-bottom:14px">
             <div class="stats-row" id="vscode-stats"></div>
@@ -228,6 +233,7 @@
         <div class="card">
             <h3>Marketplace downloads</h3>
             <p class="sub">Running total. Dashed where estimated from install history and releases (before Dec 2026). Hover for installs.</p>
+            <div class="seg"></div>
             <div class="chart"><canvas id="vscode-chart"></canvas></div>
         </div>
     </section>
@@ -238,7 +244,7 @@
                 <h2 class="dot" data-color="dev">Developer activity</h2>
                 <p id="dev-sub"></p>
             </div>
-            <select class="range-pick" aria-label="Date range"></select>
+            <div class="seg compact"></div>
         </div>
         <div class="kpis dev" id="dev-kpis"></div>
         <div class="grid quads">
@@ -711,14 +717,29 @@
         renderDevelopers();
     }
     // one range for the whole page: the top picker and the one in each section stay in step
-    const pickers = [$('range'), ...document.querySelectorAll('.range-pick')];
-    pickers.slice(1).forEach(p => { p.innerHTML = $('range').innerHTML; p.value = $('range').value; });
-    pickers.forEach(p => p.addEventListener('change', () => {
-        pickers.forEach(o => { o.value = p.value; });
+    // an array, not an object: numeric object keys would be reordered ahead of "ytd"
+    const SHORT = [['30', '1M'], ['90', '3M'], ['182', '6M'], ['ytd', 'YTD'], ['365', '1Y'], ['730', '2Y'], ['all', 'ALL']];
+    const segs = [...document.querySelectorAll('.seg')];
+    segs.forEach(seg => {
+        seg.setAttribute('role', 'group');
+        seg.setAttribute('aria-label', 'Date range');
+        seg.innerHTML = SHORT.map(([v, label]) => {
+            const full = [...$('range').options].find(o => o.value === v).text;
+            return `<button type="button" data-v="${v}" title="${full}" aria-label="${full}">${label}</button>`;
+        }).join('');
+    });
+    const setRange = v => {
+        $('range').value = v;
+        segs.forEach(seg => seg.querySelectorAll('button').forEach(b => {
+            b.classList.toggle('on', b.dataset.v === v);
+            b.setAttribute('aria-pressed', b.dataset.v === v);
+        }));
         render();
-    }));
+    };
+    $('range').addEventListener('change', () => setRange($('range').value));
+    segs.forEach(seg => seg.addEventListener('click', e => { if (e.target.dataset.v) setRange(e.target.dataset.v); }));
     $('updated').innerHTML = `<b>Updated</b> ${new Date(S.generatedAt).toLocaleString()} by a nightly job; source on <a href="https://github.com/rokucommunity/stats-tracking">GitHub</a>.`;
-    render();
+    setRange($('range').value);
 })();
 </script>
 </body>
