@@ -657,7 +657,9 @@
         const days = tIn(r.from, r.to);
         $('dev-sub').textContent = days.length === 0
             ? 'Extension telemetry starts Sep 12, 2026; pick a longer range to see it.'
-            : `From the extension's anonymous telemetry, ${nice(days[0].date)} – ${nice(days.at(-1).date)}${r.from < tFirst ? ', when telemetry began' : ''}.`;
+            : r.from < tFirst
+                ? `From the extension's anonymous telemetry, which began ${nice(tFirst)}.`
+                : `From the extension's anonymous telemetry, ${nice(days[0].date)} – ${nice(days.at(-1).date)}.`;
         // one bar per whole week, counted back from the latest day: unique machines active in those 7 days
         const weeks = [];
         for (let i = days.length - 1; i >= 6; i -= 7) {
