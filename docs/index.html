@@ -144,14 +144,9 @@
                     <option value="tracking">Since tracking began</option>
                 </select>
             </label>
-            <label>Scale
-                <select id="vscode-scale">
-                    <option value="logarithmic">Log</option>
-                    <option value="linear">Linear</option>
-                </select>
-            </label>
         </div>
         <div class="chart-wrap small"><canvas id="vscode-chart"></canvas></div>
+        <div class="chart-wrap small" style="height:220px;margin-top:12px"><canvas id="vscode-installs-chart"></canvas></div>
         <p class="note" id="vscode-sparse" hidden>Only one point so far for downloads; this chart fills in as the nightly job runs.</p>
         <p class="note">Downloads count first installs and updates. Installs count unique installs only; Open VSX (Cursor, Windsurf, VSCodium, etc.) doesn't publish installs. Marketplace installs go back to 2018 through Wayback Machine captures of the extension page; neither store publishes download history, so real downloads start when tracking began (December 2026). The dashed line estimates Marketplace downloads before that: updates arrive in bursts after each release, so each of the extension's releases adds a fixed share of everyone who had installed it by then, with that share set so the estimate meets the first real count. It assumes nobody uninstalls, so treat it as the shape of the history rather than exact numbers. Both stores only publish running totals, so "per day" is the change between nightly snapshots, averaged over any missed days.</p>
     </section>
@@ -553,7 +548,7 @@
         });
     }
 
-    let vscodeChart;
+    let vscodeCharts = [];
     function renderVscode() {
         const ext = S.vscode.find(e => e.snapshots.length > 0);
         if (!ext) return;
@@ -573,53 +568,54 @@
             const data = series(key);
             return { label, key, data, borderColor: color, backgroundColor: color, pointRadius: data.length > 60 ? 0 : 3, pointHoverRadius: 5, borderWidth: 2, tension: 0, ...extra };
         };
-        const datasets = [
+        // downloads and installs differ ~10x, so they get a chart each (same time axis) instead of sharing one y axis
+        const downloads = [
             line('Marketplace downloads', 'marketplace', '#6c2bd9'),
-            line('Open VSX downloads', 'openVsx', '#f08c00'),
-            line('Marketplace installs', 'installs', '#2f9e44')
+            line('Open VSX downloads', 'openVsx', '#f08c00')
         ];
         const estimate = estimateMarketplaceDownloads(ext, points);
         if (estimate && allTime && !daily) {
-            datasets.splice(1, 0, {
+            downloads.splice(1, 0, {
                 label: 'Marketplace downloads (estimated)', key: 'estimate', estimated: true,
                 data: estimate.map(e => ({ x: time(e.date), y: e.downloads, p: e })),
                 borderColor: '#6c2bd9', backgroundColor: '#6c2bd9', borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 4, tension: 0
             });
         }
-        $('vscode-sparse').hidden = datasets[0].data.length > 1;
-        if (vscodeChart) vscodeChart.destroy();
-        vscodeChart = new Chart($('vscode-chart'), {
-            type: 'line',
-            data: { datasets },
-            options: {
-                animation: false,
-                maintainAspectRatio: false,
-                parsing: false,
-                interaction: { mode: 'x', intersect: false },
-                scales: {
-                    x: {
-                        type: 'linear',
-                        // whole days only, so short ranges don't repeat a date
-                        ticks: allTime
-                            ? { callback: v => new Date(v).toISOString().slice(0, 7), maxTicksLimit: 12 }
-                            : { callback: v => new Date(v).toISOString().slice(0, 10), stepSize: 86400000 * Math.max(1, Math.ceil(daysBetween(trackingStart, points.at(-1).date) / 10)) }
-                    },
-                    // log by default so the install history isn't flattened by the much larger download totals
-                    y: $('vscode-scale').value === 'logarithmic'
-                        ? { type: 'logarithmic', min: 1000, ticks: { callback: v => [1, 2, 5].includes(Number(String(v)[0])) && /^\d0*$/.test(String(v).slice(1)) ? fmt(v) : '' } }
-                        : { beginAtZero: daily, ticks: { callback: v => fmt(v) } }
+        const installs = [line('Marketplace installs', 'installs', '#2f9e44')];
+        $('vscode-sparse').hidden = downloads[0].data.length > 1;
+
+        const all = [...downloads, ...installs].flatMap(d => d.data.map(p => p.x));
+        const [xMin, xMax] = [Math.min(...all), Math.max(...all)];
+        const options = {
+            animation: false,
+            maintainAspectRatio: false,
+            parsing: false,
+            interaction: { mode: 'x', intersect: false },
+            scales: {
+                x: {
+                    type: 'linear', min: xMin, max: xMax,
+                    // whole days only, so short ranges don't repeat a date
+                    ticks: allTime
+                        ? { callback: v => new Date(v).toISOString().slice(0, 7), maxTicksLimit: 12 }
+                        : { callback: v => new Date(v).toISOString().slice(0, 10), stepSize: 86400000 * Math.max(1, Math.ceil(daysBetween(trackingStart, points.at(-1).date) / 10)) }
                 },
-                plugins: {
-                    legend: { position: 'bottom' },
-                    tooltip: {
-                        callbacks: {
-                            title: items => items[0].raw.p.date,
-                            label: item => `${item.dataset.label}: ${item.dataset.estimated ? '~' : ''}${fmt(item.raw.y)}${daily ? ' per day' : ''}`
-                        }
+                y: { beginAtZero: true, ticks: { callback: v => fmt(v) } }
+            },
+            plugins: {
+                legend: { position: 'bottom' },
+                tooltip: {
+                    callbacks: {
+                        title: items => items[0].raw.p.date,
+                        label: item => `${item.dataset.label}: ${item.dataset.estimated ? '~' : ''}${fmt(item.raw.y)}${daily ? ' per day' : ''}`
                     }
                 }
             }
-        });
+        };
+        vscodeCharts.forEach(c => c.destroy());
+        vscodeCharts = [
+            new Chart($('vscode-chart'), { type: 'line', data: { datasets: downloads }, options }),
+            new Chart($('vscode-installs-chart'), { type: 'line', data: { datasets: installs }, options })
+        ];
     }
 
     // ---- VS Code usage from telemetry ----
@@ -693,7 +689,7 @@
     }
 
     ['interval', 'scale', 'range', 'from', 'to', 'trend', 'yoy'].forEach(id => $(id).addEventListener('change', render));
-    ['vscode-view', 'vscode-range', 'vscode-scale'].forEach(id => $(id).addEventListener('change', renderVscode));
+    ['vscode-view', 'vscode-range'].forEach(id => $(id).addEventListener('change', renderVscode));
     $('from').min = $('to').min = firstDay;
     $('from').max = $('to').max = lastDay;
     render();
