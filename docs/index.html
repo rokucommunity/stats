@@ -170,7 +170,6 @@
         <div class="brand"><div class="brand-mark">R</div>RokuCommunity</div>
         <nav class="topnav">
             <a href="#npm">npm</a>
-            <a href="#overview">All downloads</a>
             <a href="#vscode">VS Code</a>
             <a href="#developers">Developers</a>
         </nav>
@@ -225,19 +224,6 @@
                 <div class="bars" id="top-packages"></div>
                 <button class="link-btn" id="more-packages"></button>
             </div>
-        </div>
-    </section>
-
-    <section id="overview">
-        <div class="section-head">
-            <div>
-                <h2 class="dot" data-color="total" id="overview-title"></h2>
-                <p id="overview-sub"></p>
-            </div>
-            <div class="seg"></div>
-        </div>
-        <div class="card">
-            <div class="chart"><canvas id="overview-chart"></canvas></div>
         </div>
     </section>
 
@@ -468,23 +454,6 @@
         }
     };
     Chart.register(eventPlugin);
-    // total above each stacked bar (yearly chart)
-    const totalsPlugin = {
-        id: 'totals',
-        afterDatasetsDraw(chart) {
-            if (!chart.$totals) return;
-            const { ctx } = chart;
-            const meta = chart.getDatasetMeta(chart.data.datasets.length - 1);
-            ctx.save();
-            ctx.font = '600 12px ' + Chart.defaults.font.family; ctx.fillStyle = TEXT; ctx.textAlign = 'center';
-            meta.data.forEach((bar, i) => {
-                const total = chart.data.datasets.reduce((s, d) => s + (d.data[i] ?? 0), 0);
-                if (total > 0) ctx.fillText(compact(total), bar.x, bar.y - 6);
-            });
-            ctx.restore();
-        }
-    };
-    Chart.register(totalsPlugin);
     const eventMarks = bs => S.events.map(ev => ({ index: bs.findIndex(b => ev.date >= b.start && ev.date <= b.end), label: ev.label })).filter(m => m.index >= 0);
 
     const charts = {};
@@ -631,51 +600,6 @@
     }
     $('more-packages').onclick = () => { showAllPackages = !showAllPackages; renderTopPackages(); };
 
-    // ---------- all downloads over the selected range ----------
-    // coarser buckets than the npm chart: years for all time, months for a year or more, weeks, then days
-    const overviewInterval = r => r.all ? 'year' : r.len > 182 ? 'month' : r.len > 45 ? 'week' : 'day';
-    function renderOverview() {
-        const r = getRange(), iv = overviewInterval(r);
-        // start at the beginning of the bucket the range starts in, so no bar is a misleading part-bucket; the current one is "to date"
-        const bs = buckets(r.all || r.custom ? r.from : bucketStart(r.from, iv), r.to, iv);
-        const npm = bs.map(b => npmSum(allNpm, b.start, b.end));
-        const vs = bs.map(b => {
-            const end = marketplaceOn(b.end > vscodeLast ? vscodeLast : b.end), start = marketplaceOn(addDays(b.start, -1));
-            return end === null ? 0 : Math.max(0, end - (start ?? 0));
-        });
-        const total = bs.reduce((s, _, i) => s + npm[i] + vs[i], 0);
-        const per = { year: 'year', month: 'month', week: 'week', day: 'day' }[iv];
-        $('overview-title').textContent = `Downloads by ${per}`;
-        $('overview-sub').textContent = `npm packages and the VS Code extension together: ${compact(total)} from ${nice(bs[0].start)} to ${nice(bs.at(-1).end)}.`;
-        const last = bs.length - 1, partial = !bs[last].full || iv === 'year' && bs[last].end < `${bs[last].key.slice(0, 4)}-12-31`;
-        const label = (b, i) => (iv === 'year' ? b.key.slice(0, 4) : bucketLabel(b, iv)) + (i === last && partial && iv !== 'day' ? ' (to date)' : '');
-        draw('overview-chart', {
-            type: 'bar',
-            data: {
-                labels: bs.map(label),
-                datasets: [{
-                    label: 'Downloads', data: bs.map((_, i) => npm[i] + vs[i]),
-                    backgroundColor: bs.map((_, i) => i === last && partial ? soft(C.total, .35) : C.total),
-                    hoverBackgroundColor: '#b593ff', borderRadius: 4, maxBarThickness: 72
-                }]
-            },
-            options: baseOptions({
-                plugins: {
-                    legend: { display: false },
-                    tooltip: { padding: 10, displayColors: false, callbacks: {
-                        title: items => { const b = bs[items[0].dataIndex]; return iv === 'day' ? nice(b.start) : `${nice(b.start)} – ${nice(b.end)}`; },
-                        label: item => `Total: ${fmt(item.raw)}`,
-                        afterLabel: item => [`npm: ${fmt(npm[item.dataIndex])}`, `VS Code extension: ${fmt(vs[item.dataIndex])}`]
-                    } }
-                },
-                layout: { padding: { top: 18 } }
-            })
-        }, eventMarks(bs));
-        // totals on top of the bars while there's room for them
-        charts['overview-chart'].$totals = bs.length <= 16;
-        charts['overview-chart'].draw();
-    }
-
     // ---------- VS Code section ----------
     function renderVscode() {
         const r = getRange();
@@ -761,7 +685,6 @@
         renderKpis(r);
         renderNpmChart();
         renderTopPackages();
-        renderOverview();
         renderVscode();
         renderDevelopers();
     }
