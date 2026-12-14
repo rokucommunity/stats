@@ -1,0 +1,6271 @@
+{
+ "minMachines": 5,
+ "days": [
+  {
+   "date": "2026-09-12",
+   "activeMachines": 92,
+   "activeMachines7d": null,
+   "activeMachines28d": null,
+   "debuggingMachines": 27,
+   "startups": 160,
+   "debugSessions": 424,
+   "remoteControlToggles": 8,
+   "editor": {
+    "Visual Studio Code": 84,
+    "Antigravity IDE": 5,
+    "Other": 3
+   },
+   "os": {
+    "Windows": 48,
+    "macOS": 36,
+    "Linux": 8
+   },
+   "extensionVersion": {
+    "2.69.1": 70,
+    "2.69.0": 12,
+    "Other": 11
+   },
+   "country": {
+    "United States": 34,
+    "Brazil": 10,
+    "Mexico": 6,
+    "Canada": 5,
+    "Other": 40
+   },
+   "rokuOs": {
+    "15.3": 21,
+    "Unknown": 6,
+    "Other": 5
+   },
+   "debugConnection": {
+    "debugProtocol": 24,
+    "Other": 4
+   },
+   "resolution": {
+    "1080p": 19,
+    "720p": 8,
+    "Unknown": 6
+   }
+  },
+  {
+   "date": "2026-09-13",
+   "activeMachines": 249,
+   "activeMachines7d": null,
+   "activeMachines28d": null,
+   "debuggingMachines": 57,
+   "startups": 485,
+   "debugSessions": 1106,
+   "remoteControlToggles": 9,
+   "editor": {
+    "Visual Studio Code": 216,
+    "Cursor": 17,
+    "Antigravity IDE": 15,
+    "Other": 5
+   },
+   "os": {
+    "Windows": 120,
+    "macOS": 112,
+    "Linux": 17
+   },
+   "extensionVersion": {
+    "2.69.1": 188,
+    "2.69.0": 32,
+    "2.68.0": 9,
+    "2.67.3": 8,
+    "2.67.0": 5,
+    "Other": 18
+   },
+   "country": {
+    "United States": 84,
+    "India": 24,
+    "United Kingdom": 23,
+    "Brazil": 21,
+    "Canada": 17,
+    "Mexico": 10,
+    "Pakistan": 9,
+    "Portugal": 8,
+    "Other": 57
+   },
+   "rokuOs": {
+    "15.3": 50,
+    "Unknown": 21,
+    "Other": 4
+   },
+   "debugConnection": {
+    "debugProtocol": 49,
+    "telnet": 8
+   },
+   "resolution": {
+    "1080p": 35,
+    "Unknown": 21,
+    "720p": 21
+   }
+  },
+  {
+   "date": "2026-09-14",
+   "activeMachines": 850,
+   "activeMachines7d": null,
+   "activeMachines28d": null,
+   "debuggingMachines": 304,
+   "startups": 1671,
+   "debugSessions": 6685,
+   "remoteControlToggles": 227,
+   "editor": {
+    "Visual Studio Code": 672,
+    "Cursor": 130,
+    "Antigravity IDE": 28,
+    "Kiro": 17,
+    "Other": 6
+   },
+   "os": {
+    "macOS": 488,
+    "Windows": 270,
+    "Linux": 95
+   },
+   "extensionVersion": {
+    "2.69.1": 637,
+    "2.69.0": 132,
+    "2.68.0": 24,
+    "2.67.3": 15,
+    "2.67.0": 9,
+    "2.66.4": 8,
+    "2.60.1": 6,
+    "2.66.3": 6,
+    "2.67.2": 6,
+    "9001.0.0-rsg.1782823528997": 5,
+    "Other": 47
+   },
+   "country": {
+    "United States": 291,
+    "India": 101,
+    "United Kingdom": 79,
+    "Brazil": 57,
+    "Canada": 53,
+    "Mexico": 32,
+    "Ukraine": 29,
+    "Pakistan": 20,
+    "Colombia": 15,
+    "Germany": 13,
+    "Serbia": 12,
+    "Spain": 12,
+    "Portugal": 12,
+    "China": 11,
+    "Poland": 9,
+    "France": 9,
+    "Argentina": 9,
+    "Taiwan": 8,
+    "Turkey": 6,
+    "Peru": 6,
+    "Australia": 5,
+    "Korea (South)": 5,
+    "Hong Kong": 5,
+    "Bulgaria": 5,
+    "Romania": 5,
+    "Costa Rica": 5,
+    "Other": 98
+   },
+   "rokuOs": {
+    "15.3": 273,
+    "Unknown": 106,
+    "16.0": 27,
+    "Other": 10
+   },
+   "debugConnection": {
+    "debugProtocol": 280,
+    "telnet": 37
+   },
+   "resolution": {
+    "1080p": 229,
+    "Unknown": 106,
+    "720p": 92
+   }
+  },
+  {
+   "date": "2026-09-15",
+   "activeMachines": 954,
+   "activeMachines7d": null,
+   "activeMachines28d": null,
+   "debuggingMachines": 374,
+   "startups": 1910,
+   "debugSessions": 8962,
+   "remoteControlToggles": 419,
+   "editor": {
+    "Visual Studio Code": 761,
+    "Cursor": 140,
+    "Antigravity IDE": 30,
+    "Kiro": 21,
+    "Devin": 5,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 533,
+    "Windows": 335,
+    "Linux": 90
+   },
+   "extensionVersion": {
+    "2.69.1": 752,
+    "2.69.0": 96,
+    "2.68.0": 22,
+    "2.67.3": 15,
+    "2.67.0": 13,
+    "2.66.4": 10,
+    "2.60.1": 7,
+    "2.59.2": 6,
+    "2.67.2": 5,
+    "2.63.4": 5,
+    "2.66.3": 5,
+    "Other": 57
+   },
+   "country": {
+    "United States": 321,
+    "India": 189,
+    "United Kingdom": 85,
+    "Canada": 59,
+    "Brazil": 52,
+    "Mexico": 37,
+    "Ukraine": 30,
+    "Pakistan": 22,
+    "Colombia": 17,
+    "Poland": 14,
+    "Germany": 12,
+    "Argentina": 12,
+    "Spain": 10,
+    "Serbia": 10,
+    "China": 9,
+    "Portugal": 9,
+    "Australia": 7,
+    "Chile": 7,
+    "Netherlands": 7,
+    "France": 7,
+    "Peru": 5,
+    "Hong Kong": 5,
+    "Egypt": 5,
+    "Turkey": 5,
+    "Other": 86
+   },
+   "rokuOs": {
+    "15.3": 346,
+    "Unknown": 138,
+    "16.0": 20,
+    "Other": 8
+   },
+   "debugConnection": {
+    "debugProtocol": 349,
+    "telnet": 36,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 285,
+    "Unknown": 138,
+    "720p": 122
+   }
+  },
+  {
+   "date": "2026-09-16",
+   "activeMachines": 932,
+   "activeMachines7d": null,
+   "activeMachines28d": null,
+   "debuggingMachines": 366,
+   "startups": 1765,
+   "debugSessions": 8953,
+   "remoteControlToggles": 334,
+   "editor": {
+    "Visual Studio Code": 752,
+    "Cursor": 122,
+    "Antigravity IDE": 30,
+    "Kiro": 24,
+    "Other": 8
+   },
+   "os": {
+    "macOS": 521,
+    "Windows": 318,
+    "Linux": 96
+   },
+   "extensionVersion": {
+    "2.69.1": 736,
+    "2.69.0": 74,
+    "2.68.0": 22,
+    "2.67.3": 14,
+    "2.60.1": 10,
+    "2.66.4": 10,
+    "2.67.0": 10,
+    "2.66.3": 5,
+    "2.59.2": 5,
+    "9001.0.0-rsg.1782823528997": 5,
+    "Other": 65
+   },
+   "country": {
+    "United States": 313,
+    "India": 179,
+    "United Kingdom": 72,
+    "Canada": 60,
+    "Brazil": 55,
+    "Ukraine": 31,
+    "Poland": 23,
+    "Pakistan": 19,
+    "Colombia": 18,
+    "Mexico": 14,
+    "Spain": 13,
+    "Argentina": 11,
+    "Germany": 10,
+    "Portugal": 9,
+    "China": 9,
+    "France": 9,
+    "Vietnam": 6,
+    "Hong Kong": 6,
+    "Serbia": 6,
+    "Japan": 6,
+    "Romania": 6,
+    "Netherlands": 6,
+    "Taiwan": 5,
+    "Peru": 5,
+    "Other": 107
+   },
+   "rokuOs": {
+    "15.3": 331,
+    "Unknown": 126,
+    "16.0": 28,
+    "15.2": 5,
+    "Other": 5
+   },
+   "debugConnection": {
+    "debugProtocol": 334,
+    "telnet": 45
+   },
+   "resolution": {
+    "1080p": 291,
+    "Unknown": 126,
+    "720p": 91
+   }
+  },
+  {
+   "date": "2026-09-17",
+   "activeMachines": 925,
+   "activeMachines7d": null,
+   "activeMachines28d": null,
+   "debuggingMachines": 365,
+   "startups": 1753,
+   "debugSessions": 8829,
+   "remoteControlToggles": 297,
+   "editor": {
+    "Visual Studio Code": 763,
+    "Cursor": 114,
+    "Antigravity IDE": 26,
+    "Kiro": 17,
+    "Devin": 5,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 514,
+    "Windows": 320,
+    "Linux": 93
+   },
+   "extensionVersion": {
+    "2.69.1": 763,
+    "2.69.0": 62,
+    "2.68.0": 22,
+    "2.67.3": 17,
+    "2.66.4": 8,
+    "2.67.0": 7,
+    "2.59.2": 7,
+    "2.60.1": 5,
+    "Other": 66
+   },
+   "country": {
+    "United States": 289,
+    "India": 198,
+    "United Kingdom": 74,
+    "Canada": 64,
+    "Brazil": 48,
+    "Mexico": 30,
+    "Ukraine": 30,
+    "Pakistan": 18,
+    "Poland": 17,
+    "Colombia": 16,
+    "China": 11,
+    "Spain": 11,
+    "Portugal": 10,
+    "Argentina": 10,
+    "Serbia": 9,
+    "France": 9,
+    "Turkey": 7,
+    "Netherlands": 7,
+    "Germany": 7,
+    "Singapore": 5,
+    "Taiwan": 5,
+    "Romania": 5,
+    "Other": 96
+   },
+   "rokuOs": {
+    "15.3": 334,
+    "Unknown": 135,
+    "16.0": 31,
+    "Other": 7
+   },
+   "debugConnection": {
+    "debugProtocol": 334,
+    "telnet": 45
+   },
+   "resolution": {
+    "1080p": 276,
+    "Unknown": 135,
+    "720p": 111,
+    "Other": 1
+   }
+  },
+  {
+   "date": "2026-09-18",
+   "activeMachines": 837,
+   "activeMachines7d": 1935,
+   "activeMachines28d": null,
+   "debuggingMachines": 349,
+   "startups": 1577,
+   "debugSessions": 7763,
+   "remoteControlToggles": 249,
+   "editor": {
+    "Visual Studio Code": 673,
+    "Cursor": 121,
+    "Antigravity IDE": 25,
+    "Kiro": 17,
+    "Other": 5
+   },
+   "os": {
+    "macOS": 463,
+    "Windows": 298,
+    "Linux": 78
+   },
+   "extensionVersion": {
+    "2.69.1": 696,
+    "2.69.0": 43,
+    "2.67.3": 14,
+    "2.68.0": 11,
+    "2.67.0": 8,
+    "2.69.3": 7,
+    "2.59.2": 6,
+    "2.60.1": 5,
+    "2.66.4": 5,
+    "Other": 58
+   },
+   "country": {
+    "United States": 271,
+    "India": 190,
+    "United Kingdom": 66,
+    "Canada": 52,
+    "Brazil": 37,
+    "Mexico": 23,
+    "Pakistan": 20,
+    "Ukraine": 20,
+    "Poland": 13,
+    "Serbia": 10,
+    "Netherlands": 10,
+    "Argentina": 9,
+    "Spain": 9,
+    "Colombia": 8,
+    "China": 8,
+    "France": 8,
+    "Germany": 7,
+    "Turkey": 7,
+    "Portugal": 7,
+    "Hong Kong": 6,
+    "Japan": 5,
+    "Other": 92
+   },
+   "rokuOs": {
+    "15.3": 315,
+    "Unknown": 127,
+    "16.0": 31,
+    "Other": 6
+   },
+   "debugConnection": {
+    "debugProtocol": 322,
+    "telnet": 35,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 281,
+    "Unknown": 127,
+    "720p": 83
+   }
+  },
+  {
+   "date": "2026-09-19",
+   "activeMachines": 268,
+   "activeMachines7d": 1970,
+   "activeMachines28d": null,
+   "debuggingMachines": 63,
+   "startups": 467,
+   "debugSessions": 1217,
+   "remoteControlToggles": 12,
+   "editor": {
+    "Visual Studio Code": 230,
+    "Cursor": 19,
+    "Antigravity IDE": 12,
+    "Other": 8
+   },
+   "os": {
+    "Windows": 134,
+    "macOS": 113,
+    "Linux": 22
+   },
+   "extensionVersion": {
+    "2.69.1": 145,
+    "2.69.3": 128,
+    "2.69.0": 13,
+    "Other": 22
+   },
+   "country": {
+    "United States": 75,
+    "India": 51,
+    "Brazil": 20,
+    "Mexico": 16,
+    "Canada": 13,
+    "United Kingdom": 13,
+    "Pakistan": 7,
+    "Germany": 5,
+    "Netherlands": 5,
+    "Other": 66
+   },
+   "rokuOs": {
+    "15.3": 53,
+    "Unknown": 20,
+    "16.0": 10,
+    "Other": 3
+   },
+   "debugConnection": {
+    "debugProtocol": 56,
+    "telnet": 8
+   },
+   "resolution": {
+    "1080p": 49,
+    "Unknown": 20,
+    "720p": 16
+   }
+  },
+  {
+   "date": "2026-09-20",
+   "activeMachines": 297,
+   "activeMachines7d": 1982,
+   "activeMachines28d": null,
+   "debuggingMachines": 65,
+   "startups": 514,
+   "debugSessions": 877,
+   "remoteControlToggles": 53,
+   "editor": {
+    "Visual Studio Code": 252,
+    "Cursor": 27,
+    "Antigravity IDE": 13,
+    "Other": 7
+   },
+   "os": {
+    "macOS": 141,
+    "Windows": 137,
+    "Linux": 20
+   },
+   "extensionVersion": {
+    "2.69.3": 191,
+    "2.69.1": 88,
+    "2.67.3": 9,
+    "2.69.0": 6,
+    "Other": 28
+   },
+   "country": {
+    "United States": 90,
+    "India": 38,
+    "United Kingdom": 24,
+    "Canada": 22,
+    "Brazil": 13,
+    "Portugal": 10,
+    "Pakistan": 9,
+    "Mexico": 9,
+    "China": 7,
+    "Other": 78
+   },
+   "rokuOs": {
+    "15.3": 57,
+    "Unknown": 18,
+    "16.0": 5,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 56,
+    "telnet": 9
+   },
+   "resolution": {
+    "1080p": 50,
+    "Unknown": 18,
+    "720p": 15
+   }
+  },
+  {
+   "date": "2026-09-21",
+   "activeMachines": 935,
+   "activeMachines7d": 2011,
+   "activeMachines28d": null,
+   "debuggingMachines": 386,
+   "startups": 1875,
+   "debugSessions": 8572,
+   "remoteControlToggles": 373,
+   "editor": {
+    "Visual Studio Code": 749,
+    "Cursor": 133,
+    "Antigravity IDE": 28,
+    "Kiro": 21,
+    "Devin": 6,
+    "Other": 5
+   },
+   "os": {
+    "macOS": 523,
+    "Windows": 335,
+    "Linux": 79
+   },
+   "extensionVersion": {
+    "2.69.3": 579,
+    "2.69.1": 343,
+    "2.69.0": 39,
+    "2.67.3": 14,
+    "2.68.0": 14,
+    "2.67.0": 8,
+    "2.66.4": 8,
+    "2.59.2": 6,
+    "2.60.1": 5,
+    "2.66.3": 5,
+    "Other": 62
+   },
+   "country": {
+    "United States": 305,
+    "India": 185,
+    "United Kingdom": 85,
+    "Brazil": 45,
+    "Canada": 43,
+    "Mexico": 32,
+    "Ukraine": 29,
+    "Colombia": 17,
+    "Pakistan": 17,
+    "Poland": 15,
+    "Portugal": 13,
+    "Argentina": 13,
+    "France": 12,
+    "Spain": 11,
+    "Serbia": 10,
+    "China": 9,
+    "Germany": 8,
+    "Turkey": 8,
+    "Chile": 7,
+    "Netherlands": 7,
+    "Vietnam": 5,
+    "Hong Kong": 5,
+    "Morocco": 5,
+    "Other": 108
+   },
+   "rokuOs": {
+    "15.3": 346,
+    "Unknown": 136,
+    "16.0": 38,
+    "Other": 7
+   },
+   "debugConnection": {
+    "debugProtocol": 360,
+    "telnet": 40
+   },
+   "resolution": {
+    "1080p": 304,
+    "Unknown": 136,
+    "720p": 96
+   }
+  },
+  {
+   "date": "2026-09-22",
+   "activeMachines": 955,
+   "activeMachines7d": 2017,
+   "activeMachines28d": null,
+   "debuggingMachines": 382,
+   "startups": 1852,
+   "debugSessions": 9332,
+   "remoteControlToggles": 526,
+   "editor": {
+    "Visual Studio Code": 764,
+    "Cursor": 139,
+    "Kiro": 24,
+    "Antigravity IDE": 24,
+    "Devin": 8,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 544,
+    "Windows": 323,
+    "Linux": 89
+   },
+   "extensionVersion": {
+    "2.69.3": 691,
+    "2.69.1": 153,
+    "2.69.0": 33,
+    "2.68.0": 22,
+    "2.67.3": 16,
+    "2.67.0": 9,
+    "2.66.4": 8,
+    "2.60.1": 7,
+    "2.63.7": 5,
+    "2.66.3": 5,
+    "2.59.2": 5,
+    "Other": 63
+   },
+   "country": {
+    "United States": 330,
+    "India": 203,
+    "United Kingdom": 76,
+    "Canada": 51,
+    "Brazil": 46,
+    "Mexico": 30,
+    "Ukraine": 30,
+    "Pakistan": 20,
+    "Colombia": 16,
+    "Poland": 16,
+    "Spain": 13,
+    "France": 12,
+    "Germany": 12,
+    "Argentina": 11,
+    "Serbia": 10,
+    "China": 7,
+    "Hong Kong": 6,
+    "Turkey": 5,
+    "Netherlands": 5,
+    "Portugal": 5,
+    "Other": 105
+   },
+   "rokuOs": {
+    "15.3": 336,
+    "Unknown": 138,
+    "16.0": 39,
+    "Other": 6
+   },
+   "debugConnection": {
+    "debugProtocol": 357,
+    "telnet": 34
+   },
+   "resolution": {
+    "1080p": 292,
+    "Unknown": 138,
+    "720p": 112
+   }
+  },
+  {
+   "date": "2026-09-23",
+   "activeMachines": 955,
+   "activeMachines7d": 2036,
+   "activeMachines28d": null,
+   "debuggingMachines": 384,
+   "startups": 1923,
+   "debugSessions": 8869,
+   "remoteControlToggles": 391,
+   "editor": {
+    "Visual Studio Code": 783,
+    "Cursor": 125,
+    "Antigravity IDE": 24,
+    "Kiro": 19,
+    "Devin": 8,
+    "Other": 4
+   },
+   "os": {
+    "macOS": 510,
+    "Windows": 351,
+    "Linux": 95
+   },
+   "extensionVersion": {
+    "2.69.3": 768,
+    "2.69.1": 88,
+    "2.69.0": 22,
+    "2.68.0": 17,
+    "2.67.3": 13,
+    "2.66.4": 8,
+    "2.67.0": 6,
+    "2.55.3": 5,
+    "2.60.1": 5,
+    "2.63.7": 5,
+    "Other": 66
+   },
+   "country": {
+    "United States": 318,
+    "India": 186,
+    "United Kingdom": 85,
+    "Canada": 52,
+    "Brazil": 43,
+    "Mexico": 39,
+    "Ukraine": 28,
+    "Pakistan": 18,
+    "Poland": 18,
+    "Argentina": 12,
+    "Colombia": 11,
+    "Serbia": 10,
+    "Germany": 10,
+    "Spain": 10,
+    "France": 9,
+    "China": 8,
+    "Chile": 8,
+    "Egypt": 6,
+    "Hong Kong": 6,
+    "Singapore": 5,
+    "Romania": 5,
+    "Other": 116
+   },
+   "rokuOs": {
+    "15.3": 345,
+    "Unknown": 133,
+    "16.0": 36,
+    "Other": 11
+   },
+   "debugConnection": {
+    "debugProtocol": 356,
+    "telnet": 44
+   },
+   "resolution": {
+    "1080p": 300,
+    "Unknown": 133,
+    "720p": 113
+   }
+  },
+  {
+   "date": "2026-09-24",
+   "activeMachines": 931,
+   "activeMachines7d": 2013,
+   "activeMachines28d": null,
+   "debuggingMachines": 359,
+   "startups": 1918,
+   "debugSessions": 8727,
+   "remoteControlToggles": 382,
+   "editor": {
+    "Visual Studio Code": 749,
+    "Cursor": 125,
+    "Antigravity IDE": 29,
+    "Kiro": 25,
+    "Devin": 9,
+    "Other": 4
+   },
+   "os": {
+    "macOS": 514,
+    "Windows": 328,
+    "Linux": 90
+   },
+   "extensionVersion": {
+    "2.69.3": 534,
+    "3.0.0": 413,
+    "2.69.1": 61,
+    "2.67.3": 14,
+    "2.69.0": 14,
+    "2.68.0": 10,
+    "2.66.4": 10,
+    "2.67.0": 9,
+    "2.55.3": 5,
+    "2.59.2": 5,
+    "2.54.0": 5,
+    "Other": 58
+   },
+   "country": {
+    "United States": 303,
+    "India": 192,
+    "United Kingdom": 82,
+    "Canada": 51,
+    "Brazil": 46,
+    "Mexico": 40,
+    "Ukraine": 30,
+    "Pakistan": 20,
+    "Colombia": 19,
+    "Argentina": 14,
+    "Poland": 13,
+    "Spain": 13,
+    "France": 12,
+    "China": 8,
+    "Serbia": 7,
+    "Turkey": 7,
+    "Chile": 6,
+    "Morocco": 6,
+    "Hong Kong": 6,
+    "Netherlands": 6,
+    "Vietnam": 5,
+    "Romania": 5,
+    "Other": 103
+   },
+   "rokuOs": {
+    "15.3": 320,
+    "Unknown": 132,
+    "16.0": 39,
+    "Other": 6
+   },
+   "debugConnection": {
+    "debugProtocol": 336,
+    "telnet": 37,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 268,
+    "Unknown": 132,
+    "720p": 108
+   }
+  },
+  {
+   "date": "2026-09-25",
+   "activeMachines": 830,
+   "activeMachines7d": 2013,
+   "activeMachines28d": null,
+   "debuggingMachines": 331,
+   "startups": 1626,
+   "debugSessions": 7683,
+   "remoteControlToggles": 317,
+   "editor": {
+    "Visual Studio Code": 679,
+    "Cursor": 105,
+    "Antigravity IDE": 22,
+    "Kiro": 20,
+    "Devin": 7,
+    "Other": 4
+   },
+   "os": {
+    "macOS": 448,
+    "Windows": 312,
+    "Linux": 72
+   },
+   "extensionVersion": {
+    "3.0.0": 593,
+    "2.69.3": 145,
+    "2.69.1": 50,
+    "2.69.0": 18,
+    "2.67.3": 10,
+    "2.66.4": 9,
+    "2.67.0": 7,
+    "2.68.0": 7,
+    "2.55.3": 5,
+    "Other": 57
+   },
+   "country": {
+    "United States": 278,
+    "India": 167,
+    "United Kingdom": 61,
+    "Canada": 53,
+    "Brazil": 46,
+    "Mexico": 37,
+    "Ukraine": 22,
+    "Colombia": 18,
+    "Pakistan": 17,
+    "Poland": 14,
+    "Argentina": 12,
+    "Spain": 11,
+    "Serbia": 10,
+    "Netherlands": 9,
+    "France": 9,
+    "Vietnam": 7,
+    "Turkey": 7,
+    "Chile": 5,
+    "Peru": 5,
+    "Morocco": 5,
+    "Germany": 5,
+    "Other": 77
+   },
+   "rokuOs": {
+    "15.3": 283,
+    "Unknown": 114,
+    "16.0": 54,
+    "15.2": 5,
+    "Other": 8
+   },
+   "debugConnection": {
+    "debugProtocol": 311,
+    "telnet": 29,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 252,
+    "Unknown": 114,
+    "720p": 96
+   }
+  },
+  {
+   "date": "2026-09-26",
+   "activeMachines": 299,
+   "activeMachines7d": 2017,
+   "activeMachines28d": null,
+   "debuggingMachines": 76,
+   "startups": 533,
+   "debugSessions": 1636,
+   "remoteControlToggles": 27,
+   "editor": {
+    "Visual Studio Code": 262,
+    "Cursor": 18,
+    "Antigravity IDE": 13,
+    "Other": 9
+   },
+   "os": {
+    "Windows": 161,
+    "macOS": 112,
+    "Linux": 26
+   },
+   "extensionVersion": {
+    "3.0.0": 240,
+    "2.69.3": 29,
+    "2.69.1": 14,
+    "2.55.3": 5,
+    "Other": 26
+   },
+   "country": {
+    "United States": 99,
+    "India": 59,
+    "Brazil": 19,
+    "Mexico": 17,
+    "United Kingdom": 17,
+    "Canada": 15,
+    "Egypt": 7,
+    "Turkey": 6,
+    "Pakistan": 5,
+    "Portugal": 5,
+    "Other": 56
+   },
+   "rokuOs": {
+    "15.3": 62,
+    "Unknown": 26,
+    "16.0": 14,
+    "Other": 3
+   },
+   "debugConnection": {
+    "debugProtocol": 68,
+    "telnet": 8
+   },
+   "resolution": {
+    "1080p": 57,
+    "Unknown": 26,
+    "720p": 22
+   }
+  },
+  {
+   "date": "2026-09-27",
+   "activeMachines": 259,
+   "activeMachines7d": 2009,
+   "activeMachines28d": null,
+   "debuggingMachines": 54,
+   "startups": 475,
+   "debugSessions": 957,
+   "remoteControlToggles": 4,
+   "editor": {
+    "Visual Studio Code": 226,
+    "Cursor": 19,
+    "Antigravity IDE": 14,
+    "Other": 4
+   },
+   "os": {
+    "Windows": 127,
+    "macOS": 104,
+    "Linux": 28
+   },
+   "extensionVersion": {
+    "3.0.0": 220,
+    "2.69.3": 15,
+    "2.69.1": 7,
+    "Other": 27
+   },
+   "country": {
+    "United States": 71,
+    "India": 39,
+    "Brazil": 21,
+    "United Kingdom": 15,
+    "Canada": 14,
+    "Mexico": 9,
+    "Ukraine": 7,
+    "Australia": 5,
+    "Vietnam": 5,
+    "Pakistan": 5,
+    "Israel": 5,
+    "Spain": 5,
+    "Other": 65
+   },
+   "rokuOs": {
+    "15.3": 45,
+    "Unknown": 17,
+    "16.0": 8,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 48,
+    "telnet": 7
+   },
+   "resolution": {
+    "1080p": 36,
+    "720p": 18,
+    "Unknown": 17
+   }
+  },
+  {
+   "date": "2026-09-28",
+   "activeMachines": 981,
+   "activeMachines7d": 2023,
+   "activeMachines28d": null,
+   "debuggingMachines": 358,
+   "startups": 1937,
+   "debugSessions": 8583,
+   "remoteControlToggles": 419,
+   "editor": {
+    "Visual Studio Code": 788,
+    "Cursor": 131,
+    "Antigravity IDE": 31,
+    "Kiro": 25,
+    "Devin": 8,
+    "Other": 6
+   },
+   "os": {
+    "macOS": 544,
+    "Windows": 339,
+    "Linux": 101
+   },
+   "extensionVersion": {
+    "3.0.0": 767,
+    "2.69.3": 75,
+    "2.69.1": 43,
+    "2.69.0": 19,
+    "2.68.0": 16,
+    "2.67.3": 15,
+    "2.67.0": 8,
+    "2.55.3": 6,
+    "2.59.2": 6,
+    "2.66.4": 6,
+    "2.60.1": 5,
+    "Other": 66
+   },
+   "country": {
+    "United States": 323,
+    "India": 205,
+    "United Kingdom": 84,
+    "Brazil": 59,
+    "Canada": 43,
+    "Mexico": 25,
+    "Ukraine": 24,
+    "Colombia": 19,
+    "Pakistan": 19,
+    "Poland": 17,
+    "Germany": 16,
+    "Argentina": 14,
+    "Spain": 12,
+    "China": 10,
+    "Netherlands": 10,
+    "France": 9,
+    "Serbia": 8,
+    "Peru": 6,
+    "Philippines": 6,
+    "Portugal": 6,
+    "Vietnam": 5,
+    "Turkey": 5,
+    "Chile": 5,
+    "Other": 110
+   },
+   "rokuOs": {
+    "15.3": 301,
+    "Unknown": 152,
+    "16.0": 60,
+    "Other": 3
+   },
+   "debugConnection": {
+    "debugProtocol": 337,
+    "telnet": 30,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 279,
+    "Unknown": 152,
+    "720p": 93
+   }
+  },
+  {
+   "date": "2026-09-29",
+   "activeMachines": 975,
+   "activeMachines7d": 2051,
+   "activeMachines28d": null,
+   "debuggingMachines": 392,
+   "startups": 1903,
+   "debugSessions": 8998,
+   "remoteControlToggles": 470,
+   "editor": {
+    "Visual Studio Code": 797,
+    "Cursor": 123,
+    "Kiro": 26,
+    "Antigravity IDE": 23,
+    "Devin": 8,
+    "Visual Studio Code - Insiders": 5
+   },
+   "os": {
+    "macOS": 545,
+    "Windows": 348,
+    "Linux": 88
+   },
+   "extensionVersion": {
+    "3.0.0": 777,
+    "2.69.3": 59,
+    "2.69.1": 34,
+    "2.69.0": 18,
+    "2.67.3": 12,
+    "2.67.0": 11,
+    "2.68.0": 9,
+    "2.66.4": 9,
+    "3.0.1": 6,
+    "2.66.3": 5,
+    "2.59.2": 5,
+    "2.64.0": 5,
+    "Other": 65
+   },
+   "country": {
+    "United States": 310,
+    "India": 185,
+    "United Kingdom": 90,
+    "Canada": 57,
+    "Brazil": 57,
+    "Mexico": 34,
+    "Ukraine": 33,
+    "Colombia": 19,
+    "Poland": 19,
+    "Pakistan": 16,
+    "Spain": 14,
+    "Germany": 10,
+    "Romania": 10,
+    "Argentina": 10,
+    "Serbia": 9,
+    "France": 9,
+    "Netherlands": 8,
+    "China": 7,
+    "Peru": 6,
+    "Philippines": 5,
+    "Turkey": 5,
+    "Portugal": 5,
+    "Other": 119
+   },
+   "rokuOs": {
+    "15.3": 328,
+    "Unknown": 149,
+    "16.0": 69,
+    "Other": 6
+   },
+   "debugConnection": {
+    "debugProtocol": 361,
+    "telnet": 43,
+    "Other": 3
+   },
+   "resolution": {
+    "1080p": 300,
+    "Unknown": 149,
+    "720p": 104
+   }
+  },
+  {
+   "date": "2026-09-30",
+   "activeMachines": 944,
+   "activeMachines7d": 2048,
+   "activeMachines28d": null,
+   "debuggingMachines": 371,
+   "startups": 1871,
+   "debugSessions": 8052,
+   "remoteControlToggles": 392,
+   "editor": {
+    "Visual Studio Code": 768,
+    "Cursor": 120,
+    "Kiro": 28,
+    "Antigravity IDE": 23,
+    "Devin": 8,
+    "Other": 4
+   },
+   "os": {
+    "macOS": 507,
+    "Windows": 341,
+    "Linux": 99
+   },
+   "extensionVersion": {
+    "3.0.0": 537,
+    "3.0.1": 429,
+    "2.69.3": 37,
+    "2.69.1": 34,
+    "2.69.0": 16,
+    "2.67.3": 10,
+    "2.68.0": 10,
+    "2.67.0": 8,
+    "2.66.4": 8,
+    "2.55.3": 6,
+    "2.59.2": 6,
+    "2.66.3": 5,
+    "Other": 51
+   },
+   "country": {
+    "United States": 323,
+    "India": 199,
+    "United Kingdom": 78,
+    "Brazil": 59,
+    "Canada": 35,
+    "Mexico": 31,
+    "Ukraine": 30,
+    "Colombia": 19,
+    "Pakistan": 18,
+    "Poland": 15,
+    "Spain": 14,
+    "Argentina": 11,
+    "France": 9,
+    "Serbia": 8,
+    "Germany": 8,
+    "Turkey": 7,
+    "Romania": 7,
+    "Portugal": 6,
+    "Philippines": 6,
+    "Japan": 6,
+    "Peru": 6,
+    "Vietnam": 5,
+    "China": 5,
+    "Chile": 5,
+    "Czechia": 5,
+    "Other": 100
+   },
+   "rokuOs": {
+    "15.3": 311,
+    "Unknown": 141,
+    "16.0": 64,
+    "Other": 6
+   },
+   "debugConnection": {
+    "debugProtocol": 354,
+    "telnet": 28,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 293,
+    "Unknown": 141,
+    "720p": 96
+   }
+  },
+  {
+   "date": "2026-10-01",
+   "activeMachines": 925,
+   "activeMachines7d": 2039,
+   "activeMachines28d": null,
+   "debuggingMachines": 358,
+   "startups": 1791,
+   "debugSessions": 8597,
+   "remoteControlToggles": 389,
+   "editor": {
+    "Visual Studio Code": 766,
+    "Cursor": 107,
+    "Kiro": 27,
+    "Antigravity IDE": 21,
+    "Devin": 6,
+    "Other": 4
+   },
+   "os": {
+    "macOS": 543,
+    "Windows": 299,
+    "Linux": 86
+   },
+   "extensionVersion": {
+    "3.0.1": 690,
+    "3.0.0": 158,
+    "2.69.3": 28,
+    "2.69.1": 22,
+    "2.69.0": 13,
+    "2.67.3": 11,
+    "2.67.0": 9,
+    "2.68.0": 9,
+    "2.66.4": 6,
+    "2.55.3": 6,
+    "Other": 61
+   },
+   "country": {
+    "United States": 336,
+    "India": 181,
+    "United Kingdom": 77,
+    "Brazil": 64,
+    "Canada": 58,
+    "Mexico": 27,
+    "Colombia": 18,
+    "Pakistan": 15,
+    "Poland": 13,
+    "Ukraine": 13,
+    "Spain": 13,
+    "Argentina": 11,
+    "Serbia": 11,
+    "Germany": 9,
+    "Turkey": 9,
+    "France": 8,
+    "Netherlands": 7,
+    "Portugal": 7,
+    "Chile": 6,
+    "Romania": 6,
+    "Vietnam": 5,
+    "Peru": 5,
+    "Other": 89
+   },
+   "rokuOs": {
+    "15.3": 299,
+    "Unknown": 125,
+    "16.0": 63,
+    "Other": 6
+   },
+   "debugConnection": {
+    "debugProtocol": 334,
+    "telnet": 34,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 272,
+    "Unknown": 125,
+    "720p": 110
+   }
+  },
+  {
+   "date": "2026-10-02",
+   "activeMachines": 712,
+   "activeMachines7d": 2044,
+   "activeMachines28d": null,
+   "debuggingMachines": 255,
+   "startups": 1472,
+   "debugSessions": 5392,
+   "remoteControlToggles": 81,
+   "editor": {
+    "Visual Studio Code": 591,
+    "Cursor": 85,
+    "Kiro": 18,
+    "Antigravity IDE": 12,
+    "Devin": 7,
+    "Other": 1
+   },
+   "os": {
+    "macOS": 437,
+    "Windows": 209,
+    "Linux": 70
+   },
+   "extensionVersion": {
+    "3.0.1": 561,
+    "3.0.0": 63,
+    "2.69.3": 13,
+    "2.69.1": 12,
+    "2.69.0": 9,
+    "2.67.3": 8,
+    "2.66.4": 7,
+    "2.68.0": 7,
+    "Other": 57
+   },
+   "country": {
+    "United States": 297,
+    "United Kingdom": 66,
+    "Brazil": 49,
+    "Canada": 47,
+    "India": 44,
+    "Mexico": 31,
+    "Ukraine": 25,
+    "Pakistan": 16,
+    "Colombia": 13,
+    "Poland": 13,
+    "Spain": 12,
+    "Argentina": 9,
+    "Serbia": 8,
+    "France": 8,
+    "Portugal": 7,
+    "Netherlands": 7,
+    "Turkey": 6,
+    "Chile": 5,
+    "Other": 93
+   },
+   "rokuOs": {
+    "15.3": 207,
+    "Unknown": 96,
+    "16.0": 47,
+    "Other": 6
+   },
+   "debugConnection": {
+    "debugProtocol": 231,
+    "telnet": 32,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 184,
+    "Unknown": 96,
+    "720p": 81,
+    "Other": 1
+   }
+  },
+  {
+   "date": "2026-10-03",
+   "activeMachines": 247,
+   "activeMachines7d": 2021,
+   "activeMachines28d": null,
+   "debuggingMachines": 64,
+   "startups": 442,
+   "debugSessions": 1183,
+   "remoteControlToggles": 11,
+   "editor": {
+    "Visual Studio Code": 207,
+    "Cursor": 17,
+    "Antigravity IDE": 16,
+    "Kiro": 5,
+    "Other": 4
+   },
+   "os": {
+    "Windows": 120,
+    "macOS": 113,
+    "Linux": 16
+   },
+   "extensionVersion": {
+    "3.0.1": 211,
+    "3.0.0": 11,
+    "2.69.1": 7,
+    "2.69.3": 6,
+    "Other": 19
+   },
+   "country": {
+    "United States": 91,
+    "India": 31,
+    "Brazil": 24,
+    "Canada": 14,
+    "Mexico": 14,
+    "United Kingdom": 11,
+    "Colombia": 5,
+    "Pakistan": 5,
+    "Morocco": 5,
+    "Other": 56
+   },
+   "rokuOs": {
+    "15.3": 54,
+    "Unknown": 20,
+    "16.0": 8,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 59,
+    "telnet": 5
+   },
+   "resolution": {
+    "1080p": 41,
+    "720p": 21,
+    "Unknown": 20
+   }
+  },
+  {
+   "date": "2026-10-04",
+   "activeMachines": 231,
+   "activeMachines7d": 2012,
+   "activeMachines28d": null,
+   "debuggingMachines": 46,
+   "startups": 422,
+   "debugSessions": 983,
+   "remoteControlToggles": 29,
+   "editor": {
+    "Visual Studio Code": 199,
+    "Cursor": 22,
+    "Antigravity IDE": 7,
+    "Other": 6
+   },
+   "os": {
+    "Windows": 110,
+    "macOS": 96,
+    "Linux": 25
+   },
+   "extensionVersion": {
+    "3.0.1": 195,
+    "3.0.0": 12,
+    "2.69.1": 7,
+    "Other": 22
+   },
+   "country": {
+    "United States": 76,
+    "India": 30,
+    "United Kingdom": 18,
+    "Mexico": 12,
+    "Brazil": 11,
+    "Canada": 8,
+    "Pakistan": 6,
+    "Colombia": 5,
+    "Portugal": 5,
+    "Germany": 5,
+    "Ukraine": 5,
+    "Other": 57
+   },
+   "rokuOs": {
+    "15.3": 40,
+    "Unknown": 14,
+    "16.0": 8
+   },
+   "debugConnection": {
+    "debugProtocol": 44,
+    "Other": 3
+   },
+   "resolution": {
+    "1080p": 34,
+    "720p": 17,
+    "Unknown": 14
+   }
+  },
+  {
+   "date": "2026-10-05",
+   "activeMachines": 936,
+   "activeMachines7d": 2016,
+   "activeMachines28d": null,
+   "debuggingMachines": 369,
+   "startups": 1855,
+   "debugSessions": 8207,
+   "remoteControlToggles": 376,
+   "editor": {
+    "Visual Studio Code": 761,
+    "Cursor": 119,
+    "Kiro": 28,
+    "Antigravity IDE": 24,
+    "Devin": 9,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 516,
+    "Windows": 330,
+    "Linux": 93
+   },
+   "extensionVersion": {
+    "3.0.1": 760,
+    "3.0.0": 55,
+    "2.69.3": 16,
+    "2.67.3": 13,
+    "2.69.1": 13,
+    "2.68.0": 13,
+    "2.69.0": 12,
+    "2.66.4": 8,
+    "2.67.0": 6,
+    "Other": 71
+   },
+   "country": {
+    "United States": 329,
+    "India": 198,
+    "United Kingdom": 71,
+    "Canada": 48,
+    "Brazil": 45,
+    "Mexico": 34,
+    "Ukraine": 31,
+    "Colombia": 19,
+    "Pakistan": 19,
+    "Spain": 14,
+    "Argentina": 13,
+    "Serbia": 11,
+    "Poland": 9,
+    "Germany": 9,
+    "Turkey": 8,
+    "France": 8,
+    "Netherlands": 7,
+    "Romania": 5,
+    "Peru": 5,
+    "Other": 112
+   },
+   "rokuOs": {
+    "15.3": 315,
+    "Unknown": 137,
+    "16.0": 59,
+    "Other": 9
+   },
+   "debugConnection": {
+    "debugProtocol": 339,
+    "telnet": 40
+   },
+   "resolution": {
+    "1080p": 279,
+    "Unknown": 137,
+    "720p": 109,
+    "Other": 1
+   }
+  },
+  {
+   "date": "2026-10-06",
+   "activeMachines": 928,
+   "activeMachines7d": 1997,
+   "activeMachines28d": null,
+   "debuggingMachines": 396,
+   "startups": 1874,
+   "debugSessions": 8980,
+   "remoteControlToggles": 302,
+   "editor": {
+    "Visual Studio Code": 756,
+    "Cursor": 116,
+    "Kiro": 28,
+    "Antigravity IDE": 22,
+    "Devin": 10,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 528,
+    "Windows": 306,
+    "Linux": 97
+   },
+   "extensionVersion": {
+    "3.0.1": 759,
+    "3.0.0": 40,
+    "2.67.3": 17,
+    "2.69.1": 16,
+    "2.69.0": 12,
+    "2.68.0": 10,
+    "2.69.3": 10,
+    "2.66.4": 9,
+    "2.67.0": 9,
+    "2.60.1": 7,
+    "Other": 69
+   },
+   "country": {
+    "United States": 305,
+    "India": 179,
+    "United Kingdom": 91,
+    "Brazil": 57,
+    "Canada": 39,
+    "Mexico": 28,
+    "Ukraine": 26,
+    "Pakistan": 22,
+    "Colombia": 20,
+    "Spain": 15,
+    "Argentina": 13,
+    "Poland": 13,
+    "Germany": 10,
+    "Peru": 9,
+    "Portugal": 9,
+    "France": 7,
+    "Serbia": 7,
+    "Turkey": 7,
+    "Egypt": 7,
+    "Romania": 6,
+    "Korea (South)": 5,
+    "Vietnam": 5,
+    "Other": 104
+   },
+   "rokuOs": {
+    "15.3": 333,
+    "Unknown": 169,
+    "16.0": 78,
+    "Other": 11
+   },
+   "debugConnection": {
+    "debugProtocol": 370,
+    "telnet": 39
+   },
+   "resolution": {
+    "1080p": 304,
+    "Unknown": 169,
+    "720p": 124
+   }
+  },
+  {
+   "date": "2026-10-07",
+   "activeMachines": 919,
+   "activeMachines7d": 1969,
+   "activeMachines28d": null,
+   "debuggingMachines": 396,
+   "startups": 1748,
+   "debugSessions": 8945,
+   "remoteControlToggles": 399,
+   "editor": {
+    "Visual Studio Code": 762,
+    "Cursor": 109,
+    "Kiro": 23,
+    "Antigravity IDE": 20,
+    "Devin": 7,
+    "Other": 4
+   },
+   "os": {
+    "macOS": 512,
+    "Windows": 324,
+    "Linux": 84
+   },
+   "extensionVersion": {
+    "3.0.1": 777,
+    "3.0.0": 28,
+    "2.67.3": 13,
+    "2.69.3": 12,
+    "2.69.1": 12,
+    "2.69.0": 11,
+    "2.68.0": 8,
+    "2.67.0": 7,
+    "2.66.4": 5,
+    "Other": 67
+   },
+   "country": {
+    "United States": 317,
+    "India": 169,
+    "United Kingdom": 82,
+    "Canada": 53,
+    "Brazil": 52,
+    "Mexico": 33,
+    "Ukraine": 25,
+    "Pakistan": 21,
+    "Colombia": 19,
+    "Poland": 17,
+    "Argentina": 15,
+    "Germany": 14,
+    "Serbia": 13,
+    "Spain": 12,
+    "France": 8,
+    "Chile": 8,
+    "Romania": 7,
+    "Netherlands": 6,
+    "Turkey": 6,
+    "Portugal": 6,
+    "Peru": 5,
+    "Japan": 5,
+    "Uruguay": 5,
+    "Other": 87
+   },
+   "rokuOs": {
+    "15.3": 330,
+    "Unknown": 133,
+    "16.0": 67,
+    "Other": 5
+   },
+   "debugConnection": {
+    "debugProtocol": 367,
+    "telnet": 36,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 295,
+    "Unknown": 133,
+    "720p": 118
+   }
+  },
+  {
+   "date": "2026-10-08",
+   "activeMachines": 921,
+   "activeMachines7d": 1966,
+   "activeMachines28d": null,
+   "debuggingMachines": 381,
+   "startups": 1848,
+   "debugSessions": 8235,
+   "remoteControlToggles": 479,
+   "editor": {
+    "Visual Studio Code": 748,
+    "Cursor": 112,
+    "Antigravity IDE": 27,
+    "Kiro": 27,
+    "Devin": 7,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 519,
+    "Windows": 309,
+    "Linux": 97
+   },
+   "extensionVersion": {
+    "3.0.1": 777,
+    "3.0.0": 24,
+    "2.69.3": 13,
+    "2.67.3": 13,
+    "2.69.1": 12,
+    "2.67.0": 11,
+    "2.69.0": 9,
+    "2.68.0": 6,
+    "2.64.0": 5,
+    "2.60.1": 5,
+    "2.54.0": 5,
+    "Other": 61
+   },
+   "country": {
+    "United States": 317,
+    "India": 190,
+    "United Kingdom": 76,
+    "Brazil": 51,
+    "Canada": 42,
+    "Mexico": 32,
+    "Ukraine": 24,
+    "Colombia": 22,
+    "Pakistan": 18,
+    "Argentina": 12,
+    "Spain": 12,
+    "Poland": 11,
+    "France": 9,
+    "Portugal": 9,
+    "Serbia": 7,
+    "Germany": 7,
+    "Japan": 6,
+    "Netherlands": 6,
+    "Chile": 5,
+    "Vietnam": 5,
+    "China": 5,
+    "Singapore": 5,
+    "Romania": 5,
+    "Turkey": 5,
+    "Other": 95
+   },
+   "rokuOs": {
+    "15.3": 317,
+    "Unknown": 123,
+    "16.0": 70,
+    "Other": 4
+   },
+   "debugConnection": {
+    "debugProtocol": 354,
+    "telnet": 36,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 289,
+    "Unknown": 123,
+    "720p": 113
+   }
+  },
+  {
+   "date": "2026-10-09",
+   "activeMachines": 842,
+   "activeMachines7d": 1959,
+   "activeMachines28d": 3293,
+   "debuggingMachines": 358,
+   "startups": 1596,
+   "debugSessions": 7507,
+   "remoteControlToggles": 478,
+   "editor": {
+    "Visual Studio Code": 688,
+    "Cursor": 113,
+    "Antigravity IDE": 18,
+    "Kiro": 18,
+    "Devin": 8,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 450,
+    "Windows": 323,
+    "Linux": 72
+   },
+   "extensionVersion": {
+    "3.0.1": 712,
+    "3.0.0": 14,
+    "2.67.3": 13,
+    "2.69.3": 9,
+    "2.67.0": 9,
+    "2.69.1": 9,
+    "2.69.0": 8,
+    "2.68.0": 5,
+    "2.64.0": 5,
+    "2.66.4": 5,
+    "2.60.1": 5,
+    "Other": 58
+   },
+   "country": {
+    "United States": 285,
+    "India": 172,
+    "United Kingdom": 66,
+    "Canada": 48,
+    "Brazil": 42,
+    "Mexico": 33,
+    "Ukraine": 28,
+    "Pakistan": 20,
+    "Colombia": 18,
+    "Poland": 14,
+    "Spain": 10,
+    "France": 10,
+    "Argentina": 10,
+    "Serbia": 9,
+    "Germany": 8,
+    "Portugal": 6,
+    "Uruguay": 5,
+    "Netherlands": 5,
+    "Turkey": 5,
+    "Other": 98
+   },
+   "rokuOs": {
+    "15.3": 298,
+    "Unknown": 133,
+    "16.0": 70,
+    "Other": 3
+   },
+   "debugConnection": {
+    "debugProtocol": 339,
+    "telnet": 28
+   },
+   "resolution": {
+    "1080p": 268,
+    "Unknown": 133,
+    "720p": 111
+   }
+  },
+  {
+   "date": "2026-10-10",
+   "activeMachines": 292,
+   "activeMachines7d": 1969,
+   "activeMachines28d": 3313,
+   "debuggingMachines": 74,
+   "startups": 540,
+   "debugSessions": 1119,
+   "remoteControlToggles": 20,
+   "editor": {
+    "Visual Studio Code": 248,
+    "Cursor": 27,
+    "Antigravity IDE": 11,
+    "Other": 6
+   },
+   "os": {
+    "Windows": 144,
+    "macOS": 126,
+    "Linux": 24
+   },
+   "extensionVersion": {
+    "3.0.1": 258,
+    "3.0.0": 9,
+    "Other": 30
+   },
+   "country": {
+    "United States": 81,
+    "India": 32,
+    "United Kingdom": 30,
+    "Brazil": 21,
+    "Canada": 19,
+    "Mexico": 14,
+    "Pakistan": 9,
+    "Colombia": 6,
+    "Chile": 6,
+    "China": 5,
+    "Other": 75
+   },
+   "rokuOs": {
+    "15.3": 59,
+    "Unknown": 33,
+    "16.0": 12,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 70,
+    "telnet": 5
+   },
+   "resolution": {
+    "1080p": 48,
+    "Unknown": 33,
+    "720p": 25
+   }
+  },
+  {
+   "date": "2026-10-11",
+   "activeMachines": 251,
+   "activeMachines7d": 1983,
+   "activeMachines28d": 3317,
+   "debuggingMachines": 58,
+   "startups": 430,
+   "debugSessions": 779,
+   "remoteControlToggles": 9,
+   "editor": {
+    "Visual Studio Code": 217,
+    "Cursor": 22,
+    "Antigravity IDE": 7,
+    "Other": 6
+   },
+   "os": {
+    "Windows": 132,
+    "macOS": 93,
+    "Linux": 26
+   },
+   "extensionVersion": {
+    "3.0.1": 224,
+    "3.0.0": 5,
+    "Other": 27
+   },
+   "country": {
+    "United States": 82,
+    "India": 28,
+    "Brazil": 20,
+    "Mexico": 17,
+    "Canada": 11,
+    "United Kingdom": 11,
+    "Spain": 7,
+    "Ukraine": 6,
+    "Other": 73
+   },
+   "rokuOs": {
+    "15.3": 46,
+    "Unknown": 21,
+    "16.0": 10
+   },
+   "debugConnection": {
+    "debugProtocol": 50,
+    "telnet": 8
+   },
+   "resolution": {
+    "1080p": 40,
+    "Unknown": 21,
+    "720p": 19
+   }
+  },
+  {
+   "date": "2026-10-12",
+   "activeMachines": 833,
+   "activeMachines7d": 1958,
+   "activeMachines28d": 3335,
+   "debuggingMachines": 312,
+   "startups": 1675,
+   "debugSessions": 6778,
+   "remoteControlToggles": 316,
+   "editor": {
+    "Visual Studio Code": 675,
+    "Cursor": 115,
+    "Antigravity IDE": 20,
+    "Kiro": 17,
+    "Devin": 5,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 415,
+    "Windows": 328,
+    "Linux": 92,
+    "Other": 1
+   },
+   "extensionVersion": {
+    "3.0.1": 709,
+    "3.0.0": 14,
+    "2.67.3": 12,
+    "2.67.0": 9,
+    "2.69.3": 9,
+    "2.69.0": 8,
+    "2.68.0": 6,
+    "2.69.1": 6,
+    "2.55.3": 5,
+    "Other": 64
+   },
+   "country": {
+    "United States": 274,
+    "India": 197,
+    "United Kingdom": 76,
+    "Mexico": 29,
+    "Brazil": 26,
+    "Canada": 24,
+    "Ukraine": 23,
+    "Pakistan": 18,
+    "Poland": 18,
+    "Serbia": 12,
+    "Spain": 10,
+    "Hong Kong": 9,
+    "Germany": 9,
+    "Peru": 8,
+    "Netherlands": 7,
+    "Japan": 6,
+    "Colombia": 6,
+    "France": 6,
+    "Portugal": 6,
+    "Vietnam": 5,
+    "Philippines": 5,
+    "Venezuela": 5,
+    "Turkey": 5,
+    "Romania": 5,
+    "Chile": 5,
+    "Other": 96
+   },
+   "rokuOs": {
+    "15.3": 261,
+    "Unknown": 122,
+    "16.0": 52,
+    "Other": 3
+   },
+   "debugConnection": {
+    "debugProtocol": 284,
+    "telnet": 37
+   },
+   "resolution": {
+    "1080p": 249,
+    "Unknown": 122,
+    "720p": 73
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "activeMachines": 966,
+   "activeMachines7d": 1994,
+   "activeMachines28d": 3348,
+   "debuggingMachines": 392,
+   "startups": 1857,
+   "debugSessions": 8676,
+   "remoteControlToggles": 382,
+   "editor": {
+    "Visual Studio Code": 760,
+    "Cursor": 147,
+    "Antigravity IDE": 29,
+    "Kiro": 23,
+    "Devin": 9,
+    "Visual Studio Code - Insiders": 6
+   },
+   "os": {
+    "macOS": 544,
+    "Windows": 336,
+    "Linux": 89
+   },
+   "extensionVersion": {
+    "3.0.1": 818,
+    "3.0.0": 18,
+    "2.67.3": 13,
+    "2.69.1": 9,
+    "2.69.0": 9,
+    "2.68.0": 9,
+    "2.69.3": 9,
+    "2.67.0": 7,
+    "2.66.4": 7,
+    "2.60.1": 6,
+    "Other": 73
+   },
+   "country": {
+    "United States": 357,
+    "India": 187,
+    "United Kingdom": 87,
+    "Brazil": 51,
+    "Canada": 47,
+    "Ukraine": 31,
+    "Mexico": 20,
+    "Colombia": 19,
+    "Pakistan": 19,
+    "Poland": 16,
+    "Serbia": 13,
+    "Germany": 13,
+    "Argentina": 12,
+    "Spain": 11,
+    "Peru": 9,
+    "France": 8,
+    "China": 7,
+    "Portugal": 7,
+    "Japan": 6,
+    "Hong Kong": 6,
+    "Netherlands": 6,
+    "Other": 111
+   },
+   "rokuOs": {
+    "15.3": 327,
+    "Unknown": 138,
+    "16.0": 69,
+    "Other": 4
+   },
+   "debugConnection": {
+    "debugProtocol": 358,
+    "telnet": 41,
+    "Other": 3
+   },
+   "resolution": {
+    "1080p": 297,
+    "Unknown": 138,
+    "720p": 111
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "activeMachines": 964,
+   "activeMachines7d": 2019,
+   "activeMachines28d": 3352,
+   "debuggingMachines": 377,
+   "startups": 1994,
+   "debugSessions": 9280,
+   "remoteControlToggles": 603,
+   "editor": {
+    "Visual Studio Code": 795,
+    "Cursor": 118,
+    "Kiro": 23,
+    "Antigravity IDE": 22,
+    "Devin": 9,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 555,
+    "Windows": 320,
+    "Linux": 92
+   },
+   "extensionVersion": {
+    "3.0.1": 824,
+    "3.0.0": 18,
+    "2.67.3": 13,
+    "2.68.0": 10,
+    "2.67.0": 10,
+    "2.69.1": 9,
+    "2.69.3": 9,
+    "2.69.0": 8,
+    "2.60.1": 5,
+    "2.67.2": 5,
+    "2.66.3": 5,
+    "2.63.4": 5,
+    "Other": 59
+   },
+   "country": {
+    "United States": 332,
+    "India": 188,
+    "United Kingdom": 72,
+    "Brazil": 65,
+    "Canada": 52,
+    "Mexico": 35,
+    "Ukraine": 25,
+    "Pakistan": 20,
+    "Germany": 17,
+    "Colombia": 16,
+    "Poland": 16,
+    "Argentina": 14,
+    "Spain": 14,
+    "Serbia": 10,
+    "China": 7,
+    "Hong Kong": 7,
+    "France": 7,
+    "Netherlands": 7,
+    "Vietnam": 6,
+    "Taiwan": 6,
+    "Turkey": 6,
+    "Peru": 5,
+    "Other": 118
+   },
+   "rokuOs": {
+    "15.3": 291,
+    "Unknown": 145,
+    "16.0": 101,
+    "Other": 4
+   },
+   "debugConnection": {
+    "debugProtocol": 345,
+    "telnet": 41,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 283,
+    "Unknown": 145,
+    "720p": 111
+   }
+  },
+  {
+   "date": "2026-10-15",
+   "activeMachines": 927,
+   "activeMachines7d": 2013,
+   "activeMachines28d": 3351,
+   "debuggingMachines": 357,
+   "startups": 1856,
+   "debugSessions": 7928,
+   "remoteControlToggles": 247,
+   "editor": {
+    "Visual Studio Code": 775,
+    "Cursor": 102,
+    "Antigravity IDE": 25,
+    "Kiro": 18,
+    "Devin": 11,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 502,
+    "Windows": 333,
+    "Linux": 97
+   },
+   "extensionVersion": {
+    "3.0.1": 795,
+    "2.67.3": 14,
+    "2.69.1": 10,
+    "2.67.0": 8,
+    "2.68.0": 7,
+    "2.69.3": 7,
+    "2.69.0": 7,
+    "3.0.0": 7,
+    "2.60.1": 5,
+    "Other": 71
+   },
+   "country": {
+    "United States": 296,
+    "India": 182,
+    "United Kingdom": 79,
+    "Brazil": 52,
+    "Canada": 50,
+    "Ukraine": 33,
+    "Mexico": 30,
+    "Colombia": 19,
+    "Argentina": 19,
+    "Pakistan": 17,
+    "Spain": 16,
+    "Poland": 14,
+    "Germany": 10,
+    "Turkey": 9,
+    "Serbia": 8,
+    "France": 7,
+    "Australia": 6,
+    "China": 5,
+    "Japan": 5,
+    "Romania": 5,
+    "Singapore": 5,
+    "Netherlands": 5,
+    "Portugal": 5,
+    "Other": 111
+   },
+   "rokuOs": {
+    "15.3": 249,
+    "Unknown": 122,
+    "16.0": 113,
+    "Other": 5
+   },
+   "debugConnection": {
+    "debugProtocol": 331,
+    "telnet": 34,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 267,
+    "Unknown": 122,
+    "720p": 111
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "activeMachines": 828,
+   "activeMachines7d": 2019,
+   "activeMachines28d": 3345,
+   "debuggingMachines": 311,
+   "startups": 1718,
+   "debugSessions": 6339,
+   "remoteControlToggles": 251,
+   "editor": {
+    "Visual Studio Code": 705,
+    "Cursor": 89,
+    "Antigravity IDE": 16,
+    "Kiro": 12,
+    "Devin": 6,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 436,
+    "Windows": 315,
+    "Linux": 81
+   },
+   "extensionVersion": {
+    "3.0.1": 702,
+    "2.67.3": 11,
+    "2.69.3": 10,
+    "3.0.0": 10,
+    "2.69.1": 8,
+    "2.69.0": 8,
+    "2.67.0": 8,
+    "2.68.0": 7,
+    "2.60.1": 5,
+    "2.66.4": 5,
+    "Other": 57
+   },
+   "country": {
+    "United States": 264,
+    "India": 159,
+    "United Kingdom": 63,
+    "Brazil": 49,
+    "Canada": 45,
+    "Mexico": 37,
+    "Ukraine": 29,
+    "Argentina": 14,
+    "Pakistan": 14,
+    "Poland": 13,
+    "Spain": 13,
+    "Colombia": 12,
+    "France": 10,
+    "Serbia": 8,
+    "Turkey": 7,
+    "China": 6,
+    "Portugal": 6,
+    "Morocco": 5,
+    "Germany": 5,
+    "Other": 114
+   },
+   "rokuOs": {
+    "15.3": 202,
+    "16.0": 122,
+    "Unknown": 119,
+    "Other": 4
+   },
+   "debugConnection": {
+    "debugProtocol": 289,
+    "telnet": 30,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 233,
+    "Unknown": 119,
+    "720p": 95
+   }
+  },
+  {
+   "date": "2026-10-17",
+   "activeMachines": 273,
+   "activeMachines7d": 2017,
+   "activeMachines28d": 3338,
+   "debuggingMachines": 58,
+   "startups": 491,
+   "debugSessions": 787,
+   "remoteControlToggles": 36,
+   "editor": {
+    "Visual Studio Code": 228,
+    "Cursor": 30,
+    "Antigravity IDE": 9,
+    "Other": 7
+   },
+   "os": {
+    "Windows": 143,
+    "macOS": 106,
+    "Linux": 25
+   },
+   "extensionVersion": {
+    "3.0.1": 247,
+    "Other": 27
+   },
+   "country": {
+    "United States": 97,
+    "India": 40,
+    "Brazil": 23,
+    "Canada": 13,
+    "Mexico": 12,
+    "United Kingdom": 12,
+    "Pakistan": 6,
+    "Spain": 6,
+    "Ukraine": 6,
+    "Colombia": 5,
+    "Other": 56
+   },
+   "rokuOs": {
+    "15.3": 35,
+    "16.0": 21,
+    "Unknown": 20,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 53,
+    "telnet": 6
+   },
+   "resolution": {
+    "1080p": 36,
+    "720p": 21,
+    "Unknown": 20
+   }
+  },
+  {
+   "date": "2026-10-18",
+   "activeMachines": 250,
+   "activeMachines7d": 1991,
+   "activeMachines28d": 3324,
+   "debuggingMachines": 45,
+   "startups": 415,
+   "debugSessions": 888,
+   "remoteControlToggles": 18,
+   "editor": {
+    "Visual Studio Code": 215,
+    "Cursor": 19,
+    "Antigravity IDE": 10,
+    "Other": 7
+   },
+   "os": {
+    "macOS": 126,
+    "Windows": 109,
+    "Linux": 15
+   },
+   "extensionVersion": {
+    "3.0.1": 218,
+    "2.67.3": 6,
+    "Other": 30
+   },
+   "country": {
+    "United States": 77,
+    "India": 35,
+    "Brazil": 22,
+    "United Kingdom": 19,
+    "Portugal": 11,
+    "Mexico": 9,
+    "Canada": 7,
+    "Colombia": 5,
+    "Chile": 5,
+    "Ukraine": 5,
+    "Other": 56
+   },
+   "rokuOs": {
+    "15.3": 26,
+    "16.0": 19,
+    "Unknown": 14
+   },
+   "debugConnection": {
+    "debugProtocol": 39,
+    "telnet": 6
+   },
+   "resolution": {
+    "1080p": 32,
+    "Unknown": 14,
+    "720p": 12
+   }
+  },
+  {
+   "date": "2026-10-19",
+   "activeMachines": 861,
+   "activeMachines7d": 2004,
+   "activeMachines28d": 3330,
+   "debuggingMachines": 308,
+   "startups": 1638,
+   "debugSessions": 5971,
+   "remoteControlToggles": 171,
+   "editor": {
+    "Visual Studio Code": 719,
+    "Cursor": 93,
+    "Antigravity IDE": 23,
+    "Kiro": 22,
+    "Devin": 5,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 492,
+    "Windows": 287,
+    "Linux": 84,
+    "Other": 1
+   },
+   "extensionVersion": {
+    "3.0.1": 740,
+    "2.69.1": 9,
+    "2.69.3": 9,
+    "2.67.3": 9,
+    "2.69.0": 8,
+    "2.67.0": 8,
+    "2.68.0": 7,
+    "3.0.0": 5,
+    "2.60.1": 5,
+    "2.64.0": 5,
+    "Other": 61
+   },
+   "country": {
+    "United States": 301,
+    "India": 144,
+    "United Kingdom": 69,
+    "Brazil": 57,
+    "Canada": 39,
+    "Ukraine": 30,
+    "Mexico": 27,
+    "Poland": 17,
+    "Colombia": 17,
+    "Spain": 13,
+    "Argentina": 10,
+    "Chile": 9,
+    "Pakistan": 9,
+    "France": 9,
+    "Portugal": 9,
+    "Germany": 8,
+    "China": 6,
+    "Hong Kong": 6,
+    "Singapore": 6,
+    "Serbia": 6,
+    "Slovenia": 5,
+    "Romania": 5,
+    "Netherlands": 5,
+    "Turkey": 5,
+    "Other": 94
+   },
+   "rokuOs": {
+    "15.3": 191,
+    "16.0": 122,
+    "Unknown": 110,
+    "Other": 6
+   },
+   "debugConnection": {
+    "debugProtocol": 280,
+    "telnet": 34,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 241,
+    "Unknown": 110,
+    "720p": 75
+   }
+  },
+  {
+   "date": "2026-10-20",
+   "activeMachines": 809,
+   "activeMachines7d": 1965,
+   "activeMachines28d": 3326,
+   "debuggingMachines": 305,
+   "startups": 1591,
+   "debugSessions": 7006,
+   "remoteControlToggles": 230,
+   "editor": {
+    "Visual Studio Code": 667,
+    "Cursor": 95,
+    "Antigravity IDE": 21,
+    "Kiro": 14,
+    "Devin": 8,
+    "Other": 7
+   },
+   "os": {
+    "macOS": 459,
+    "Windows": 271,
+    "Linux": 83,
+    "Other": 1
+   },
+   "extensionVersion": {
+    "3.0.1": 709,
+    "2.67.3": 17,
+    "2.67.0": 9,
+    "2.69.1": 8,
+    "2.69.0": 8,
+    "2.60.1": 6,
+    "3.0.0": 6,
+    "2.69.3": 5,
+    "2.66.3": 5,
+    "Other": 43
+   },
+   "country": {
+    "United States": 294,
+    "India": 82,
+    "United Kingdom": 71,
+    "Brazil": 51,
+    "Canada": 43,
+    "Mexico": 39,
+    "Ukraine": 30,
+    "Colombia": 17,
+    "Pakistan": 17,
+    "Argentina": 14,
+    "Spain": 13,
+    "Poland": 10,
+    "France": 9,
+    "Turkey": 8,
+    "China": 8,
+    "Serbia": 8,
+    "Portugal": 8,
+    "Singapore": 7,
+    "Netherlands": 7,
+    "Chile": 6,
+    "Germany": 6,
+    "Morocco": 5,
+    "Peru": 5,
+    "Slovenia": 5,
+    "Romania": 5,
+    "Other": 95
+   },
+   "rokuOs": {
+    "15.3": 195,
+    "16.0": 125,
+    "Unknown": 114,
+    "Other": 6
+   },
+   "debugConnection": {
+    "debugProtocol": 287,
+    "telnet": 25
+   },
+   "resolution": {
+    "1080p": 237,
+    "Unknown": 114,
+    "720p": 88
+   }
+  },
+  {
+   "date": "2026-10-21",
+   "activeMachines": 885,
+   "activeMachines7d": 1958,
+   "activeMachines28d": 3323,
+   "debuggingMachines": 337,
+   "startups": 1701,
+   "debugSessions": 7272,
+   "remoteControlToggles": 259,
+   "editor": {
+    "Visual Studio Code": 725,
+    "Cursor": 112,
+    "Kiro": 20,
+    "Antigravity IDE": 19,
+    "Devin": 8,
+    "Visual Studio Code - Insiders": 5
+   },
+   "os": {
+    "macOS": 501,
+    "Windows": 290,
+    "Linux": 100
+   },
+   "extensionVersion": {
+    "3.0.1": 774,
+    "2.67.3": 14,
+    "2.69.3": 10,
+    "2.69.0": 9,
+    "2.68.0": 8,
+    "2.69.1": 7,
+    "2.60.1": 6,
+    "2.64.0": 5,
+    "3.0.0": 5,
+    "2.66.4": 5,
+    "Other": 57
+   },
+   "country": {
+    "United States": 321,
+    "India": 150,
+    "United Kingdom": 68,
+    "Brazil": 46,
+    "Canada": 38,
+    "Mexico": 30,
+    "Ukraine": 30,
+    "Colombia": 22,
+    "Argentina": 15,
+    "Pakistan": 15,
+    "Spain": 12,
+    "Poland": 11,
+    "Turkey": 9,
+    "Germany": 9,
+    "France": 9,
+    "Venezuela": 7,
+    "Serbia": 7,
+    "China": 6,
+    "Romania": 6,
+    "Chile": 5,
+    "Portugal": 5,
+    "Other": 113
+   },
+   "rokuOs": {
+    "15.3": 213,
+    "16.0": 141,
+    "Unknown": 118,
+    "Other": 5
+   },
+   "debugConnection": {
+    "debugProtocol": 311,
+    "telnet": 31,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 260,
+    "Unknown": 118,
+    "720p": 103
+   }
+  },
+  {
+   "date": "2026-10-22",
+   "activeMachines": 899,
+   "activeMachines7d": 1941,
+   "activeMachines28d": 3316,
+   "debuggingMachines": 384,
+   "startups": 1764,
+   "debugSessions": 8446,
+   "remoteControlToggles": 409,
+   "editor": {
+    "Visual Studio Code": 740,
+    "Cursor": 100,
+    "Antigravity IDE": 26,
+    "Kiro": 24,
+    "Devin": 8,
+    "Visual Studio Code - Insiders": 5,
+    "Other": 1
+   },
+   "os": {
+    "macOS": 510,
+    "Windows": 309,
+    "Linux": 85,
+    "Other": 1
+   },
+   "extensionVersion": {
+    "3.0.1": 784,
+    "2.67.3": 13,
+    "2.68.0": 10,
+    "2.67.0": 9,
+    "2.69.0": 8,
+    "2.69.3": 6,
+    "3.0.0": 6,
+    "2.60.1": 6,
+    "2.64.0": 5,
+    "2.66.4": 5,
+    "2.69.1": 5,
+    "Other": 50
+   },
+   "country": {
+    "United States": 315,
+    "India": 179,
+    "United Kingdom": 66,
+    "Brazil": 51,
+    "Canada": 41,
+    "Mexico": 29,
+    "Ukraine": 27,
+    "Colombia": 17,
+    "Argentina": 16,
+    "Pakistan": 16,
+    "Poland": 15,
+    "Germany": 13,
+    "Spain": 11,
+    "France": 10,
+    "Serbia": 9,
+    "Hong Kong": 8,
+    "Portugal": 8,
+    "Turkey": 6,
+    "Chile": 6,
+    "Costa Rica": 5,
+    "Peru": 5,
+    "Taiwan": 5,
+    "Netherlands": 5,
+    "Other": 99
+   },
+   "rokuOs": {
+    "15.3": 240,
+    "16.0": 160,
+    "Unknown": 142,
+    "Other": 4
+   },
+   "debugConnection": {
+    "debugProtocol": 352,
+    "telnet": 41,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 290,
+    "Unknown": 142,
+    "720p": 113
+   }
+  },
+  {
+   "date": "2026-10-23",
+   "activeMachines": 863,
+   "activeMachines7d": 1943,
+   "activeMachines28d": 3332,
+   "debuggingMachines": 346,
+   "startups": 1648,
+   "debugSessions": 7916,
+   "remoteControlToggles": 271,
+   "editor": {
+    "Visual Studio Code": 725,
+    "Cursor": 97,
+    "Kiro": 18,
+    "Antigravity IDE": 16,
+    "Devin": 6,
+    "Other": 4
+   },
+   "os": {
+    "macOS": 491,
+    "Windows": 292,
+    "Linux": 84
+   },
+   "extensionVersion": {
+    "3.0.1": 754,
+    "2.67.3": 12,
+    "2.68.0": 9,
+    "2.69.1": 8,
+    "2.67.0": 8,
+    "2.69.3": 7,
+    "2.69.0": 6,
+    "3.0.0": 6,
+    "Other": 63
+   },
+   "country": {
+    "United States": 298,
+    "India": 176,
+    "United Kingdom": 67,
+    "Brazil": 53,
+    "Canada": 47,
+    "Mexico": 31,
+    "Ukraine": 25,
+    "Pakistan": 17,
+    "Colombia": 16,
+    "Poland": 11,
+    "Spain": 10,
+    "Argentina": 10,
+    "Germany": 9,
+    "China": 8,
+    "Serbia": 8,
+    "France": 8,
+    "Netherlands": 8,
+    "Portugal": 8,
+    "Turkey": 7,
+    "Hong Kong": 7,
+    "Chile": 6,
+    "Peru": 5,
+    "Vietnam": 5,
+    "Japan": 5,
+    "Philippines": 5,
+    "Other": 83
+   },
+   "rokuOs": {
+    "15.3": 220,
+    "16.0": 139,
+    "Unknown": 135
+   },
+   "debugConnection": {
+    "debugProtocol": 325,
+    "telnet": 30
+   },
+   "resolution": {
+    "1080p": 262,
+    "Unknown": 135,
+    "720p": 98
+   }
+  },
+  {
+   "date": "2026-10-24",
+   "activeMachines": 238,
+   "activeMachines7d": 1928,
+   "activeMachines28d": 3311,
+   "debuggingMachines": 53,
+   "startups": 458,
+   "debugSessions": 1339,
+   "remoteControlToggles": 42,
+   "editor": {
+    "Visual Studio Code": 199,
+    "Cursor": 25,
+    "Antigravity IDE": 10,
+    "Other": 5
+   },
+   "os": {
+    "Windows": 122,
+    "macOS": 96,
+    "Linux": 22
+   },
+   "extensionVersion": {
+    "3.0.1": 215,
+    "Other": 23
+   },
+   "country": {
+    "United States": 76,
+    "India": 38,
+    "Mexico": 16,
+    "Canada": 14,
+    "Brazil": 14,
+    "United Kingdom": 11,
+    "Colombia": 9,
+    "Portugal": 5,
+    "Other": 60
+   },
+   "rokuOs": {
+    "15.3": 38,
+    "Unknown": 22,
+    "16.0": 15,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 47,
+    "telnet": 6
+   },
+   "resolution": {
+    "1080p": 37,
+    "Unknown": 22,
+    "720p": 17
+   }
+  },
+  {
+   "date": "2026-10-25",
+   "activeMachines": 260,
+   "activeMachines7d": 1941,
+   "activeMachines28d": 3304,
+   "debuggingMachines": 50,
+   "startups": 421,
+   "debugSessions": 1300,
+   "remoteControlToggles": 18,
+   "editor": {
+    "Visual Studio Code": 230,
+    "Cursor": 15,
+    "Antigravity IDE": 12,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 121,
+    "Windows": 113,
+    "Linux": 26
+   },
+   "extensionVersion": {
+    "3.0.1": 230,
+    "Other": 30
+   },
+   "country": {
+    "United States": 78,
+    "India": 26,
+    "United Kingdom": 23,
+    "Mexico": 15,
+    "Brazil": 14,
+    "Portugal": 12,
+    "Canada": 10,
+    "Ukraine": 7,
+    "Colombia": 5,
+    "Pakistan": 5,
+    "Germany": 5,
+    "Spain": 5,
+    "Other": 61
+   },
+   "rokuOs": {
+    "15.3": 29,
+    "16.0": 19,
+    "Unknown": 14
+   },
+   "debugConnection": {
+    "debugProtocol": 47,
+    "telnet": 5
+   },
+   "resolution": {
+    "1080p": 38,
+    "Unknown": 14,
+    "720p": 10
+   }
+  },
+  {
+   "date": "2026-10-26",
+   "activeMachines": 891,
+   "activeMachines7d": 1936,
+   "activeMachines28d": 3299,
+   "debuggingMachines": 340,
+   "startups": 1752,
+   "debugSessions": 7215,
+   "remoteControlToggles": 276,
+   "editor": {
+    "Visual Studio Code": 728,
+    "Cursor": 106,
+    "Kiro": 28,
+    "Antigravity IDE": 21,
+    "Devin": 10,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 505,
+    "Windows": 295,
+    "Linux": 98
+   },
+   "extensionVersion": {
+    "3.0.1": 782,
+    "2.67.3": 10,
+    "2.69.0": 9,
+    "3.0.0": 8,
+    "2.67.0": 8,
+    "2.60.1": 7,
+    "2.68.0": 7,
+    "2.69.1": 5,
+    "2.66.4": 5,
+    "Other": 57
+   },
+   "country": {
+    "United States": 289,
+    "India": 186,
+    "United Kingdom": 58,
+    "Brazil": 51,
+    "Canada": 46,
+    "Mexico": 31,
+    "Ukraine": 28,
+    "Colombia": 22,
+    "Pakistan": 18,
+    "Argentina": 14,
+    "Poland": 14,
+    "Germany": 13,
+    "Spain": 13,
+    "Portugal": 9,
+    "Serbia": 8,
+    "Hong Kong": 7,
+    "France": 7,
+    "Chile": 7,
+    "Turkey": 6,
+    "Philippines": 5,
+    "Other": 117
+   },
+   "rokuOs": {
+    "15.3": 219,
+    "16.0": 135,
+    "Unknown": 127,
+    "Other": 3
+   },
+   "debugConnection": {
+    "debugProtocol": 310,
+    "telnet": 42
+   },
+   "resolution": {
+    "1080p": 275,
+    "Unknown": 127,
+    "720p": 87
+   }
+  },
+  {
+   "date": "2026-10-27",
+   "activeMachines": 884,
+   "activeMachines7d": 1924,
+   "activeMachines28d": 3273,
+   "debuggingMachines": 348,
+   "startups": 1674,
+   "debugSessions": 8055,
+   "remoteControlToggles": 272,
+   "editor": {
+    "Visual Studio Code": 738,
+    "Cursor": 104,
+    "Kiro": 19,
+    "Antigravity IDE": 11,
+    "Devin": 8,
+    "Other": 5
+   },
+   "os": {
+    "macOS": 489,
+    "Windows": 310,
+    "Linux": 87,
+    "Other": 1
+   },
+   "extensionVersion": {
+    "3.0.1": 771,
+    "2.67.0": 12,
+    "2.68.0": 9,
+    "2.67.3": 8,
+    "2.69.0": 7,
+    "2.69.1": 5,
+    "2.60.1": 5,
+    "3.0.0": 5,
+    "Other": 65
+   },
+   "country": {
+    "United States": 304,
+    "India": 185,
+    "United Kingdom": 71,
+    "Canada": 51,
+    "Brazil": 49,
+    "Mexico": 28,
+    "Ukraine": 25,
+    "Pakistan": 19,
+    "Colombia": 17,
+    "Poland": 16,
+    "Argentina": 11,
+    "Germany": 11,
+    "Hong Kong": 8,
+    "Spain": 8,
+    "China": 7,
+    "Serbia": 7,
+    "France": 7,
+    "Turkey": 6,
+    "Netherlands": 6,
+    "Chile": 5,
+    "Japan": 5,
+    "Portugal": 5,
+    "Peru": 5,
+    "Other": 83
+   },
+   "rokuOs": {
+    "15.3": 231,
+    "Unknown": 142,
+    "16.0": 134,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 324,
+    "telnet": 35
+   },
+   "resolution": {
+    "1080p": 275,
+    "Unknown": 142,
+    "720p": 89
+   }
+  },
+  {
+   "date": "2026-10-28",
+   "activeMachines": 884,
+   "activeMachines7d": 1931,
+   "activeMachines28d": 3254,
+   "debuggingMachines": 349,
+   "startups": 1728,
+   "debugSessions": 7387,
+   "remoteControlToggles": 361,
+   "editor": {
+    "Visual Studio Code": 734,
+    "Cursor": 104,
+    "Antigravity IDE": 22,
+    "Kiro": 17,
+    "Devin": 7,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 486,
+    "Windows": 318,
+    "Linux": 89
+   },
+   "extensionVersion": {
+    "3.0.1": 771,
+    "2.67.3": 10,
+    "2.68.0": 9,
+    "2.67.0": 9,
+    "2.60.1": 8,
+    "2.69.0": 6,
+    "2.69.3": 5,
+    "Other": 73
+   },
+   "country": {
+    "United States": 286,
+    "India": 183,
+    "United Kingdom": 69,
+    "Brazil": 55,
+    "Canada": 43,
+    "Ukraine": 30,
+    "Mexico": 29,
+    "Pakistan": 19,
+    "Germany": 17,
+    "Poland": 16,
+    "Colombia": 14,
+    "Argentina": 12,
+    "Serbia": 12,
+    "Spain": 10,
+    "Hong Kong": 9,
+    "Portugal": 9,
+    "China": 6,
+    "Peru": 6,
+    "France": 6,
+    "Vietnam": 5,
+    "Turkey": 5,
+    "Chile": 5,
+    "Other": 93
+   },
+   "rokuOs": {
+    "15.3": 224,
+    "16.0": 137,
+    "Unknown": 131,
+    "Other": 2
+   },
+   "debugConnection": {
+    "debugProtocol": 318,
+    "telnet": 38,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 266,
+    "Unknown": 131,
+    "720p": 99
+   }
+  },
+  {
+   "date": "2026-10-29",
+   "activeMachines": 903,
+   "activeMachines7d": 1954,
+   "activeMachines28d": 3278,
+   "debuggingMachines": 338,
+   "startups": 1751,
+   "debugSessions": 7237,
+   "remoteControlToggles": 337,
+   "editor": {
+    "Visual Studio Code": 749,
+    "Cursor": 103,
+    "Antigravity IDE": 22,
+    "Kiro": 19,
+    "Devin": 9,
+    "Other": 4
+   },
+   "os": {
+    "macOS": 508,
+    "Windows": 309,
+    "Linux": 91
+   },
+   "extensionVersion": {
+    "3.0.1": 793,
+    "2.68.0": 11,
+    "2.67.0": 10,
+    "2.67.3": 9,
+    "2.60.1": 8,
+    "2.69.3": 7,
+    "2.66.4": 5,
+    "Other": 72
+   },
+   "country": {
+    "United States": 315,
+    "India": 167,
+    "United Kingdom": 68,
+    "Brazil": 53,
+    "Canada": 38,
+    "Mexico": 32,
+    "Ukraine": 31,
+    "Colombia": 24,
+    "Pakistan": 23,
+    "Poland": 18,
+    "Argentina": 11,
+    "Germany": 11,
+    "Spain": 8,
+    "Serbia": 7,
+    "Chile": 7,
+    "Netherlands": 6,
+    "Japan": 5,
+    "Turkey": 5,
+    "France": 5,
+    "Portugal": 5,
+    "Other": 111
+   },
+   "rokuOs": {
+    "15.3": 219,
+    "16.0": 144,
+    "Unknown": 119,
+    "Other": 3
+   },
+   "debugConnection": {
+    "debugProtocol": 309,
+    "telnet": 36
+   },
+   "resolution": {
+    "1080p": 266,
+    "Unknown": 119,
+    "720p": 94
+   }
+  },
+  {
+   "date": "2026-10-30",
+   "activeMachines": 811,
+   "activeMachines7d": 1954,
+   "activeMachines28d": 3289,
+   "debuggingMachines": 301,
+   "startups": 1485,
+   "debugSessions": 5963,
+   "remoteControlToggles": 320,
+   "editor": {
+    "Visual Studio Code": 684,
+    "Cursor": 81,
+    "Antigravity IDE": 23,
+    "Kiro": 20,
+    "Devin": 5,
+    "Other": 1
+   },
+   "os": {
+    "macOS": 439,
+    "Windows": 309,
+    "Linux": 65
+   },
+   "extensionVersion": {
+    "3.0.1": 710,
+    "2.68.0": 9,
+    "2.67.0": 8,
+    "2.67.3": 8,
+    "2.60.1": 8,
+    "2.69.0": 7,
+    "Other": 63
+   },
+   "country": {
+    "United States": 267,
+    "India": 164,
+    "United Kingdom": 58,
+    "Canada": 42,
+    "Brazil": 41,
+    "Mexico": 28,
+    "Ukraine": 26,
+    "Pakistan": 18,
+    "Poland": 18,
+    "Colombia": 14,
+    "Germany": 13,
+    "Portugal": 13,
+    "Argentina": 12,
+    "France": 10,
+    "Turkey": 9,
+    "Spain": 9,
+    "Serbia": 7,
+    "Vietnam": 6,
+    "Netherlands": 6,
+    "Taiwan": 5,
+    "Philippines": 5,
+    "Other": 95
+   },
+   "rokuOs": {
+    "15.3": 188,
+    "16.0": 131,
+    "Unknown": 105,
+    "Other": 3
+   },
+   "debugConnection": {
+    "debugProtocol": 278,
+    "telnet": 30,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 238,
+    "Unknown": 105,
+    "720p": 84
+   }
+  },
+  {
+   "date": "2026-10-31",
+   "activeMachines": 244,
+   "activeMachines7d": 1946,
+   "activeMachines28d": 3282,
+   "debuggingMachines": 61,
+   "startups": 396,
+   "debugSessions": 926,
+   "remoteControlToggles": 39,
+   "editor": {
+    "Visual Studio Code": 213,
+    "Antigravity IDE": 14,
+    "Cursor": 12,
+    "Other": 8
+   },
+   "os": {
+    "Windows": 134,
+    "macOS": 84,
+    "Linux": 26
+   },
+   "extensionVersion": {
+    "3.0.1": 224,
+    "Other": 21
+   },
+   "country": {
+    "United States": 84,
+    "India": 35,
+    "Brazil": 20,
+    "Mexico": 19,
+    "Canada": 9,
+    "United Kingdom": 8,
+    "Pakistan": 7,
+    "Other": 72
+   },
+   "rokuOs": {
+    "15.3": 36,
+    "16.0": 23,
+    "Unknown": 22
+   },
+   "debugConnection": {
+    "debugProtocol": 54,
+    "telnet": 7
+   },
+   "resolution": {
+    "1080p": 40,
+    "Unknown": 22,
+    "720p": 19
+   }
+  },
+  {
+   "date": "2026-11-01",
+   "activeMachines": 232,
+   "activeMachines7d": 1931,
+   "activeMachines28d": 3290,
+   "debuggingMachines": 51,
+   "startups": 379,
+   "debugSessions": 1096,
+   "remoteControlToggles": 63,
+   "editor": {
+    "Visual Studio Code": 199,
+    "Cursor": 19,
+    "Antigravity IDE": 12,
+    "Other": 4
+   },
+   "os": {
+    "Windows": 110,
+    "macOS": 103,
+    "Linux": 19
+   },
+   "extensionVersion": {
+    "3.0.1": 203,
+    "2.68.0": 5,
+    "Other": 25
+   },
+   "country": {
+    "United States": 77,
+    "India": 35,
+    "Brazil": 18,
+    "United Kingdom": 16,
+    "Canada": 15,
+    "Mexico": 8,
+    "Ukraine": 6,
+    "Germany": 5,
+    "Other": 57
+   },
+   "rokuOs": {
+    "15.3": 30,
+    "16.0": 20,
+    "Unknown": 18
+   },
+   "debugConnection": {
+    "debugProtocol": 45,
+    "telnet": 12
+   },
+   "resolution": {
+    "1080p": 33,
+    "720p": 18,
+    "Unknown": 18
+   }
+  },
+  {
+   "date": "2026-11-02",
+   "activeMachines": 850,
+   "activeMachines7d": 1946,
+   "activeMachines28d": 3273,
+   "debuggingMachines": 324,
+   "startups": 1719,
+   "debugSessions": 7277,
+   "remoteControlToggles": 321,
+   "editor": {
+    "Visual Studio Code": 696,
+    "Cursor": 101,
+    "Kiro": 28,
+    "Antigravity IDE": 15,
+    "Devin": 11,
+    "Other": 4
+   },
+   "os": {
+    "macOS": 470,
+    "Windows": 291,
+    "Linux": 92
+   },
+   "extensionVersion": {
+    "3.0.1": 741,
+    "2.67.0": 9,
+    "2.67.3": 7,
+    "2.69.0": 6,
+    "2.68.0": 5,
+    "2.66.4": 5,
+    "2.69.1": 5,
+    "2.60.1": 5,
+    "Other": 73
+   },
+   "country": {
+    "United States": 294,
+    "India": 172,
+    "United Kingdom": 67,
+    "Canada": 51,
+    "Ukraine": 36,
+    "Pakistan": 23,
+    "Poland": 20,
+    "Brazil": 16,
+    "Germany": 15,
+    "Argentina": 14,
+    "Mexico": 13,
+    "Spain": 12,
+    "Serbia": 10,
+    "France": 10,
+    "Portugal": 9,
+    "Turkey": 7,
+    "Colombia": 7,
+    "Japan": 6,
+    "Hong Kong": 6,
+    "Netherlands": 6,
+    "Peru": 6,
+    "Other": 100
+   },
+   "rokuOs": {
+    "15.3": 213,
+    "16.0": 125,
+    "Unknown": 123,
+    "Other": 2
+   },
+   "debugConnection": {
+    "debugProtocol": 289,
+    "telnet": 43,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 256,
+    "Unknown": 123,
+    "720p": 84
+   }
+  },
+  {
+   "date": "2026-11-03",
+   "activeMachines": 959,
+   "activeMachines7d": 1988,
+   "activeMachines28d": 3279,
+   "debuggingMachines": 378,
+   "startups": 1930,
+   "debugSessions": 8607,
+   "remoteControlToggles": 356,
+   "editor": {
+    "Visual Studio Code": 804,
+    "Cursor": 107,
+    "Kiro": 24,
+    "Antigravity IDE": 19,
+    "Devin": 8,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 534,
+    "Windows": 336,
+    "Linux": 93
+   },
+   "extensionVersion": {
+    "3.0.1": 839,
+    "2.67.3": 10,
+    "2.67.0": 9,
+    "2.69.0": 8,
+    "2.63.4": 5,
+    "2.68.0": 5,
+    "2.60.1": 5,
+    "2.66.4": 5,
+    "Other": 75
+   },
+   "country": {
+    "United States": 332,
+    "India": 192,
+    "United Kingdom": 78,
+    "Brazil": 47,
+    "Canada": 47,
+    "Mexico": 35,
+    "Ukraine": 31,
+    "Colombia": 20,
+    "Pakistan": 17,
+    "Poland": 16,
+    "Argentina": 16,
+    "Germany": 11,
+    "Spain": 10,
+    "France": 8,
+    "Serbia": 8,
+    "Netherlands": 8,
+    "Turkey": 7,
+    "Japan": 6,
+    "Chile": 6,
+    "Peru": 6,
+    "China": 5,
+    "Other": 116
+   },
+   "rokuOs": {
+    "15.3": 238,
+    "16.0": 153,
+    "Unknown": 140,
+    "Other": 8
+   },
+   "debugConnection": {
+    "debugProtocol": 344,
+    "telnet": 42,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 284,
+    "Unknown": 140,
+    "720p": 108
+   }
+  },
+  {
+   "date": "2026-11-04",
+   "activeMachines": 912,
+   "activeMachines7d": 1994,
+   "activeMachines28d": 3282,
+   "debuggingMachines": 352,
+   "startups": 1867,
+   "debugSessions": 7975,
+   "remoteControlToggles": 318,
+   "editor": {
+    "Visual Studio Code": 758,
+    "Cursor": 103,
+    "Kiro": 25,
+    "Antigravity IDE": 17,
+    "Devin": 9,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 494,
+    "Windows": 344,
+    "Linux": 76
+   },
+   "extensionVersion": {
+    "3.0.1": 803,
+    "2.67.0": 11,
+    "2.67.3": 9,
+    "2.66.4": 7,
+    "2.60.1": 7,
+    "2.68.0": 6,
+    "2.69.1": 5,
+    "Other": 73
+   },
+   "country": {
+    "United States": 288,
+    "India": 188,
+    "United Kingdom": 77,
+    "Brazil": 49,
+    "Canada": 43,
+    "Mexico": 35,
+    "Ukraine": 26,
+    "Colombia": 20,
+    "Pakistan": 18,
+    "Poland": 16,
+    "Argentina": 13,
+    "Spain": 10,
+    "Germany": 8,
+    "France": 8,
+    "Portugal": 8,
+    "Chile": 7,
+    "China": 7,
+    "Turkey": 7,
+    "Serbia": 7,
+    "Morocco": 6,
+    "Peru": 6,
+    "Netherlands": 6,
+    "Vietnam": 5,
+    "Hong Kong": 5,
+    "Romania": 5,
+    "Israel": 5,
+    "Venezuela": 5,
+    "Other": 95
+   },
+   "rokuOs": {
+    "15.3": 227,
+    "16.0": 142,
+    "Unknown": 131,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 314,
+    "telnet": 46,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 269,
+    "Unknown": 131,
+    "720p": 101
+   }
+  },
+  {
+   "date": "2026-11-05",
+   "activeMachines": 847,
+   "activeMachines7d": 1981,
+   "activeMachines28d": 3270,
+   "debuggingMachines": 343,
+   "startups": 1676,
+   "debugSessions": 7273,
+   "remoteControlToggles": 428,
+   "editor": {
+    "Visual Studio Code": 706,
+    "Cursor": 99,
+    "Kiro": 20,
+    "Antigravity IDE": 14,
+    "Devin": 8,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 467,
+    "Windows": 309,
+    "Linux": 74
+   },
+   "extensionVersion": {
+    "3.0.1": 744,
+    "2.67.0": 9,
+    "2.69.0": 7,
+    "2.67.3": 6,
+    "3.0.0": 6,
+    "2.68.0": 5,
+    "Other": 73
+   },
+   "country": {
+    "United States": 292,
+    "India": 165,
+    "United Kingdom": 69,
+    "Brazil": 47,
+    "Canada": 40,
+    "Mexico": 33,
+    "Ukraine": 30,
+    "Pakistan": 20,
+    "Colombia": 18,
+    "Argentina": 17,
+    "Poland": 16,
+    "Portugal": 12,
+    "Serbia": 9,
+    "Spain": 9,
+    "Germany": 8,
+    "Turkey": 6,
+    "Morocco": 6,
+    "France": 6,
+    "Vietnam": 5,
+    "Other": 108
+   },
+   "rokuOs": {
+    "15.3": 213,
+    "16.0": 151,
+    "Unknown": 132
+   },
+   "debugConnection": {
+    "debugProtocol": 314,
+    "telnet": 38,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 263,
+    "Unknown": 132,
+    "720p": 94
+   }
+  },
+  {
+   "date": "2026-11-06",
+   "activeMachines": 822,
+   "activeMachines7d": 1953,
+   "activeMachines28d": 3280,
+   "debuggingMachines": 316,
+   "startups": 1513,
+   "debugSessions": 5893,
+   "remoteControlToggles": 205,
+   "editor": {
+    "Visual Studio Code": 706,
+    "Cursor": 75,
+    "Kiro": 22,
+    "Antigravity IDE": 15,
+    "Devin": 5,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 449,
+    "Windows": 305,
+    "Linux": 72
+   },
+   "extensionVersion": {
+    "3.0.1": 722,
+    "2.67.3": 8,
+    "2.67.0": 7,
+    "Other": 88
+   },
+   "country": {
+    "United States": 284,
+    "India": 145,
+    "United Kingdom": 60,
+    "Brazil": 51,
+    "Canada": 36,
+    "Mexico": 35,
+    "Ukraine": 26,
+    "Argentina": 16,
+    "Pakistan": 15,
+    "Colombia": 13,
+    "Poland": 13,
+    "Spain": 12,
+    "Turkey": 10,
+    "France": 10,
+    "Portugal": 9,
+    "China": 7,
+    "Germany": 7,
+    "Japan": 6,
+    "Chile": 6,
+    "Serbia": 6,
+    "Korea (South)": 5,
+    "Taiwan": 5,
+    "Other": 95
+   },
+   "rokuOs": {
+    "15.3": 194,
+    "16.0": 136,
+    "Unknown": 117,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 291,
+    "telnet": 30,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 247,
+    "Unknown": 117,
+    "720p": 83
+   }
+  },
+  {
+   "date": "2026-11-07",
+   "activeMachines": 259,
+   "activeMachines7d": 1952,
+   "activeMachines28d": 3277,
+   "debuggingMachines": 47,
+   "startups": 449,
+   "debugSessions": 1206,
+   "remoteControlToggles": 29,
+   "editor": {
+    "Visual Studio Code": 227,
+    "Cursor": 23,
+    "Antigravity IDE": 5,
+    "Other": 8
+   },
+   "os": {
+    "Windows": 125,
+    "macOS": 116,
+    "Linux": 18
+   },
+   "extensionVersion": {
+    "3.0.1": 232,
+    "Other": 29
+   },
+   "country": {
+    "United States": 90,
+    "India": 24,
+    "United Kingdom": 22,
+    "Brazil": 19,
+    "Mexico": 18,
+    "Canada": 13,
+    "Pakistan": 9,
+    "Other": 71
+   },
+   "rokuOs": {
+    "15.3": 26,
+    "16.0": 22,
+    "Unknown": 14
+   },
+   "debugConnection": {
+    "debugProtocol": 41,
+    "telnet": 5,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 28,
+    "720p": 21,
+    "Unknown": 14
+   }
+  },
+  {
+   "date": "2026-11-08",
+   "activeMachines": 208,
+   "activeMachines7d": 1943,
+   "activeMachines28d": 3269,
+   "debuggingMachines": 41,
+   "startups": 383,
+   "debugSessions": 1272,
+   "remoteControlToggles": 42,
+   "editor": {
+    "Visual Studio Code": 189,
+    "Antigravity IDE": 8,
+    "Cursor": 6,
+    "Other": 7
+   },
+   "os": {
+    "Windows": 109,
+    "macOS": 76,
+    "Linux": 24
+   },
+   "extensionVersion": {
+    "3.0.1": 192,
+    "Other": 18
+   },
+   "country": {
+    "United States": 79,
+    "Brazil": 18,
+    "Mexico": 17,
+    "India": 14,
+    "Canada": 10,
+    "United Kingdom": 7,
+    "Colombia": 5,
+    "Turkey": 5,
+    "Other": 60
+   },
+   "rokuOs": {
+    "15.3": 23,
+    "Unknown": 18,
+    "16.0": 18
+   },
+   "debugConnection": {
+    "debugProtocol": 39,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 26,
+    "720p": 19,
+    "Unknown": 18
+   }
+  },
+  {
+   "date": "2026-11-09",
+   "activeMachines": 737,
+   "activeMachines7d": 1929,
+   "activeMachines28d": 3261,
+   "debuggingMachines": 251,
+   "startups": 1449,
+   "debugSessions": 5369,
+   "remoteControlToggles": 190,
+   "editor": {
+    "Visual Studio Code": 602,
+    "Cursor": 92,
+    "Kiro": 22,
+    "Antigravity IDE": 13,
+    "Devin": 9,
+    "Other": 1
+   },
+   "os": {
+    "macOS": 420,
+    "Windows": 247,
+    "Linux": 71
+   },
+   "extensionVersion": {
+    "3.0.1": 650,
+    "2.67.3": 8,
+    "2.67.0": 6,
+    "3.0.0": 5,
+    "2.60.1": 5,
+    "Other": 64
+   },
+   "country": {
+    "United States": 266,
+    "India": 81,
+    "United Kingdom": 63,
+    "Brazil": 46,
+    "Canada": 41,
+    "Mexico": 36,
+    "Ukraine": 31,
+    "Colombia": 20,
+    "Poland": 17,
+    "Pakistan": 12,
+    "Serbia": 11,
+    "Spain": 9,
+    "France": 8,
+    "China": 7,
+    "Turkey": 7,
+    "Argentina": 7,
+    "Hong Kong": 6,
+    "Philippines": 5,
+    "Germany": 5,
+    "Romania": 5,
+    "Portugal": 5,
+    "Other": 100
+   },
+   "rokuOs": {
+    "15.3": 153,
+    "16.0": 100,
+    "Unknown": 83,
+    "15.2": 5,
+    "Other": 2
+   },
+   "debugConnection": {
+    "debugProtocol": 226,
+    "telnet": 27
+   },
+   "resolution": {
+    "1080p": 185,
+    "Unknown": 83,
+    "720p": 72
+   }
+  },
+  {
+   "date": "2026-11-10",
+   "activeMachines": 849,
+   "activeMachines7d": 1936,
+   "activeMachines28d": 3252,
+   "debuggingMachines": 309,
+   "startups": 1549,
+   "debugSessions": 5947,
+   "remoteControlToggles": 240,
+   "editor": {
+    "Visual Studio Code": 704,
+    "Cursor": 100,
+    "Kiro": 21,
+    "Antigravity IDE": 13,
+    "Devin": 10,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 459,
+    "Windows": 306,
+    "Linux": 86,
+    "Other": 1
+   },
+   "extensionVersion": {
+    "3.0.1": 750,
+    "2.60.1": 11,
+    "2.67.0": 8,
+    "2.67.3": 7,
+    "2.68.0": 6,
+    "2.66.3": 6,
+    "Other": 67
+   },
+   "country": {
+    "United States": 316,
+    "India": 111,
+    "United Kingdom": 66,
+    "Brazil": 56,
+    "Canada": 44,
+    "Mexico": 29,
+    "Ukraine": 28,
+    "Colombia": 22,
+    "Pakistan": 20,
+    "Poland": 17,
+    "Germany": 14,
+    "Spain": 13,
+    "Turkey": 10,
+    "Argentina": 8,
+    "Serbia": 8,
+    "France": 7,
+    "Japan": 6,
+    "China": 6,
+    "Singapore": 6,
+    "Morocco": 5,
+    "Hong Kong": 5,
+    "Vietnam": 5,
+    "Netherlands": 5,
+    "Portugal": 5,
+    "Other": 92
+   },
+   "rokuOs": {
+    "15.3": 182,
+    "16.0": 128,
+    "Unknown": 90,
+    "Other": 4
+   },
+   "debugConnection": {
+    "debugProtocol": 282,
+    "telnet": 33,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 232,
+    "Unknown": 90,
+    "720p": 87
+   }
+  },
+  {
+   "date": "2026-11-11",
+   "activeMachines": 832,
+   "activeMachines7d": 1902,
+   "activeMachines28d": 3240,
+   "debuggingMachines": 280,
+   "startups": 1628,
+   "debugSessions": 5762,
+   "remoteControlToggles": 215,
+   "editor": {
+    "Visual Studio Code": 683,
+    "Cursor": 101,
+    "Kiro": 22,
+    "Antigravity IDE": 17,
+    "Devin": 10,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 456,
+    "Windows": 299,
+    "Linux": 80,
+    "Other": 1
+   },
+   "extensionVersion": {
+    "3.0.1": 747,
+    "2.67.0": 10,
+    "2.67.3": 7,
+    "2.68.0": 6,
+    "2.60.1": 5,
+    "Other": 59
+   },
+   "country": {
+    "United States": 301,
+    "India": 136,
+    "United Kingdom": 71,
+    "Brazil": 50,
+    "Mexico": 36,
+    "Ukraine": 32,
+    "Canada": 23,
+    "Colombia": 19,
+    "Pakistan": 15,
+    "Argentina": 13,
+    "Spain": 11,
+    "Germany": 10,
+    "Poland": 10,
+    "China": 9,
+    "Chile": 8,
+    "Netherlands": 6,
+    "Japan": 5,
+    "Other": 121
+   },
+   "rokuOs": {
+    "16.0": 187,
+    "15.3": 133,
+    "Unknown": 106,
+    "Other": 3
+   },
+   "debugConnection": {
+    "debugProtocol": 257,
+    "telnet": 28
+   },
+   "resolution": {
+    "1080p": 208,
+    "Unknown": 106,
+    "720p": 86
+   }
+  },
+  {
+   "date": "2026-11-12",
+   "activeMachines": 904,
+   "activeMachines7d": 1914,
+   "activeMachines28d": 3241,
+   "debuggingMachines": 343,
+   "startups": 1756,
+   "debugSessions": 6599,
+   "remoteControlToggles": 308,
+   "editor": {
+    "Visual Studio Code": 751,
+    "Cursor": 103,
+    "Kiro": 22,
+    "Antigravity IDE": 17,
+    "Devin": 9,
+    "Other": 5
+   },
+   "os": {
+    "macOS": 487,
+    "Windows": 336,
+    "Linux": 82,
+    "Other": 1
+   },
+   "extensionVersion": {
+    "3.0.1": 798,
+    "2.67.0": 10,
+    "2.67.3": 9,
+    "3.0.0": 7,
+    "2.69.0": 6,
+    "2.66.4": 5,
+    "2.68.0": 5,
+    "2.60.1": 5,
+    "Other": 63
+   },
+   "country": {
+    "United States": 295,
+    "India": 171,
+    "United Kingdom": 79,
+    "Brazil": 62,
+    "Canada": 50,
+    "Mexico": 41,
+    "Ukraine": 24,
+    "Colombia": 18,
+    "Pakistan": 16,
+    "Spain": 15,
+    "Poland": 14,
+    "Germany": 12,
+    "France": 11,
+    "Argentina": 11,
+    "China": 8,
+    "Portugal": 8,
+    "Turkey": 7,
+    "Serbia": 7,
+    "Australia": 5,
+    "Hong Kong": 5,
+    "Peru": 5,
+    "Romania": 5,
+    "Other": 97
+   },
+   "rokuOs": {
+    "16.0": 281,
+    "Unknown": 135,
+    "15.3": 75,
+    "Other": 5
+   },
+   "debugConnection": {
+    "debugProtocol": 310,
+    "telnet": 35,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 263,
+    "Unknown": 135,
+    "720p": 94
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "activeMachines": 816,
+   "activeMachines7d": 1923,
+   "activeMachines28d": 3241,
+   "debuggingMachines": 306,
+   "startups": 1484,
+   "debugSessions": 6470,
+   "remoteControlToggles": 227,
+   "editor": {
+    "Visual Studio Code": 669,
+    "Cursor": 96,
+    "Antigravity IDE": 18,
+    "Kiro": 18,
+    "Devin": 7,
+    "Visual Studio Code - Insiders": 5,
+    "Other": 4
+   },
+   "os": {
+    "macOS": 428,
+    "Windows": 321,
+    "Linux": 68
+   },
+   "extensionVersion": {
+    "3.0.1": 728,
+    "2.67.0": 8,
+    "2.67.3": 7,
+    "2.60.1": 6,
+    "3.0.0": 6,
+    "2.68.0": 5,
+    "Other": 58
+   },
+   "country": {
+    "United States": 249,
+    "India": 159,
+    "United Kingdom": 61,
+    "Brazil": 60,
+    "Canada": 43,
+    "Mexico": 41,
+    "Ukraine": 24,
+    "Pakistan": 19,
+    "Poland": 16,
+    "Colombia": 14,
+    "Spain": 13,
+    "Argentina": 12,
+    "Germany": 10,
+    "France": 8,
+    "China": 7,
+    "Hong Kong": 7,
+    "Thailand": 7,
+    "Serbia": 7,
+    "Japan": 6,
+    "Korea (South)": 6,
+    "Turkey": 5,
+    "Netherlands": 5,
+    "Other": 81
+   },
+   "rokuOs": {
+    "16.0": 258,
+    "Unknown": 119,
+    "15.3": 60,
+    "Other": 2
+   },
+   "debugConnection": {
+    "debugProtocol": 278,
+    "telnet": 35,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 229,
+    "Unknown": 119,
+    "720p": 95
+   }
+  },
+  {
+   "date": "2026-11-14",
+   "activeMachines": 277,
+   "activeMachines7d": 1928,
+   "activeMachines28d": 3240,
+   "debuggingMachines": 54,
+   "startups": 487,
+   "debugSessions": 1054,
+   "remoteControlToggles": 49,
+   "editor": {
+    "Visual Studio Code": 238,
+    "Cursor": 17,
+    "Antigravity IDE": 10,
+    "Kiro": 5,
+    "Other": 9
+   },
+   "os": {
+    "Windows": 135,
+    "macOS": 112,
+    "Linux": 30
+   },
+   "extensionVersion": {
+    "3.0.1": 253,
+    "Other": 25
+   },
+   "country": {
+    "United States": 86,
+    "India": 30,
+    "United Kingdom": 22,
+    "Brazil": 22,
+    "Mexico": 14,
+    "Canada": 13,
+    "Colombia": 7,
+    "Pakistan": 6,
+    "Japan": 6,
+    "Thailand": 5,
+    "China": 5,
+    "Ukraine": 5,
+    "Portugal": 5,
+    "Other": 57
+   },
+   "rokuOs": {
+    "16.0": 47,
+    "Unknown": 17,
+    "15.3": 8
+   },
+   "debugConnection": {
+    "debugProtocol": 49,
+    "telnet": 6
+   },
+   "resolution": {
+    "1080p": 39,
+    "720p": 21,
+    "Unknown": 17
+   }
+  },
+  {
+   "date": "2026-11-15",
+   "activeMachines": 234,
+   "activeMachines7d": 1937,
+   "activeMachines28d": 3253,
+   "debuggingMachines": 47,
+   "startups": 383,
+   "debugSessions": 778,
+   "remoteControlToggles": 4,
+   "editor": {
+    "Visual Studio Code": 196,
+    "Cursor": 17,
+    "Antigravity IDE": 12,
+    "Kiro": 5,
+    "Other": 5
+   },
+   "os": {
+    "Windows": 110,
+    "macOS": 99,
+    "Linux": 26
+   },
+   "extensionVersion": {
+    "3.0.1": 218,
+    "Other": 16
+   },
+   "country": {
+    "United States": 83,
+    "Brazil": 28,
+    "India": 23,
+    "United Kingdom": 16,
+    "Canada": 11,
+    "Mexico": 9,
+    "Chile": 5,
+    "Turkey": 5,
+    "Other": 59
+   },
+   "rokuOs": {
+    "16.0": 40,
+    "Unknown": 19,
+    "15.3": 5
+   },
+   "debugConnection": {
+    "debugProtocol": 42,
+    "telnet": 5,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 32,
+    "Unknown": 19,
+    "720p": 15
+   }
+  },
+  {
+   "date": "2026-11-16",
+   "activeMachines": 823,
+   "activeMachines7d": 1934,
+   "activeMachines28d": 3238,
+   "debuggingMachines": 300,
+   "startups": 1626,
+   "debugSessions": 6145,
+   "remoteControlToggles": 236,
+   "editor": {
+    "Visual Studio Code": 672,
+    "Cursor": 101,
+    "Kiro": 25,
+    "Antigravity IDE": 16,
+    "Devin": 7,
+    "Other": 5
+   },
+   "os": {
+    "macOS": 448,
+    "Windows": 289,
+    "Linux": 89
+   },
+   "extensionVersion": {
+    "3.0.1": 722,
+    "2.67.0": 10,
+    "2.67.3": 7,
+    "2.69.0": 7,
+    "2.66.4": 6,
+    "2.68.0": 6,
+    "2.64.0": 5,
+    "2.60.1": 5,
+    "Other": 57
+   },
+   "country": {
+    "United States": 260,
+    "India": 165,
+    "United Kingdom": 75,
+    "Brazil": 59,
+    "Canada": 49,
+    "Ukraine": 32,
+    "Mexico": 16,
+    "Poland": 16,
+    "Portugal": 15,
+    "Pakistan": 14,
+    "Argentina": 11,
+    "Spain": 10,
+    "Serbia": 9,
+    "France": 8,
+    "Japan": 7,
+    "Singapore": 7,
+    "Germany": 6,
+    "Netherlands": 6,
+    "Turkey": 5,
+    "Colombia": 5,
+    "Other": 96
+   },
+   "rokuOs": {
+    "16.0": 268,
+    "Unknown": 103,
+    "15.3": 33,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 277,
+    "telnet": 28,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 236,
+    "Unknown": 103,
+    "720p": 82
+   }
+  },
+  {
+   "date": "2026-11-17",
+   "activeMachines": 876,
+   "activeMachines7d": 1957,
+   "activeMachines28d": 3243,
+   "debuggingMachines": 317,
+   "startups": 1568,
+   "debugSessions": 7289,
+   "remoteControlToggles": 280,
+   "editor": {
+    "Visual Studio Code": 715,
+    "Cursor": 103,
+    "Kiro": 29,
+    "Antigravity IDE": 20,
+    "Devin": 7,
+    "Other": 4
+   },
+   "os": {
+    "macOS": 484,
+    "Windows": 316,
+    "Linux": 78
+   },
+   "extensionVersion": {
+    "3.0.1": 777,
+    "2.67.0": 11,
+    "2.68.0": 7,
+    "2.67.3": 7,
+    "2.69.0": 5,
+    "2.60.1": 5,
+    "2.54.0": 5,
+    "Other": 62
+   },
+   "country": {
+    "United States": 286,
+    "India": 164,
+    "United Kingdom": 83,
+    "Canada": 46,
+    "Mexico": 45,
+    "Brazil": 43,
+    "Ukraine": 26,
+    "Colombia": 18,
+    "Poland": 18,
+    "Pakistan": 16,
+    "Portugal": 12,
+    "Spain": 11,
+    "Turkey": 11,
+    "Argentina": 11,
+    "China": 8,
+    "Serbia": 8,
+    "Germany": 8,
+    "Hong Kong": 7,
+    "France": 7,
+    "Japan": 6,
+    "Netherlands": 6,
+    "Other": 96
+   },
+   "rokuOs": {
+    "16.0": 298,
+    "Unknown": 129,
+    "15.3": 26,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 291,
+    "telnet": 30,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 242,
+    "Unknown": 129,
+    "720p": 90
+   }
+  },
+  {
+   "date": "2026-11-18",
+   "activeMachines": 853,
+   "activeMachines7d": 1974,
+   "activeMachines28d": 3246,
+   "debuggingMachines": 311,
+   "startups": 1647,
+   "debugSessions": 6796,
+   "remoteControlToggles": 251,
+   "editor": {
+    "Visual Studio Code": 699,
+    "Cursor": 100,
+    "Kiro": 27,
+    "Antigravity IDE": 23,
+    "Devin": 5,
+    "Other": 1
+   },
+   "os": {
+    "macOS": 475,
+    "Windows": 294,
+    "Linux": 86
+   },
+   "extensionVersion": {
+    "3.0.1": 748,
+    "2.67.3": 8,
+    "2.60.1": 7,
+    "2.67.0": 6,
+    "2.68.0": 6,
+    "3.0.0": 5,
+    "2.69.0": 5,
+    "Other": 71
+   },
+   "country": {
+    "United States": 287,
+    "India": 164,
+    "United Kingdom": 74,
+    "Brazil": 49,
+    "Canada": 48,
+    "Mexico": 29,
+    "Ukraine": 23,
+    "Colombia": 18,
+    "Poland": 14,
+    "Pakistan": 12,
+    "Turkey": 11,
+    "France": 10,
+    "Spain": 9,
+    "Germany": 9,
+    "Serbia": 9,
+    "Netherlands": 8,
+    "China": 7,
+    "Argentina": 7,
+    "Portugal": 6,
+    "Other": 109
+   },
+   "rokuOs": {
+    "16.0": 292,
+    "Unknown": 131,
+    "15.3": 15,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 279,
+    "telnet": 36,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 243,
+    "Unknown": 131,
+    "720p": 79
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "activeMachines": 842,
+   "activeMachines7d": 1944,
+   "activeMachines28d": 3244,
+   "debuggingMachines": 313,
+   "startups": 1619,
+   "debugSessions": 6311,
+   "remoteControlToggles": 275,
+   "editor": {
+    "Visual Studio Code": 706,
+    "Cursor": 80,
+    "Kiro": 31,
+    "Antigravity IDE": 17,
+    "Devin": 10,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 445,
+    "Windows": 306,
+    "Linux": 93
+   },
+   "extensionVersion": {
+    "3.0.1": 751,
+    "2.67.3": 7,
+    "2.67.0": 7,
+    "2.68.0": 6,
+    "2.60.1": 6,
+    "2.54.0": 5,
+    "Other": 65
+   },
+   "country": {
+    "United States": 285,
+    "India": 154,
+    "United Kingdom": 71,
+    "Canada": 45,
+    "Brazil": 42,
+    "Mexico": 28,
+    "Ukraine": 25,
+    "Colombia": 20,
+    "Pakistan": 19,
+    "Poland": 15,
+    "Spain": 15,
+    "Germany": 12,
+    "France": 11,
+    "Serbia": 10,
+    "Netherlands": 8,
+    "Turkey": 8,
+    "Argentina": 8,
+    "China": 6,
+    "Japan": 5,
+    "Peru": 5,
+    "Singapore": 5,
+    "Other": 96
+   },
+   "rokuOs": {
+    "16.0": 298,
+    "Unknown": 132,
+    "15.3": 8,
+    "Other": 3
+   },
+   "debugConnection": {
+    "debugProtocol": 287,
+    "telnet": 33,
+    "Other": 3
+   },
+   "resolution": {
+    "1080p": 242,
+    "Unknown": 132,
+    "720p": 87
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "activeMachines": 728,
+   "activeMachines7d": 1904,
+   "activeMachines28d": 3220,
+   "debuggingMachines": 277,
+   "startups": 1259,
+   "debugSessions": 5778,
+   "remoteControlToggles": 190,
+   "editor": {
+    "Visual Studio Code": 596,
+    "Cursor": 84,
+    "Kiro": 23,
+    "Antigravity IDE": 17,
+    "Devin": 8,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 401,
+    "Windows": 268,
+    "Linux": 62
+   },
+   "extensionVersion": {
+    "3.0.1": 652,
+    "2.67.3": 9,
+    "2.67.0": 7,
+    "Other": 63
+   },
+   "country": {
+    "United States": 237,
+    "India": 150,
+    "United Kingdom": 72,
+    "Canada": 39,
+    "Mexico": 28,
+    "Brazil": 21,
+    "Poland": 20,
+    "Ukraine": 17,
+    "Pakistan": 11,
+    "Spain": 11,
+    "Colombia": 10,
+    "Serbia": 9,
+    "France": 8,
+    "Germany": 7,
+    "China": 5,
+    "Turkey": 5,
+    "Japan": 5,
+    "Sweden": 5,
+    "Portugal": 5,
+    "Argentina": 5,
+    "Other": 99
+   },
+   "rokuOs": {
+    "16.0": 270,
+    "Unknown": 92,
+    "Other": 4
+   },
+   "debugConnection": {
+    "debugProtocol": 256,
+    "telnet": 24,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 212,
+    "Unknown": 92,
+    "720p": 78
+   }
+  },
+  {
+   "date": "2026-11-21",
+   "activeMachines": 285,
+   "activeMachines7d": 1896,
+   "activeMachines28d": 3228,
+   "debuggingMachines": 56,
+   "startups": 499,
+   "debugSessions": 1327,
+   "remoteControlToggles": 37,
+   "editor": {
+    "Visual Studio Code": 233,
+    "Cursor": 33,
+    "Antigravity IDE": 11,
+    "Kiro": 6,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 132,
+    "Windows": 127,
+    "Linux": 26
+   },
+   "extensionVersion": {
+    "3.0.1": 253,
+    "Other": 32
+   },
+   "country": {
+    "United States": 99,
+    "India": 42,
+    "Brazil": 26,
+    "United Kingdom": 26,
+    "Mexico": 13,
+    "Canada": 9,
+    "Portugal": 8,
+    "Pakistan": 7,
+    "Netherlands": 5,
+    "Other": 54
+   },
+   "rokuOs": {
+    "16.0": 52,
+    "Unknown": 21
+   },
+   "debugConnection": {
+    "debugProtocol": 46,
+    "telnet": 11,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 38,
+    "Unknown": 21,
+    "720p": 18
+   }
+  },
+  {
+   "date": "2026-11-22",
+   "activeMachines": 211,
+   "activeMachines7d": 1882,
+   "activeMachines28d": 3218,
+   "debuggingMachines": 47,
+   "startups": 411,
+   "debugSessions": 1094,
+   "remoteControlToggles": 25,
+   "editor": {
+    "Visual Studio Code": 175,
+    "Cursor": 17,
+    "Antigravity IDE": 10,
+    "Devin": 7,
+    "Other": 3
+   },
+   "os": {
+    "Windows": 99,
+    "macOS": 89,
+    "Linux": 24
+   },
+   "extensionVersion": {
+    "3.0.1": 192,
+    "Other": 20
+   },
+   "country": {
+    "United States": 76,
+    "Brazil": 24,
+    "India": 23,
+    "United Kingdom": 14,
+    "Canada": 9,
+    "Mexico": 8,
+    "Ukraine": 5,
+    "Other": 62
+   },
+   "rokuOs": {
+    "16.0": 45,
+    "Unknown": 19,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 41,
+    "telnet": 7
+   },
+   "resolution": {
+    "1080p": 31,
+    "Unknown": 19,
+    "720p": 15
+   }
+  },
+  {
+   "date": "2026-11-23",
+   "activeMachines": 851,
+   "activeMachines7d": 1902,
+   "activeMachines28d": 3231,
+   "debuggingMachines": 312,
+   "startups": 1654,
+   "debugSessions": 6260,
+   "remoteControlToggles": 239,
+   "editor": {
+    "Visual Studio Code": 703,
+    "Cursor": 108,
+    "Antigravity IDE": 17,
+    "Kiro": 15,
+    "Devin": 7,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 444,
+    "Windows": 326,
+    "Linux": 82
+   },
+   "extensionVersion": {
+    "3.0.1": 759,
+    "2.68.0": 6,
+    "2.67.0": 5,
+    "2.66.3": 5,
+    "Other": 77
+   },
+   "country": {
+    "United States": 252,
+    "India": 177,
+    "United Kingdom": 79,
+    "Brazil": 54,
+    "Canada": 38,
+    "Ukraine": 31,
+    "Mexico": 28,
+    "Poland": 17,
+    "Pakistan": 15,
+    "Spain": 15,
+    "Colombia": 14,
+    "Hong Kong": 8,
+    "Serbia": 8,
+    "France": 8,
+    "Philippines": 7,
+    "China": 7,
+    "Romania": 7,
+    "Venezuela": 6,
+    "Taiwan": 6,
+    "Germany": 6,
+    "Turkey": 6,
+    "Portugal": 6,
+    "Vietnam": 5,
+    "Chile": 5,
+    "Other": 106
+   },
+   "rokuOs": {
+    "16.0": 298,
+    "Unknown": 118,
+    "15.3": 12,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 281,
+    "telnet": 35,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 235,
+    "Unknown": 118,
+    "720p": 93
+   }
+  },
+  {
+   "date": "2026-11-24",
+   "activeMachines": 831,
+   "activeMachines7d": 1878,
+   "activeMachines28d": 3236,
+   "debuggingMachines": 305,
+   "startups": 1560,
+   "debugSessions": 6766,
+   "remoteControlToggles": 200,
+   "editor": {
+    "Visual Studio Code": 674,
+    "Cursor": 110,
+    "Antigravity IDE": 23,
+    "Kiro": 18,
+    "Devin": 5,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 452,
+    "Windows": 312,
+    "Linux": 70
+   },
+   "extensionVersion": {
+    "3.0.1": 741,
+    "2.67.3": 7,
+    "2.69.0": 5,
+    "2.67.0": 5,
+    "2.66.4": 5,
+    "2.60.1": 5,
+    "Other": 64
+   },
+   "country": {
+    "United States": 258,
+    "India": 173,
+    "United Kingdom": 74,
+    "Brazil": 46,
+    "Canada": 42,
+    "Mexico": 37,
+    "Ukraine": 25,
+    "Pakistan": 19,
+    "Poland": 16,
+    "Colombia": 14,
+    "Spain": 14,
+    "Argentina": 10,
+    "Serbia": 9,
+    "Portugal": 8,
+    "France": 8,
+    "Turkey": 7,
+    "Netherlands": 7,
+    "China": 6,
+    "Germany": 6,
+    "Japan": 5,
+    "Peru": 5,
+    "Egypt": 5,
+    "Other": 93
+   },
+   "rokuOs": {
+    "16.0": 285,
+    "Unknown": 110,
+    "16.1": 11,
+    "15.3": 6,
+    "Other": 2
+   },
+   "debugConnection": {
+    "debugProtocol": 277,
+    "telnet": 29,
+    "Other": 3
+   },
+   "resolution": {
+    "1080p": 233,
+    "Unknown": 110,
+    "720p": 88
+   }
+  },
+  {
+   "date": "2026-11-25",
+   "activeMachines": 768,
+   "activeMachines7d": 1856,
+   "activeMachines28d": 3238,
+   "debuggingMachines": 278,
+   "startups": 1505,
+   "debugSessions": 6267,
+   "remoteControlToggles": 281,
+   "editor": {
+    "Visual Studio Code": 641,
+    "Cursor": 81,
+    "Antigravity IDE": 21,
+    "Kiro": 16,
+    "Devin": 6,
+    "Other": 5
+   },
+   "os": {
+    "macOS": 426,
+    "Windows": 271,
+    "Linux": 74
+   },
+   "extensionVersion": {
+    "3.0.1": 683,
+    "2.67.3": 8,
+    "2.60.1": 6,
+    "2.69.0": 5,
+    "2.67.0": 5,
+    "Other": 62
+   },
+   "country": {
+    "United States": 212,
+    "India": 169,
+    "United Kingdom": 69,
+    "Brazil": 47,
+    "Canada": 35,
+    "Mexico": 30,
+    "Ukraine": 25,
+    "Colombia": 17,
+    "Poland": 17,
+    "Germany": 14,
+    "Turkey": 12,
+    "Argentina": 11,
+    "Pakistan": 10,
+    "Netherlands": 9,
+    "Spain": 9,
+    "France": 7,
+    "Portugal": 6,
+    "Singapore": 5,
+    "Peru": 5,
+    "Serbia": 5,
+    "Costa Rica": 5,
+    "Other": 102
+   },
+   "rokuOs": {
+    "16.0": 259,
+    "Unknown": 101,
+    "15.3": 10,
+    "16.1": 8,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 258,
+    "telnet": 28,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 211,
+    "Unknown": 101,
+    "720p": 86
+   }
+  },
+  {
+   "date": "2026-11-26",
+   "activeMachines": 671,
+   "activeMachines7d": 1794,
+   "activeMachines28d": 3227,
+   "debuggingMachines": 248,
+   "startups": 1256,
+   "debugSessions": 5494,
+   "remoteControlToggles": 336,
+   "editor": {
+    "Visual Studio Code": 567,
+    "Cursor": 67,
+    "Antigravity IDE": 18,
+    "Kiro": 12,
+    "Other": 7
+   },
+   "os": {
+    "macOS": 335,
+    "Windows": 273,
+    "Linux": 65
+   },
+   "extensionVersion": {
+    "3.0.1": 595,
+    "2.60.1": 7,
+    "Other": 69
+   },
+   "country": {
+    "United States": 145,
+    "India": 140,
+    "United Kingdom": 79,
+    "Brazil": 46,
+    "Canada": 35,
+    "Mexico": 28,
+    "Ukraine": 25,
+    "Colombia": 15,
+    "Poland": 15,
+    "Spain": 12,
+    "Serbia": 11,
+    "Pakistan": 11,
+    "Germany": 10,
+    "France": 8,
+    "Argentina": 8,
+    "Hong Kong": 6,
+    "Chile": 5,
+    "China": 5,
+    "Turkey": 5,
+    "Italy": 5,
+    "Other": 99
+   },
+   "rokuOs": {
+    "16.0": 230,
+    "Unknown": 107,
+    "16.1": 8,
+    "15.3": 6,
+    "Other": 3
+   },
+   "debugConnection": {
+    "debugProtocol": 226,
+    "telnet": 29,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 184,
+    "Unknown": 107,
+    "720p": 81
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "activeMachines": 606,
+   "activeMachines7d": 1754,
+   "activeMachines28d": 3211,
+   "debuggingMachines": 217,
+   "startups": 1072,
+   "debugSessions": 4466,
+   "remoteControlToggles": 260,
+   "editor": {
+    "Visual Studio Code": 531,
+    "Cursor": 45,
+    "Antigravity IDE": 17,
+    "Kiro": 11,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 278,
+    "Windows": 274,
+    "Linux": 55
+   },
+   "extensionVersion": {
+    "3.0.1": 541,
+    "2.60.1": 5,
+    "Other": 61
+   },
+   "country": {
+    "India": 142,
+    "United States": 118,
+    "United Kingdom": 55,
+    "Brazil": 41,
+    "Mexico": 34,
+    "Canada": 32,
+    "Ukraine": 24,
+    "Colombia": 13,
+    "Poland": 12,
+    "Pakistan": 11,
+    "Spain": 9,
+    "France": 9,
+    "Serbia": 7,
+    "Argentina": 7,
+    "Japan": 6,
+    "Morocco": 6,
+    "Netherlands": 6,
+    "Germany": 6,
+    "Venezuela": 5,
+    "China": 5,
+    "Portugal": 5,
+    "Other": 85
+   },
+   "rokuOs": {
+    "16.0": 204,
+    "Unknown": 82,
+    "16.1": 7,
+    "15.3": 5,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 205,
+    "telnet": 16,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 161,
+    "Unknown": 82,
+    "720p": 73
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "activeMachines": 213,
+   "activeMachines7d": 1748,
+   "activeMachines28d": 3207,
+   "debuggingMachines": 41,
+   "startups": 342,
+   "debugSessions": 691,
+   "remoteControlToggles": 6,
+   "editor": {
+    "Visual Studio Code": 184,
+    "Cursor": 16,
+    "Antigravity IDE": 10,
+    "Other": 4
+   },
+   "os": {
+    "Windows": 116,
+    "macOS": 81,
+    "Linux": 17
+   },
+   "extensionVersion": {
+    "3.0.1": 187,
+    "Other": 26
+   },
+   "country": {
+    "United States": 72,
+    "India": 37,
+    "Brazil": 25,
+    "Mexico": 13,
+    "United Kingdom": 10,
+    "Canada": 10,
+    "Colombia": 5,
+    "Other": 47
+   },
+   "rokuOs": {
+    "16.0": 39,
+    "Unknown": 16,
+    "Other": 2
+   },
+   "debugConnection": {
+    "debugProtocol": 39,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 27,
+    "720p": 17,
+    "Unknown": 16
+   }
+  },
+  {
+   "date": "2026-11-29",
+   "activeMachines": 205,
+   "activeMachines7d": 1744,
+   "activeMachines28d": 3199,
+   "debuggingMachines": 31,
+   "startups": 360,
+   "debugSessions": 807,
+   "remoteControlToggles": 6,
+   "editor": {
+    "Visual Studio Code": 179,
+    "Antigravity IDE": 11,
+    "Cursor": 9,
+    "Other": 6
+   },
+   "os": {
+    "Windows": 98,
+    "macOS": 94,
+    "Linux": 13
+   },
+   "extensionVersion": {
+    "3.0.1": 188,
+    "Other": 17
+   },
+   "country": {
+    "United States": 68,
+    "India": 27,
+    "United Kingdom": 21,
+    "Brazil": 18,
+    "Mexico": 11,
+    "Canada": 9,
+    "Portugal": 6,
+    "Other": 48
+   },
+   "rokuOs": {
+    "16.0": 26,
+    "Unknown": 13,
+    "Other": 3
+   },
+   "debugConnection": {
+    "debugProtocol": 25,
+    "telnet": 6
+   },
+   "resolution": {
+    "1080p": 25,
+    "Unknown": 13,
+    "720p": 5
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "activeMachines": 841,
+   "activeMachines7d": 1780,
+   "activeMachines28d": 3217,
+   "debuggingMachines": 273,
+   "startups": 1636,
+   "debugSessions": 5644,
+   "remoteControlToggles": 283,
+   "editor": {
+    "Visual Studio Code": 693,
+    "Cursor": 94,
+    "Antigravity IDE": 24,
+    "Kiro": 24,
+    "Devin": 5,
+    "Other": 4
+   },
+   "os": {
+    "macOS": 459,
+    "Windows": 303,
+    "Linux": 81
+   },
+   "extensionVersion": {
+    "3.0.1": 757,
+    "2.67.3": 7,
+    "2.69.1": 5,
+    "2.60.1": 5,
+    "2.54.0": 5,
+    "Other": 65
+   },
+   "country": {
+    "United States": 285,
+    "India": 171,
+    "United Kingdom": 62,
+    "Brazil": 52,
+    "Canada": 42,
+    "Mexico": 35,
+    "Ukraine": 29,
+    "Colombia": 18,
+    "Poland": 15,
+    "Argentina": 11,
+    "Spain": 11,
+    "Serbia": 11,
+    "France": 11,
+    "Pakistan": 10,
+    "China": 7,
+    "Hong Kong": 5,
+    "Philippines": 5,
+    "Singapore": 5,
+    "Turkey": 5,
+    "Other": 114
+   },
+   "rokuOs": {
+    "16.0": 249,
+    "Unknown": 107,
+    "16.1": 11,
+    "15.3": 10,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 248,
+    "telnet": 34,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 203,
+    "Unknown": 107,
+    "720p": 87
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "activeMachines": 810,
+   "activeMachines7d": 1783,
+   "activeMachines28d": 3199,
+   "debuggingMachines": 287,
+   "startups": 1491,
+   "debugSessions": 5539,
+   "remoteControlToggles": 188,
+   "editor": {
+    "Visual Studio Code": 666,
+    "Cursor": 98,
+    "Kiro": 22,
+    "Antigravity IDE": 18,
+    "Devin": 8,
+    "Other": 3
+   },
+   "os": {
+    "macOS": 438,
+    "Windows": 300,
+    "Linux": 74,
+    "Other": 1
+   },
+   "extensionVersion": {
+    "3.0.1": 728,
+    "2.60.1": 5,
+    "Other": 79
+   },
+   "country": {
+    "United States": 270,
+    "India": 187,
+    "United Kingdom": 49,
+    "Brazil": 41,
+    "Mexico": 33,
+    "Canada": 30,
+    "Ukraine": 24,
+    "Poland": 17,
+    "Colombia": 15,
+    "Pakistan": 14,
+    "Spain": 13,
+    "Serbia": 12,
+    "France": 9,
+    "Argentina": 7,
+    "Australia": 6,
+    "China": 6,
+    "Germany": 6,
+    "Turkey": 6,
+    "Costa Rica": 5,
+    "Other": 104
+   },
+   "rokuOs": {
+    "16.0": 255,
+    "Unknown": 106,
+    "16.1": 13,
+    "15.3": 7,
+    "Other": 4
+   },
+   "debugConnection": {
+    "debugProtocol": 266,
+    "telnet": 22,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 212,
+    "Unknown": 106,
+    "720p": 88
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "activeMachines": 791,
+   "activeMachines7d": 1782,
+   "activeMachines28d": 3172,
+   "debuggingMachines": 294,
+   "startups": 1597,
+   "debugSessions": 5918,
+   "remoteControlToggles": 262,
+   "editor": {
+    "Visual Studio Code": 649,
+    "Cursor": 93,
+    "Kiro": 24,
+    "Antigravity IDE": 19,
+    "Devin": 7,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 437,
+    "Windows": 283,
+    "Linux": 72
+   },
+   "extensionVersion": {
+    "3.0.1": 717,
+    "2.67.3": 5,
+    "2.67.0": 5,
+    "Other": 66
+   },
+   "country": {
+    "United States": 279,
+    "India": 162,
+    "United Kingdom": 59,
+    "Brazil": 39,
+    "Canada": 38,
+    "Mexico": 27,
+    "Ukraine": 26,
+    "Pakistan": 15,
+    "Poland": 13,
+    "Spain": 11,
+    "Argentina": 10,
+    "Germany": 9,
+    "Colombia": 8,
+    "Serbia": 7,
+    "Hong Kong": 7,
+    "Portugal": 7,
+    "Singapore": 6,
+    "Japan": 5,
+    "China": 5,
+    "Vietnam": 5,
+    "Peru": 5,
+    "France": 5,
+    "Netherlands": 5,
+    "Morocco": 5,
+    "Other": 80
+   },
+   "rokuOs": {
+    "16.0": 277,
+    "Unknown": 95,
+    "16.1": 12,
+    "15.3": 6,
+    "Other": 4
+   },
+   "debugConnection": {
+    "debugProtocol": 270,
+    "telnet": 29
+   },
+   "resolution": {
+    "1080p": 229,
+    "Unknown": 95,
+    "720p": 87
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "activeMachines": 784,
+   "activeMachines7d": 1799,
+   "activeMachines28d": 3156,
+   "debuggingMachines": 300,
+   "startups": 1460,
+   "debugSessions": 6123,
+   "remoteControlToggles": 194,
+   "editor": {
+    "Visual Studio Code": 662,
+    "Cursor": 81,
+    "Antigravity IDE": 19,
+    "Kiro": 17,
+    "Devin": 6,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 418,
+    "Windows": 307,
+    "Linux": 62
+   },
+   "extensionVersion": {
+    "3.0.1": 704,
+    "2.67.0": 5,
+    "2.54.0": 5,
+    "Other": 72
+   },
+   "country": {
+    "United States": 241,
+    "India": 173,
+    "United Kingdom": 60,
+    "Brazil": 49,
+    "Canada": 39,
+    "Mexico": 25,
+    "Ukraine": 25,
+    "Pakistan": 18,
+    "France": 13,
+    "Spain": 13,
+    "Colombia": 13,
+    "Poland": 13,
+    "Argentina": 9,
+    "Serbia": 8,
+    "Hong Kong": 7,
+    "Germany": 7,
+    "Venezuela": 6,
+    "Vietnam": 6,
+    "Portugal": 6,
+    "Morocco": 6,
+    "Other": 101
+   },
+   "rokuOs": {
+    "16.0": 270,
+    "Unknown": 106,
+    "16.1": 22,
+    "15.3": 7,
+    "Other": 5
+   },
+   "debugConnection": {
+    "debugProtocol": 279,
+    "telnet": 27,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 229,
+    "Unknown": 106,
+    "720p": 91
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "activeMachines": 736,
+   "activeMachines7d": 1805,
+   "activeMachines28d": 3150,
+   "debuggingMachines": 277,
+   "startups": 1275,
+   "debugSessions": 5728,
+   "remoteControlToggles": 155,
+   "editor": {
+    "Visual Studio Code": 620,
+    "Cursor": 81,
+    "Antigravity IDE": 18,
+    "Kiro": 14,
+    "Other": 4
+   },
+   "os": {
+    "macOS": 394,
+    "Windows": 278,
+    "Linux": 66
+   },
+   "extensionVersion": {
+    "3.0.1": 649,
+    "2.67.0": 6,
+    "2.54.0": 6,
+    "2.67.3": 6,
+    "2.60.1": 5,
+    "Other": 67
+   },
+   "country": {
+    "United States": 262,
+    "India": 152,
+    "Brazil": 45,
+    "United Kingdom": 43,
+    "Canada": 41,
+    "Mexico": 29,
+    "Ukraine": 26,
+    "Colombia": 15,
+    "Pakistan": 13,
+    "Spain": 9,
+    "Portugal": 8,
+    "Serbia": 8,
+    "France": 8,
+    "Argentina": 7,
+    "Poland": 7,
+    "Germany": 5,
+    "Hong Kong": 5,
+    "Netherlands": 5,
+    "Korea (South)": 5,
+    "Costa Rica": 5,
+    "Other": 87
+   },
+   "rokuOs": {
+    "16.0": 256,
+    "Unknown": 114,
+    "16.1": 18,
+    "Other": 4
+   },
+   "debugConnection": {
+    "debugProtocol": 260,
+    "telnet": 23,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 216,
+    "Unknown": 114,
+    "720p": 79
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "activeMachines": 202,
+   "activeMachines7d": 1806,
+   "activeMachines28d": 3143,
+   "debuggingMachines": 39,
+   "startups": 349,
+   "debugSessions": 749,
+   "remoteControlToggles": 12,
+   "editor": {
+    "Visual Studio Code": 171,
+    "Cursor": 18,
+    "Antigravity IDE": 10,
+    "Other": 4
+   },
+   "os": {
+    "Windows": 100,
+    "macOS": 85,
+    "Linux": 17
+   },
+   "extensionVersion": {
+    "3.0.1": 183,
+    "Other": 21
+   },
+   "country": {
+    "United States": 76,
+    "India": 22,
+    "Brazil": 21,
+    "Mexico": 9,
+    "United Kingdom": 8,
+    "Canada": 8,
+    "Pakistan": 6,
+    "Ukraine": 5,
+    "Other": 50
+   },
+   "rokuOs": {
+    "16.0": 33,
+    "Unknown": 14,
+    "Other": 5
+   },
+   "debugConnection": {
+    "debugProtocol": 35,
+    "telnet": 5
+   },
+   "resolution": {
+    "1080p": 24,
+    "720p": 14,
+    "Unknown": 14
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "activeMachines": 239,
+   "activeMachines7d": 1809,
+   "activeMachines28d": 3142,
+   "debuggingMachines": 42,
+   "startups": 379,
+   "debugSessions": 573,
+   "remoteControlToggles": 11,
+   "editor": {
+    "Visual Studio Code": 215,
+    "Cursor": 10,
+    "Antigravity IDE": 10,
+    "Other": 5
+   },
+   "os": {
+    "Windows": 114,
+    "macOS": 98,
+    "Linux": 28
+   },
+   "extensionVersion": {
+    "3.0.1": 223,
+    "Other": 17
+   },
+   "country": {
+    "United States": 82,
+    "Brazil": 26,
+    "India": 23,
+    "United Kingdom": 22,
+    "Mexico": 13,
+    "Canada": 9,
+    "Pakistan": 5,
+    "Other": 63
+   },
+   "rokuOs": {
+    "16.0": 35,
+    "Unknown": 14,
+    "Other": 3
+   },
+   "debugConnection": {
+    "debugProtocol": 36,
+    "telnet": 6
+   },
+   "resolution": {
+    "1080p": 23,
+    "720p": 18,
+    "Unknown": 14
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "activeMachines": 816,
+   "activeMachines7d": 1821,
+   "activeMachines28d": 3140,
+   "debuggingMachines": 298,
+   "startups": 1556,
+   "debugSessions": 6488,
+   "remoteControlToggles": 235,
+   "editor": {
+    "Visual Studio Code": 671,
+    "Cursor": 98,
+    "Kiro": 24,
+    "Antigravity IDE": 16,
+    "Devin": 7,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 429,
+    "Windows": 320,
+    "Linux": 71
+   },
+   "extensionVersion": {
+    "3.0.1": 726,
+    "2.67.0": 6,
+    "2.68.0": 5,
+    "2.66.4": 5,
+    "2.67.3": 5,
+    "2.60.1": 5,
+    "2.54.0": 5,
+    "Other": 62
+   },
+   "country": {
+    "United States": 268,
+    "India": 169,
+    "United Kingdom": 55,
+    "Brazil": 54,
+    "Canada": 42,
+    "Mexico": 38,
+    "Ukraine": 22,
+    "Poland": 14,
+    "Colombia": 13,
+    "Pakistan": 13,
+    "Serbia": 11,
+    "China": 9,
+    "France": 9,
+    "Spain": 7,
+    "Argentina": 6,
+    "Venezuela": 5,
+    "Hong Kong": 5,
+    "Armenia": 5,
+    "Turkey": 5,
+    "Netherlands": 5,
+    "Other": 102
+   },
+   "rokuOs": {
+    "16.0": 271,
+    "Unknown": 124,
+    "16.1": 22,
+    "Other": 5
+   },
+   "debugConnection": {
+    "debugProtocol": 273,
+    "telnet": 35,
+    "Other": 2
+   },
+   "resolution": {
+    "1080p": 232,
+    "Unknown": 124,
+    "720p": 83
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "activeMachines": 751,
+   "activeMachines7d": 1781,
+   "activeMachines28d": 3126,
+   "debuggingMachines": 285,
+   "startups": 1459,
+   "debugSessions": 5600,
+   "remoteControlToggles": 294,
+   "editor": {
+    "Visual Studio Code": 616,
+    "Cursor": 91,
+    "Kiro": 21,
+    "Antigravity IDE": 18,
+    "Devin": 5,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 396,
+    "Windows": 293,
+    "Linux": 66
+   },
+   "extensionVersion": {
+    "3.0.1": 672,
+    "2.60.1": 6,
+    "2.66.3": 5,
+    "Other": 69
+   },
+   "country": {
+    "United States": 281,
+    "India": 157,
+    "United Kingdom": 47,
+    "Brazil": 42,
+    "Canada": 41,
+    "Mexico": 31,
+    "Ukraine": 25,
+    "Pakistan": 10,
+    "Serbia": 10,
+    "Germany": 9,
+    "Poland": 9,
+    "Japan": 7,
+    "China": 6,
+    "Spain": 6,
+    "Colombia": 5,
+    "Venezuela": 5,
+    "France": 5,
+    "Other": 98
+   },
+   "rokuOs": {
+    "16.0": 261,
+    "Unknown": 106,
+    "16.1": 15,
+    "Other": 6
+   },
+   "debugConnection": {
+    "debugProtocol": 262,
+    "telnet": 31,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 207,
+    "Unknown": 106,
+    "720p": 84
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "activeMachines": 832,
+   "activeMachines7d": 1792,
+   "activeMachines28d": 3127,
+   "debuggingMachines": 305,
+   "startups": 1632,
+   "debugSessions": 5651,
+   "remoteControlToggles": 262,
+   "editor": {
+    "Visual Studio Code": 710,
+    "Cursor": 89,
+    "Antigravity IDE": 19,
+    "Kiro": 9,
+    "Devin": 6,
+    "Other": 1
+   },
+   "os": {
+    "macOS": 445,
+    "Windows": 311,
+    "Linux": 81
+   },
+   "extensionVersion": {
+    "3.0.1": 736,
+    "2.67.3": 9,
+    "2.67.0": 8,
+    "2.60.1": 6,
+    "2.68.0": 6,
+    "2.63.7": 5,
+    "Other": 64
+   },
+   "country": {
+    "United States": 282,
+    "India": 159,
+    "United Kingdom": 58,
+    "Brazil": 57,
+    "Canada": 37,
+    "Ukraine": 32,
+    "Mexico": 30,
+    "Colombia": 15,
+    "Poland": 15,
+    "Pakistan": 14,
+    "Serbia": 12,
+    "Argentina": 11,
+    "France": 10,
+    "Germany": 9,
+    "Spain": 8,
+    "China": 7,
+    "Chile": 7,
+    "Portugal": 7,
+    "Hong Kong": 6,
+    "Romania": 5,
+    "Netherlands": 5,
+    "Other": 90
+   },
+   "rokuOs": {
+    "16.0": 279,
+    "Unknown": 104,
+    "16.1": 22,
+    "Other": 2
+   },
+   "debugConnection": {
+    "debugProtocol": 281,
+    "telnet": 31,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 230,
+    "Unknown": 104,
+    "720p": 90
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "activeMachines": 749,
+   "activeMachines7d": 1792,
+   "activeMachines28d": 3096,
+   "debuggingMachines": 274,
+   "startups": 1460,
+   "debugSessions": 5173,
+   "remoteControlToggles": 265,
+   "editor": {
+    "Visual Studio Code": 632,
+    "Cursor": 76,
+    "Kiro": 22,
+    "Antigravity IDE": 13,
+    "Devin": 6,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 420,
+    "Windows": 262,
+    "Linux": 70
+   },
+   "extensionVersion": {
+    "3.0.1": 668,
+    "2.67.0": 8,
+    "Other": 75
+   },
+   "country": {
+    "United States": 270,
+    "India": 141,
+    "United Kingdom": 54,
+    "Brazil": 43,
+    "Canada": 35,
+    "Mexico": 30,
+    "Ukraine": 23,
+    "Pakistan": 16,
+    "Argentina": 14,
+    "Colombia": 11,
+    "Poland": 11,
+    "Spain": 10,
+    "Serbia": 9,
+    "France": 7,
+    "China": 7,
+    "Germany": 6,
+    "Portugal": 6,
+    "Hong Kong": 5,
+    "Costa Rica": 5,
+    "Other": 95
+   },
+   "rokuOs": {
+    "16.0": 240,
+    "Unknown": 110,
+    "16.1": 24,
+    "Other": 4
+   },
+   "debugConnection": {
+    "debugProtocol": 252,
+    "telnet": 26,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 210,
+    "Unknown": 110,
+    "720p": 72
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "activeMachines": 700,
+   "activeMachines7d": 1766,
+   "activeMachines28d": 3084,
+   "debuggingMachines": 259,
+   "startups": 1239,
+   "debugSessions": 4965,
+   "remoteControlToggles": 221,
+   "editor": {
+    "Visual Studio Code": 597,
+    "Cursor": 72,
+    "Kiro": 14,
+    "Antigravity IDE": 9,
+    "Devin": 6,
+    "Other": 2
+   },
+   "os": {
+    "macOS": 379,
+    "Windows": 258,
+    "Linux": 67
+   },
+   "extensionVersion": {
+    "3.0.1": 629,
+    "2.67.0": 6,
+    "2.68.0": 5,
+    "2.67.3": 5,
+    "Other": 57
+   },
+   "country": {
+    "United States": 252,
+    "India": 147,
+    "United Kingdom": 54,
+    "Brazil": 39,
+    "Canada": 32,
+    "Mexico": 25,
+    "Ukraine": 22,
+    "Pakistan": 16,
+    "Colombia": 11,
+    "Argentina": 10,
+    "Poland": 9,
+    "Peru": 8,
+    "France": 7,
+    "China": 5,
+    "Chile": 5,
+    "Armenia": 5,
+    "Spain": 5,
+    "Germany": 5,
+    "Netherlands": 5,
+    "Other": 93
+   },
+   "rokuOs": {
+    "16.0": 228,
+    "Unknown": 95,
+    "16.1": 26,
+    "Other": 2
+   },
+   "debugConnection": {
+    "debugProtocol": 241,
+    "telnet": 23,
+    "Other": 1
+   },
+   "resolution": {
+    "1080p": 192,
+    "Unknown": 95,
+    "720p": 75
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "activeMachines": 256,
+   "activeMachines7d": 1781,
+   "activeMachines28d": 3076,
+   "debuggingMachines": 52,
+   "startups": 509,
+   "debugSessions": 840,
+   "remoteControlToggles": 16,
+   "editor": {
+    "Visual Studio Code": 212,
+    "Cursor": 29,
+    "Antigravity IDE": 7,
+    "Other": 8
+   },
+   "os": {
+    "Windows": 125,
+    "macOS": 112,
+    "Linux": 20
+   },
+   "extensionVersion": {
+    "3.0.1": 239,
+    "Other": 19
+   },
+   "country": {
+    "United States": 95,
+    "India": 34,
+    "Canada": 15,
+    "Mexico": 14,
+    "Brazil": 11,
+    "United Kingdom": 9,
+    "Ukraine": 8,
+    "China": 6,
+    "Venezuela": 6,
+    "Pakistan": 6,
+    "Other": 60
+   },
+   "rokuOs": {
+    "16.0": 46,
+    "Unknown": 16,
+    "Other": 6
+   },
+   "debugConnection": {
+    "debugProtocol": 44,
+    "telnet": 9
+   },
+   "resolution": {
+    "1080p": 34,
+    "720p": 19,
+    "Unknown": 16
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "activeMachines": 215,
+   "activeMachines7d": 1768,
+   "activeMachines28d": 3063,
+   "debuggingMachines": 35,
+   "startups": 388,
+   "debugSessions": 710,
+   "remoteControlToggles": 12,
+   "editor": {
+    "Visual Studio Code": 186,
+    "Cursor": 17,
+    "Antigravity IDE": 7,
+    "Other": 5
+   },
+   "os": {
+    "Windows": 107,
+    "macOS": 92,
+    "Linux": 16
+   },
+   "extensionVersion": {
+    "3.0.1": 201,
+    "Other": 15
+   },
+   "country": {
+    "United States": 79,
+    "India": 23,
+    "Brazil": 21,
+    "Mexico": 13,
+    "United Kingdom": 12,
+    "Canada": 11,
+    "Other": 58
+   },
+   "rokuOs": {
+    "16.0": 33,
+    "Unknown": 13,
+    "Other": 1
+   },
+   "debugConnection": {
+    "debugProtocol": 31,
+    "Other": 4
+   },
+   "resolution": {
+    "1080p": 21,
+    "720p": 16,
+    "Unknown": 13
+   }
+  }
+ ]
+}

@@ -137,6 +137,45 @@
         <p class="note" id="vscode-sparse" hidden>Only one data point so far; this chart fills in as the nightly job runs.</p>
         <p class="note">Both stores only publish running totals. Marketplace installs before tracking began come from Wayback Machine captures of the extension page; everything else starts when tracking started, with one point per nightly run. Marketplace installs miss anyone on Cursor, Windsurf or VSCodium, who install from Open VSX instead.</p>
     </section>
+
+    <section id="usage-section" hidden>
+        <h2>VS Code extension usage (telemetry)</h2>
+        <div class="controls">
+            <label>Metric
+                <select id="usage-metric">
+                    <option value="activeMachines28d">Active machines, rolling 28 days</option>
+                    <option value="activeMachines7d">Active machines, rolling 7 days</option>
+                    <option value="activeMachines">Active machines per day</option>
+                    <option value="debuggingMachines">Machines that debugged per day</option>
+                    <option value="debugSessions">Debug sessions per day</option>
+                    <option value="startups">Extension startups per day</option>
+                    <option value="remoteControlToggles">Remote control mode toggles per day</option>
+                </select>
+            </label>
+        </div>
+        <div class="chart-wrap small"><canvas id="usage-chart"></canvas></div>
+        <div class="controls" style="margin-top:16px">
+            <label>Breakdown
+                <select id="usage-breakdown">
+                    <option value="editor">Editor</option>
+                    <option value="os">OS</option>
+                    <option value="extensionVersion">Extension version</option>
+                    <option value="country">Country</option>
+                    <option value="rokuOs">Roku OS (debugging machines)</option>
+                    <option value="debugConnection">Debug connection (debugging machines)</option>
+                    <option value="resolution">Roku UI resolution (debugging machines)</option>
+                </select>
+            </label>
+            <label>Show
+                <select id="usage-share">
+                    <option value="share">Share of machines</option>
+                    <option value="count">Machines</option>
+                </select>
+            </label>
+        </div>
+        <div class="chart-wrap small"><canvas id="breakdown-chart"></canvas></div>
+        <p class="note">From the extension's anonymous telemetry (users who turned off telemetry in their editor aren't counted). A machine is one editor install, so someone on two computers counts twice. Breakdowns count machines per value per day; values seen on fewer than <span id="usage-min"></span> machines in a day, and anything past the top 8, are grouped as Other. Rolling counts start once 7 or 28 days of data exist.</p>
+    </section>
 </main>
 
 <script>
@@ -245,6 +284,18 @@
                 : `tracking started ${latest[0]}`;
             cards.push([metric.card, fmt(value), `${delta}<br>${metric.note}`]);
         }
+    }
+    const usageDays = S.telemetry?.days ?? [];
+    if (usageDays.length > 0) {
+        const latest = usageDays[usageDays.length - 1];
+        const prior = usageDays.find(d => d.date === addDays(latest.date, -28));
+        if (latest.activeMachines28d !== null) {
+            const change = prior?.activeMachines28d ? `${pctHtml(pct(latest.activeMachines28d, prior.activeMachines28d))} vs prior 28 days` : `as of ${latest.date}`;
+            cards.push(['VS Code extension active machines, 28 days', fmt(latest.activeMachines28d), `${change}<br>machines that ran the extension, from telemetry`]);
+        }
+        const sessions30 = usageDays.slice(-30).reduce((s, d) => s + d.debugSessions, 0);
+        const sessionsPrev = usageDays.length >= 60 ? usageDays.slice(-60, -30).reduce((s, d) => s + d.debugSessions, 0) : null;
+        cards.push(['Debug sessions, last 30 days', fmt(sessions30), sessionsPrev ? `${pctHtml(pct(sessions30, sessionsPrev))} vs prior 30 days` : `since ${usageDays[Math.max(0, usageDays.length - 30)].date}`]);
     }
     $('cards').innerHTML = cards.map(([l, v, d]) =>
         `<div class="card"><div class="label">${l}</div><div class="value">${v}</div><div class="delta">${d}</div></div>`).join('');
@@ -469,6 +520,72 @@
         });
     }
 
+    // ---- VS Code usage from telemetry ----
+    let usageChart, breakdownChart;
+    const usageLabels = usageDays.map(d => d.date);
+    const dayChartOptions = (yTicks, stacked) => ({
+        animation: false,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+            x: { ticks: { maxTicksLimit: 12, autoSkip: true } },
+            y: { stacked, beginAtZero: true, ticks: { callback: yTicks } }
+        },
+        plugins: { legend: { display: stacked, position: 'bottom' } }
+    });
+    const withEvents = chart => {
+        chart.$bucketKeys = usageLabels;
+        chart.$interval = 'day';
+        chart.draw();
+        return chart;
+    };
+    function renderUsage() {
+        if (usageDays.length === 0) return;
+        $('usage-section').hidden = false;
+        $('usage-min').textContent = S.telemetry.minMachines;
+        const select = $('usage-metric');
+        const metric = select.value;
+        if (usageChart) usageChart.destroy();
+        const options = dayChartOptions(v => fmt(v), false);
+        options.plugins.tooltip = { callbacks: { label: item => `${fmt(item.raw)} ${select.selectedOptions[0].text.toLowerCase()}` } };
+        usageChart = withEvents(new Chart($('usage-chart'), {
+            type: 'line',
+            data: {
+                labels: usageLabels,
+                datasets: [{ data: usageDays.map(d => d[metric]), borderColor: '#6c2bd9', backgroundColor: 'rgba(108,43,217,.15)', fill: true, pointRadius: 0, tension: .2, borderWidth: 2 }]
+            },
+            options,
+            plugins: [eventPlugin]
+        }));
+    }
+    function renderBreakdown() {
+        if (usageDays.length === 0) return;
+        const key = $('usage-breakdown').value, share = $('usage-share').value === 'share';
+        // keep the 8 values with the most machine-days; the rest join Other
+        const totals = new Map();
+        usageDays.forEach(d => Object.entries(d[key]).forEach(([v, n]) => totals.set(v, (totals.get(v) ?? 0) + n)));
+        const top = [...totals.keys()].filter(v => v !== 'Other').sort((a, b) => totals.get(b) - totals.get(a)).slice(0, 8);
+        const groups = totals.size > top.length ? [...top, 'Other'] : top;
+        const rows = usageDays.map(d => {
+            const row = Object.fromEntries(groups.map(g => [g, 0]));
+            Object.entries(d[key]).forEach(([v, n]) => { row[top.includes(v) ? v : 'Other'] += n; });
+            const sum = groups.reduce((s, g) => s + row[g], 0);
+            return groups.map(g => share ? (sum ? row[g] / sum * 100 : 0) : row[g]);
+        });
+        const datasets = groups.map((g, i) => {
+            const color = g === 'Other' ? '#adb5bd' : PALETTE[i % PALETTE.length];
+            return { label: g, data: rows.map(r => r[i]), borderColor: color, backgroundColor: color + 'cc', fill: true, pointRadius: 0, borderWidth: 1, tension: .2 };
+        });
+        const options = dayChartOptions(v => share ? `${v}%` : fmt(v), true);
+        if (share) options.scales.y.max = 100;
+        options.plugins.tooltip = {
+            itemSort: (a, b) => b.raw - a.raw,
+            callbacks: { label: item => `${item.dataset.label}: ${share ? item.raw.toFixed(1) + '%' : fmt(item.raw)}` }
+        };
+        if (breakdownChart) breakdownChart.destroy();
+        breakdownChart = withEvents(new Chart($('breakdown-chart'), { type: 'line', data: { labels: usageLabels, datasets }, options, plugins: [eventPlugin] }));
+    }
+
     function render() {
         renderChart();
         renderEvents();
@@ -481,6 +598,11 @@
     render();
     renderTable();
     renderVscode();
+    $('usage-metric').addEventListener('change', renderUsage);
+    $('usage-breakdown').addEventListener('change', renderBreakdown);
+    $('usage-share').addEventListener('change', renderBreakdown);
+    renderUsage();
+    renderBreakdown();
 })();
 </script>
 </body>

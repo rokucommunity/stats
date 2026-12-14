@@ -47,12 +47,15 @@ for (const { id: extension } of loadExtensions()) {
     });
 }
 
+const telemetryFile = 'data/telemetry/vscode-extension.json';
+const telemetry = fs.existsSync(path.join(root, telemetryFile)) ? readJson(telemetryFile) : null;
+
 const events = fs.existsSync(path.join(root, 'events.json')) ? readJson('events.json') : [];
 
-const payload = { generatedAt: new Date().toISOString(), npm, vscode, events };
+const payload = { generatedAt: new Date().toISOString(), npm, vscode, telemetry, events };
 fs.mkdirSync(path.join(root, 'docs'), { recursive: true });
 fs.writeFileSync(path.join(root, 'docs', 'data.js'), `window.STATS = ${JSON.stringify(payload)};\n`);
-console.log(`Wrote docs/data.js: ${npm.length} npm packages, ${vscode.length} VS Code extensions, ${events.length} events`);
+console.log(`Wrote docs/data.js: ${npm.length} npm packages, ${vscode.length} VS Code extensions, ${telemetry?.days.length ?? 0} days of telemetry, ${events.length} events`);
 
 function addDays(date, n) {
     const d = new Date(`${date}T00:00:00Z`);
