@@ -63,7 +63,8 @@
         .hero p { color: var(--muted); margin: 0; font-size: 15px; }
         .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 28px; }
         .kpi { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 18px 14px; display: flex; flex-direction: column; min-height: 168px; }
-        .kpi-label { color: var(--muted); font-size: 13px; font-weight: 500; }
+        .kpi-label { color: var(--text); font-size: 13.5px; font-weight: 600; }
+        .kpi-period { color: var(--faint); font-size: 12px; margin-top: 1px; }
         .kpi-value { font-size: 34px; font-weight: 700; letter-spacing: -.03em; margin-top: 6px; font-variant-numeric: tabular-nums; }
         .kpi-delta { font-size: 13px; margin-top: 2px; color: var(--muted); }
         .kpi svg { margin-top: auto; width: 100%; height: 40px; display: block; }
@@ -487,8 +488,7 @@
         const tPrev = r.prev && tFirst && r.prev.from >= tFirst ? tIn(r.prev.from, r.prev.to) : null;
         const sum = (days, key) => days.reduce((s, d) => s + d[key], 0);
         const avg = (days, key) => days.length ? sum(days, key) / days.length : null;
-        const tDelta = (now, prev, fallback) => tPrev ? `${pill(pct(now, prev))} vs previous ${r.len} days`
-            : tFirst && r.from < tFirst ? `since telemetry began ${nice(tFirst)}` : fallback;
+        const tDelta = (now, prev, fallback) => tPrev ? `${pill(pct(now, prev))} vs previous ${r.len} days` : fallback;
         const activeNow = avg(tNow, 'activeMachines'), sessions = sum(tNow, 'debugSessions');
         const iv = intervalFor(r.len), bs = buckets(r.from, r.to, iv);
 
@@ -496,13 +496,17 @@
         const growth = pct(npmNow + (vsNow ?? 0), (npmPrev ?? 0) + (vsPrev ?? 0));
         $('subhead').innerHTML = `Across ${pkgs.length} npm packages and the BrightScript Language VS Code extension${growth !== null && npmPrev ? ` — ${growth >= 0 ? 'up' : 'down'} <b>${Math.abs(growth).toFixed(0)}%</b> from the ${r.len} days before` : ''}. Data through ${nice(r.to)}.`;
 
+        // each card says which period it covers, so it reads on its own without the picker
+        const span = (a, b) => a.slice(0, 4) === b.slice(0, 4) ? `${nice(a).slice(0, -6)} – ${nice(b)}` : `${nice(a)} – ${nice(b)}`;
+        const period = span(r.from, r.to);
+        const tPeriod = !tNow.length ? period : r.from < tFirst ? `Since ${nice(tFirst)}` : period;
         const cards = [
-            { label: 'npm downloads', value: compact(npmNow), delta: r.prev ? `${pill(pct(npmNow, npmPrev))} vs previous ${r.len} days` : `since ${nice(npmFirst)}`, spark: spark(bs.filter(b => b.full || bs.length < 3).map(b => npmSum(allNpm, b.start, b.end))) },
-            { label: 'VS Code extension downloads', value: vsNow === null ? '–' : (r.from < (anchor?.date ?? '') ? '~' : '') + compact(vsNow), delta: r.prev && vsPrev ? `${pill(pct(vsNow, vsPrev))} vs previous ${r.len} days` : 'Marketplace, installs + updates', spark: spark(bs.map(b => marketplaceOn(b.end))) },
-            { label: 'Active developers per day', value: activeNow === null ? '–' : compact(activeNow), delta: tNow.length ? tDelta(activeNow, tPrev && avg(tPrev, 'activeMachines'), 'average over the period') : 'telemetry starts Sep 2026', spark: spark(weekly(tNow, 'activeMachines'), GREEN) },
-            { label: 'Debug sessions', value: tNow.length ? compact(sessions) : '–', delta: tNow.length ? tDelta(sessions, tPrev && sum(tPrev, 'debugSessions'), 'launched from VS Code onto a Roku') : 'telemetry starts Sep 2026', spark: spark(weekly(tNow, 'debugSessions'), ACCENT) }
+            { label: 'npm downloads', period, value: compact(npmNow), delta: r.prev ? `${pill(pct(npmNow, npmPrev))} vs previous ${r.len} days` : `across ${pkgs.length} packages`, spark: spark(bs.filter(b => b.full || bs.length < 3).map(b => npmSum(allNpm, b.start, b.end))) },
+            { label: 'VS Code extension downloads', period, value: vsNow === null ? '–' : compact(vsNow), delta: r.prev && vsPrev ? `${pill(pct(vsNow, vsPrev))} vs previous ${r.len} days` : 'Marketplace, installs + updates', spark: spark(bs.map(b => marketplaceOn(b.end))) },
+            { label: 'Active developers per day', period: tPeriod, value: activeNow === null ? '–' : compact(activeNow), delta: tNow.length ? tDelta(activeNow, tPrev && avg(tPrev, 'activeMachines'), 'average over the period') : 'telemetry starts Sep 2026', spark: spark(weekly(tNow, 'activeMachines'), GREEN) },
+            { label: 'Debug sessions', period: tPeriod, value: tNow.length ? compact(sessions) : '–', delta: tNow.length ? tDelta(sessions, tPrev && sum(tPrev, 'debugSessions'), 'launched from VS Code onto a Roku') : 'telemetry starts Sep 2026', spark: spark(weekly(tNow, 'debugSessions'), ACCENT) }
         ];
-        $('kpis').innerHTML = cards.map(c => `<div class="kpi"><div class="kpi-label">${c.label}</div><div class="kpi-value">${c.value}</div><div class="kpi-delta">${c.delta}</div>${c.spark}</div>`).join('');
+        $('kpis').innerHTML = cards.map(c => `<div class="kpi"><div class="kpi-label">${c.label}</div><div class="kpi-period">${c.period}</div><div class="kpi-value">${c.value}</div><div class="kpi-delta">${c.delta}</div>${c.spark}</div>`).join('');
     }
     const weekly = (days, key) => {
         const out = [];
@@ -590,7 +594,7 @@
                     tooltip: { padding: 10, displayColors: false, callbacks: {
                         title: items => { const b = bs[items[0].dataIndex]; return iv === 'day' ? nice(b.start) : `${nice(b.start)} – ${nice(b.end)}`; },
                         label: item => `Total: ${fmt(item.raw)}`,
-                        afterLabel: item => [`npm: ${fmt(npm[item.dataIndex])}`, `VS Code extension: ${anchor && bs[item.dataIndex].start < anchor.date ? '~' : ''}${fmt(vs[item.dataIndex])}`]
+                        afterLabel: item => [`npm: ${fmt(npm[item.dataIndex])}`, `VS Code extension: ${fmt(vs[item.dataIndex])}`]
                     } }
                 },
                 layout: { padding: { top: 18 } }
@@ -607,15 +611,14 @@
         // everything in the stats row is for the selected range
         const end = vscodeLast < r.to ? vscodeLast : r.to, before = addDays(r.from, -1);
         const mk = (marketplaceOn(end) ?? 0) - (marketplaceOn(before) ?? 0);
-        const est = anchor && r.from < anchor.date ? '~' : '';
         const newInstalls = installsOn(end) - installsOn(before);
         // Open VSX is only tracked since its first snapshot, so earlier ranges show what was counted since then
         const ovsxFirst = snaps.find(p => p.openVsx !== null), ovsxLast = snaps.filter(p => p.openVsx !== null).pop();
         const ovsxCovered = ovsxFirst && (r.all || r.from > ovsxFirst.date);
         const ovsx = !ovsxCovered ? null : r.all ? ovsxLast.openVsx : lerp(snaps, 'openVsx', end) - lerp(snaps, 'openVsx', before);
         $('vscode-stats').innerHTML = [
-            ovsxCovered && { v: est + compact(mk + ovsx), l: 'total downloads (Marketplace + Open VSX)' },
-            { v: est + compact(mk), l: 'Marketplace downloads' },
+            ovsxCovered && { v: compact(mk + ovsx), l: 'total downloads (Marketplace + Open VSX)' },
+            { v: compact(mk), l: 'Marketplace downloads' },
             ovsxCovered && { v: compact(ovsx), l: 'Open VSX downloads' },
             { v: (r.all ? '' : '+') + compact(newInstalls), l: r.all ? 'Marketplace installs' : 'new Marketplace installs' },
             ovsxFirst && !ovsxCovered && { v: '–', l: `Open VSX: daily history starts ${nice(ovsxFirst.date)}`, muted: true }
