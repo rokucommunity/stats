@@ -237,8 +237,8 @@
             </div>
         </div>
         <div class="card" style="margin-bottom:14px">
-            <h3>Active developers</h3>
-            <p class="sub">Machines that used the extension each day (bars), and in the trailing 7 and 28 days (lines).</p>
+            <h3>Developers active each week</h3>
+            <p class="sub">Unique machines that used the extension during the week. Hover for the daily average.</p>
             <div class="chart"><canvas id="active-chart"></canvas></div>
         </div>
         <div class="grid quads">
@@ -657,24 +657,33 @@
         const days = tIn(r.from, r.to);
         $('dev-sub').textContent = days.length === 0
             ? 'Extension telemetry starts Sep 12, 2026; pick a longer range to see it.'
-            : `From the extension's anonymous telemetry, ${nice(days[0].date)} – ${nice(days.at(-1).date)}${r.from < tFirst ? ' (telemetry starts Sep 12, 2026)' : ''}.`;
-        const labels = days.map(d => `${MONTHS[+d.date.slice(5, 7) - 1]} ${+d.date.slice(8, 10)}`);
+            : `From the extension's anonymous telemetry, ${nice(days[0].date)} – ${nice(days.at(-1).date)}${r.from < tFirst ? ', when telemetry began' : ''}.`;
+        // one bar per whole week, counted back from the latest day: unique machines active in those 7 days
+        const weeks = [];
+        for (let i = days.length - 1; i >= 6; i -= 7) {
+            const end = days[i];
+            if (end.activeMachines7d === null || end.activeMachines7d === undefined) break;
+            const span = days.slice(i - 6, i + 1);
+            weeks.unshift({ start: span[0].date, end: end.date, value: end.activeMachines7d, perDay: span.reduce((s, d) => s + d.activeMachines, 0) / 7 });
+        }
+        const short = d => `${MONTHS[+d.slice(5, 7) - 1]} ${+d.slice(8, 10)}`;
         draw('active-chart', {
+            type: 'bar',
             data: {
-                labels,
-                datasets: [
-                    { type: 'line', label: 'Active in last 28 days', data: days.map(d => d.activeMachines28d), borderColor: BRAND, borderWidth: 2.5, pointRadius: 0, tension: .3, order: 0 },
-                    { type: 'line', label: 'Active in last 7 days', data: days.map(d => d.activeMachines7d), borderColor: ACCENT, borderWidth: 2, pointRadius: 0, tension: .3, order: 1 },
-                    { type: 'bar', label: 'Active that day', data: days.map(d => d.activeMachines), backgroundColor: BRAND_SOFT, borderRadius: 2, order: 2 }
-                ]
+                labels: weeks.map(w => short(w.start)),
+                datasets: [{ label: 'Developers', data: weeks.map(w => w.value), backgroundColor: BRAND, hoverBackgroundColor: '#b593ff', borderRadius: 4, maxBarThickness: 48 }]
             },
             options: baseOptions({
                 plugins: {
-                    legend: { display: true, position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
-                    tooltip: { padding: 10, usePointStyle: true, callbacks: { title: items => nice(days[items[0].dataIndex].date), label: item => `${item.dataset.label}: ${item.raw === null ? '–' : fmt(item.raw)}` } }
+                    legend: { display: false },
+                    tooltip: { padding: 10, displayColors: false, callbacks: {
+                        title: items => { const w = weeks[items[0].dataIndex]; return `${nice(w.start)} – ${nice(w.end)}`; },
+                        label: item => `Developers: ${fmt(item.raw)}`,
+                        afterLabel: item => `Average per day: ${fmt(weeks[item.dataIndex].perDay)}`
+                    } }
                 }
             })
-        }, S.events.map(ev => ({ index: days.findIndex(d => d.date === ev.date), label: ev.label })).filter(m => m.index >= 0));
+        }, S.events.map(ev => ({ index: weeks.findIndex(w => ev.date >= w.start && ev.date <= w.end), label: ev.label })).filter(m => m.index >= 0));
 
         // share of machine-days per value over the range
         for (const key of ['editor', 'country', 'os', 'rokuOs']) {
