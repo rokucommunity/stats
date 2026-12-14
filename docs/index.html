@@ -123,12 +123,6 @@
         <p class="note">Total downloads of the selected packages. The last week or month is left off until it's complete. "Trend" is a rolling average (8 weeks, 3 months or 28 days); "Year before" plots the same period one year earlier. Dashed vertical lines mark the events in events.json.</p>
     </section>
 
-    <section id="events-section" hidden>
-        <h2>Around events (selected packages)</h2>
-        <div class="table-scroll"><table id="events-table"></table></div>
-        <p class="note">Compares total downloads for the 28 days before each event with the 28 days starting on it, and with the same 28 days a year earlier.</p>
-    </section>
-
     <section>
         <h2>Per package</h2>
         <div class="table-scroll"><table id="pkg-table"></table></div>
@@ -489,24 +483,6 @@
         npmChart.draw();
     }
 
-    function renderEvents() {
-        const section = $('events-section');
-        if (S.events.length === 0) { section.hidden = true; return; }
-        section.hidden = false;
-        const active = pkgs.filter(p => selected.has(p.name));
-        const sum = (from, to) => active.reduce((s, p) => s + sumRange(p.series, from, to), 0);
-        const rows = S.events.map(ev => {
-            const before = sum(addDays(ev.date, -28), addDays(ev.date, -1));
-            const afterEnd = addDays(ev.date, 27);
-            const complete = afterEnd <= lastDay;
-            const after = sum(ev.date, afterEnd);
-            const lastYear = sum(addDays(ev.date, -365), addDays(afterEnd, -365));
-            return `<tr><td>${ev.label}</td><td>${ev.date}</td><td>${fmt(before)}</td><td>${fmt(after)}${complete ? '' : ' (partial)'}</td>` +
-                `<td>${pctHtml(pct(after, before))}</td><td>${fmt(lastYear)}</td><td>${pctHtml(pct(after, lastYear))}</td></tr>`;
-        });
-        $('events-table').innerHTML = '<thead><tr><th>Event</th><th>Date</th><th>28d before</th><th>28d after</th><th>Change</th><th>Same 28d last year</th><th>YoY</th></tr></thead><tbody>' + rows.join('') + '</tbody>';
-    }
-
     // ---- per-package table ----
     let sortCol = 1, sortDir = -1;
     function renderTable() {
@@ -659,7 +635,6 @@
 
     function render() {
         renderChart();
-        renderEvents();
     }
 
     ['interval', 'scale', 'range', 'from', 'to', 'trend', 'yoy'].forEach(id => $(id).addEventListener('change', render));
