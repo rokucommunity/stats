@@ -1,5 +1,7 @@
 # stats
 
+**📊 See the stats: [rokucommunity.github.io/stats](https://rokucommunity.github.io/stats/)**
+
 Download history for RokuCommunity's npm packages and VS Code extension, plus a small static site that charts it.
 
 A GitHub Action ([update.yml](.github/workflows/update.yml)) runs nightly, pulls the latest numbers, and commits them back to this repo. Nothing needs a human (or an AI) in the loop.
