@@ -36,9 +36,10 @@ for (const { id: extension } of loadExtensions()) {
     if (!fs.existsSync(path.join(root, file))) {
         continue;
     }
-    const { snapshots } = readJson(file);
+    const { snapshots, releases = [] } = readJson(file);
     vscode.push({
         extension,
+        releaseDates: releases.map(r => r.date),
         // [date, marketplace installs, source, marketplace updates, open vsx downloads]; later fields are null when unknown
         snapshots: Object.keys(snapshots).sort().map(date => {
             const s = snapshots[date];

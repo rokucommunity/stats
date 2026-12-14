@@ -36,7 +36,7 @@ To trigger the nightly job by hand: **Actions → Update stats → Run workflow*
 | [vscode-extensions.json](vscode-extensions.json) | VS Code extension ids to snapshot (Marketplace + Open VSX). `formerIds` lists ids the extension was published under before, so the Wayback backfill can find older captures. |
 | [events.json](events.json) | Dates to mark on the chart, e.g. `[{ "date": "YYYY-MM-DD", "label": "Dev Summit 2026" }]`. |
 | `data/downloads/*.json` | Daily npm downloads per package (scoped names use `__` for `/`). |
-| `data/vscode/*.json` | VS Code install totals, one snapshot per day. |
+| `data/vscode/*.json` | VS Code install and download totals, one snapshot per day, plus every release date (used to estimate Marketplace downloads before tracking began). |
 | `data/telemetry/vscode-extension.json` | Daily VS Code extension usage (active machines, debug sessions, and machine counts by editor, OS, version, country and Roku device) from the extension's telemetry. The raw data lives in the private telemetry-archive repo, which builds these counts-only aggregates; the nightly job reads them with a read-only token from the rokucommunity-bot app. |
 | `docs/` | The site. `docs/data.js` is generated; don't edit it by hand. |
 

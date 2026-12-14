@@ -153,7 +153,7 @@
         </div>
         <div class="chart-wrap small"><canvas id="vscode-chart"></canvas></div>
         <p class="note" id="vscode-sparse" hidden>Only one point so far for downloads; this chart fills in as the nightly job runs.</p>
-        <p class="note">Downloads count first installs and updates. Installs count unique installs only; Open VSX (Cursor, Windsurf, VSCodium, etc.) doesn't publish installs. Marketplace installs go back to 2018 through Wayback Machine captures of the extension page; neither store publishes download history, so downloads start when tracking began (December 2026). Both stores only publish running totals, so "per day" is the change between nightly snapshots, averaged over any missed days.</p>
+        <p class="note">Downloads count first installs and updates. Installs count unique installs only; Open VSX (Cursor, Windsurf, VSCodium, etc.) doesn't publish installs. Marketplace installs go back to 2018 through Wayback Machine captures of the extension page; neither store publishes download history, so real downloads start when tracking began (December 2026). The dashed line estimates Marketplace downloads before that: updates arrive in bursts after each release, so each of the extension's releases adds a fixed share of everyone who had installed it by then, with that share set so the estimate meets the first real count. It assumes nobody uninstalls, so treat it as the shape of the history rather than exact numbers. Both stores only publish running totals, so "per day" is the change between nightly snapshots, averaged over any missed days.</p>
     </section>
 
     <section id="usage-section" hidden>
@@ -522,6 +522,37 @@
         });
     }
 
+    /**
+     * Marketplace downloads before tracking began, which neither store publishes. Updates arrive in bursts after
+     * each release, sized by how many people have the extension then, so:
+     *   updates(t) = k × Σ over releases up to t of installs(release date)
+     *   downloads(t) = installs(t) + updates(t)
+     * installs comes from the Wayback/nightly install history (straight line between snapshots, ramping up from the
+     * first release), and k is the one fitted number: it makes the estimate equal the first real update count, so
+     * the dashed line meets the real one. Assumes nobody uninstalls, and is flat between releases.
+     * Returns one point per release and per install snapshot up to that first real count.
+     */
+    function estimateMarketplaceDownloads(ext, points) {
+        const anchor = points.find(p => p.marketplace !== null);
+        const releases = (ext.releaseDates ?? []).filter(d => d <= anchor?.date).sort();
+        if (!anchor || releases.length === 0) return null;
+        const known = points.filter(p => p.installs !== null);
+        const installsOn = date => {
+            const before = known.filter(p => p.date <= date).pop(), after = known.find(p => p.date >= date);
+            if (!before) return after.installs * Math.max(0, daysBetween(releases[0], date)) / daysBetween(releases[0], after.date);
+            if (!after || before === after) return before.installs;
+            return before.installs + (after.installs - before.installs) * daysBetween(before.date, date) / daysBetween(before.date, after.date);
+        };
+        const weights = releases.map(installsOn);
+        const k = (anchor.marketplace - anchor.installs) / weights.reduce((s, w) => s + w, 0);
+        const dates = [...new Set([...releases, ...known.map(p => p.date).filter(d => d < anchor.date)])].sort();
+        let r = 0, sum = 0;
+        return [...dates, anchor.date].map(date => {
+            while (r < releases.length && releases[r] <= date) sum += weights[r++];
+            return { date, downloads: date === anchor.date ? anchor.marketplace : Math.round(installsOn(date) + k * sum) };
+        });
+    }
+
     let vscodeChart;
     function renderVscode() {
         const ext = S.vscode.find(e => e.snapshots.length > 0);
@@ -547,6 +578,14 @@
             line('Open VSX downloads', 'openVsx', '#f08c00'),
             line('Marketplace installs', 'installs', '#2f9e44')
         ];
+        const estimate = estimateMarketplaceDownloads(ext, points);
+        if (estimate && allTime && !daily) {
+            datasets.splice(1, 0, {
+                label: 'Marketplace downloads (estimated)', key: 'estimate', estimated: true,
+                data: estimate.map(e => ({ x: time(e.date), y: e.downloads, p: e })),
+                borderColor: '#6c2bd9', backgroundColor: '#6c2bd9', borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 4, tension: 0
+            });
+        }
         $('vscode-sparse').hidden = datasets[0].data.length > 1;
         if (vscodeChart) vscodeChart.destroy();
         vscodeChart = new Chart($('vscode-chart'), {
@@ -567,7 +606,7 @@
                     },
                     // log by default so the install history isn't flattened by the much larger download totals
                     y: $('vscode-scale').value === 'logarithmic'
-                        ? { type: 'logarithmic', ticks: { callback: v => [1, 2, 5].includes(Number(String(v)[0])) && /^\d0*$/.test(String(v).slice(1)) ? fmt(v) : '' } }
+                        ? { type: 'logarithmic', min: 1000, ticks: { callback: v => [1, 2, 5].includes(Number(String(v)[0])) && /^\d0*$/.test(String(v).slice(1)) ? fmt(v) : '' } }
                         : { beginAtZero: daily, ticks: { callback: v => fmt(v) } }
                 },
                 plugins: {
@@ -575,7 +614,7 @@
                     tooltip: {
                         callbacks: {
                             title: items => items[0].raw.p.date,
-                            label: item => `${item.dataset.label}: ${fmt(item.raw.y)}${daily ? ' per day' : ''}`
+                            label: item => `${item.dataset.label}: ${item.dataset.estimated ? '~' : ''}${fmt(item.raw.y)}${daily ? ' per day' : ''}`
                         }
                     }
                 }
