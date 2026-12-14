@@ -138,10 +138,22 @@
                     <option value="daily">Per day</option>
                 </select>
             </label>
+            <label>Range
+                <select id="vscode-range">
+                    <option value="all">All time</option>
+                    <option value="tracking">Since tracking began</option>
+                </select>
+            </label>
+            <label>Scale
+                <select id="vscode-scale">
+                    <option value="logarithmic">Log</option>
+                    <option value="linear">Linear</option>
+                </select>
+            </label>
         </div>
         <div class="chart-wrap small"><canvas id="vscode-chart"></canvas></div>
         <p class="note" id="vscode-sparse" hidden>Only one point so far for downloads; this chart fills in as the nightly job runs.</p>
-        <p class="note">All downloads of the extension (first installs and updates) from the VS Code Marketplace and Open VSX (Cursor, Windsurf, VSCodium, etc.) combined. Both stores only publish running totals, so "per day" is the change between nightly snapshots, averaged over any missed days.</p>
+        <p class="note">Downloads count first installs and updates. Installs count unique installs only; Open VSX (Cursor, Windsurf, VSCodium, etc.) doesn't publish installs. Marketplace installs go back to 2018 through Wayback Machine captures of the extension page; neither store publishes download history, so downloads start when tracking began (December 2026). Both stores only publish running totals, so "per day" is the change between nightly snapshots, averaged over any missed days.</p>
     </section>
 
     <section id="usage-section" hidden>
@@ -276,20 +288,11 @@
         ['npm downloads, all time', fmt(allTime), `since ${firstDay}`]
     ];
     // snapshot rows are [date, marketplace installs, source, marketplace updates, open vsx downloads] (see build-site.mjs)
-    // downloads = Marketplace first installs + updates (what Open VSX's single counter measures) + Open VSX downloads.
-    // A snapshot missing the Open VSX number gets it from the snapshots either side (straight line between them),
-    // or the nearest one at the start, so every day with Marketplace numbers has a total.
-    const vscodePoints = ext => {
-        const rows = ext.snapshots.map(([date, installs, , updates, openVsx]) => ({ date, installs, updates, openVsx }));
-        const known = rows.filter(r => r.openVsx !== null);
-        const openVsxOn = date => {
-            const before = known.filter(r => r.date <= date).pop(), after = known.find(r => r.date >= date);
-            if (!before || !after) return (before ?? after)?.openVsx ?? 0;
-            if (before === after) return before.openVsx;
-            return Math.round(before.openVsx + (after.openVsx - before.openVsx) * daysBetween(before.date, date) / daysBetween(before.date, after.date));
-        };
-        return rows.map(r => ({ date: r.date, installs: r.installs, downloads: r.updates === null ? null : r.installs + r.updates + openVsxOn(r.date) }));
-    };
+    const vscodePoints = ext => ext.snapshots.map(([date, installs, , updates, openVsx]) => ({
+        date, installs, openVsx,
+        // Marketplace downloads = first installs + updates, which is what Open VSX's single counter measures
+        marketplace: updates === null ? null : installs + updates
+    }));
     const growth = (points, key) => {
         const known = points.filter(p => p[key] !== null);
         if (known.length < 2) return `tracking started ${known[0]?.date ?? '-'}`;
@@ -300,10 +303,14 @@
     };
     for (const ext of S.vscode) {
         const points = vscodePoints(ext);
-        const latest = points.filter(p => p.downloads !== null).pop();
-        if (latest) {
-            cards.push(['VS Code extension downloads', `${fmt(latest.downloads)} <small>(${fmt(latest.installs)} installs)</small>`,
-                `${growth(points, 'downloads')}<br>installs + updates, Marketplace and Open VSX combined`]);
+        const market = points.filter(p => p.marketplace !== null).pop();
+        if (market) {
+            cards.push(['VS Code Marketplace downloads', `${fmt(market.marketplace)} <small>(${fmt(market.installs)} installs)</small>`,
+                `${growth(points, 'marketplace')}<br>installs + updates, from Microsoft's Marketplace`]);
+        }
+        const openVsx = points.filter(p => p.openVsx !== null).pop();
+        if (openVsx) {
+            cards.push(['Open VSX downloads', fmt(openVsx.openVsx), `${growth(points, 'openVsx')}<br>installs + updates; Cursor, Windsurf, VSCodium, etc.`]);
         }
     }
     const usageDays = S.telemetry?.days ?? [];
@@ -520,10 +527,10 @@
         const ext = S.vscode.find(e => e.snapshots.length > 0);
         if (!ext) return;
         $('vscode-section').hidden = false;
-        const daily = $('vscode-view').value === 'daily';
+        const daily = $('vscode-view').value === 'daily', allTime = $('vscode-range').value === 'all';
         const points = vscodePoints(ext);
-        const trackingStart = points.find(p => p.downloads !== null)?.date ?? points[0].date;
-        const inRange = points.filter(p => p.date >= trackingStart);
+        const trackingStart = points.find(p => p.marketplace !== null || p.openVsx !== null)?.date ?? points[0].date;
+        const inRange = points.filter(p => allTime || p.date >= trackingStart);
         const time = date => new Date(date + 'T00:00:00Z').getTime();
         // running totals as-is, or the change since the previous snapshot spread evenly over the days between them
         const series = key => {
@@ -535,7 +542,11 @@
             const data = series(key);
             return { label, key, data, borderColor: color, backgroundColor: color, pointRadius: data.length > 60 ? 0 : 3, pointHoverRadius: 5, borderWidth: 2, tension: 0, ...extra };
         };
-        const datasets = [line('Downloads', 'downloads', '#6c2bd9')];
+        const datasets = [
+            line('Marketplace downloads', 'marketplace', '#6c2bd9'),
+            line('Open VSX downloads', 'openVsx', '#f08c00'),
+            line('Marketplace installs', 'installs', '#2f9e44')
+        ];
         $('vscode-sparse').hidden = datasets[0].data.length > 1;
         if (vscodeChart) vscodeChart.destroy();
         vscodeChart = new Chart($('vscode-chart'), {
@@ -550,12 +561,17 @@
                     x: {
                         type: 'linear',
                         // whole days only, so short ranges don't repeat a date
-                        ticks: { callback: v => new Date(v).toISOString().slice(0, 10), stepSize: 86400000 * Math.max(1, Math.ceil(daysBetween(trackingStart, points.at(-1).date) / 10)) }
+                        ticks: allTime
+                            ? { callback: v => new Date(v).toISOString().slice(0, 7), maxTicksLimit: 12 }
+                            : { callback: v => new Date(v).toISOString().slice(0, 10), stepSize: 86400000 * Math.max(1, Math.ceil(daysBetween(trackingStart, points.at(-1).date) / 10)) }
                     },
-                    y: { beginAtZero: daily, ticks: { callback: v => fmt(v) } }
+                    // log by default so the install history isn't flattened by the much larger download totals
+                    y: $('vscode-scale').value === 'logarithmic'
+                        ? { type: 'logarithmic', ticks: { callback: v => [1, 2, 5].includes(Number(String(v)[0])) && /^\d0*$/.test(String(v).slice(1)) ? fmt(v) : '' } }
+                        : { beginAtZero: daily, ticks: { callback: v => fmt(v) } }
                 },
                 plugins: {
-                    legend: { display: false },
+                    legend: { position: 'bottom' },
                     tooltip: {
                         callbacks: {
                             title: items => items[0].raw.p.date,
@@ -638,7 +654,7 @@
     }
 
     ['interval', 'scale', 'range', 'from', 'to', 'trend', 'yoy'].forEach(id => $(id).addEventListener('change', render));
-    ['vscode-view'].forEach(id => $(id).addEventListener('change', renderVscode));
+    ['vscode-view', 'vscode-range', 'vscode-scale'].forEach(id => $(id).addEventListener('change', renderVscode));
     $('from').min = $('to').min = firstDay;
     $('from').max = $('to').max = lastDay;
     render();
