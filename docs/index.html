@@ -230,11 +230,6 @@
             </div>
         </div>
         <div class="kpis two" id="dev-kpis"></div>
-        <div class="card" style="margin-bottom:14px">
-            <h3>Developers active each week</h3>
-            <p class="sub">Unique machines that used the extension during the week. Hover for the daily average.</p>
-            <div class="chart"><canvas id="active-chart"></canvas></div>
-        </div>
         <div class="grid quads">
             <div class="card"><h3>Editors</h3><p class="sub">Share of active machines</p><div class="bars" id="bd-editor"></div></div>
             <div class="card"><h3>Countries</h3><p class="sub">Share of active machines</p><div class="bars" id="bd-country"></div></div>
@@ -671,32 +666,6 @@
             : r.from < tFirst
                 ? `Developers using the VS Code extension, from its anonymous telemetry (which began ${nice(tFirst)}). npm users aren't included.`
                 : `Developers using the VS Code extension, from its anonymous telemetry, ${nice(days[0].date)} – ${nice(days.at(-1).date)}. npm users aren't included.`;
-        // one bar per whole week, counted back from the latest day: unique machines active in those 7 days
-        const weeks = [];
-        for (let i = days.length - 1; i >= 6; i -= 7) {
-            const end = days[i];
-            if (end.activeMachines7d === null || end.activeMachines7d === undefined) break;
-            const span = days.slice(i - 6, i + 1);
-            weeks.unshift({ start: span[0].date, end: end.date, value: end.activeMachines7d, perDay: span.reduce((s, d) => s + d.activeMachines, 0) / 7 });
-        }
-        const short = d => `${MONTHS[+d.slice(5, 7) - 1]} ${+d.slice(8, 10)}`;
-        draw('active-chart', {
-            type: 'bar',
-            data: {
-                labels: weeks.map(w => short(w.start)),
-                datasets: [{ label: 'Developers', data: weeks.map(w => w.value), backgroundColor: BRAND, hoverBackgroundColor: '#b593ff', borderRadius: 4, maxBarThickness: 48 }]
-            },
-            options: baseOptions({
-                plugins: {
-                    legend: { display: false },
-                    tooltip: { padding: 10, displayColors: false, callbacks: {
-                        title: items => { const w = weeks[items[0].dataIndex]; return `${nice(w.start)} – ${nice(w.end)}`; },
-                        label: item => `Developers: ${fmt(item.raw)}`,
-                        afterLabel: item => `Average per day: ${fmt(weeks[item.dataIndex].perDay)}`
-                    } }
-                }
-            })
-        }, S.events.map(ev => ({ index: weeks.findIndex(w => ev.date >= w.start && ev.date <= w.end), label: ev.label })).filter(m => m.index >= 0));
 
         // share of machine-days per value over the range
         for (const key of ['editor', 'country', 'os', 'rokuOs']) {
