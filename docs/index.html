@@ -44,7 +44,20 @@
         }
         button { cursor: pointer; }
         button:hover { border-color: var(--accent); }
-        .pkgs { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 12px; }
+        .filter { position: relative; }
+        .filter summary {
+            list-style: none; cursor: pointer; padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; background: #fff; user-select: none;
+        }
+        .filter summary::-webkit-details-marker { display: none; }
+        .filter summary::after { content: ' ▾'; color: var(--muted); }
+        .filter[open] summary { border-color: var(--accent); }
+        .filter .panel {
+            position: absolute; z-index: 10; top: calc(100% + 6px); left: 0; width: min(560px, 90vw); padding: 12px;
+            background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12);
+        }
+        .check { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+        .card .value small { font-size: 14px; font-weight: 500; color: var(--muted); }
+        .pkgs { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; }
         .pkgs label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; color: var(--text); }
         .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
         .chart-wrap { position: relative; height: 440px; }
@@ -68,18 +81,21 @@
     <section>
         <h2>npm downloads over time</h2>
         <div class="controls">
+            <details class="filter" id="pkg-filter">
+                <summary id="pkg-summary"></summary>
+                <div class="panel">
+                    <div>
+                        <button id="all">Select all</button>
+                        <button id="none">Select none</button>
+                    </div>
+                    <div class="pkgs" id="pkgs"></div>
+                </div>
+            </details>
             <label>Interval
                 <select id="interval">
                     <option value="week">Weekly</option>
                     <option value="month">Monthly</option>
                     <option value="day">Daily</option>
-                </select>
-            </label>
-            <label>View
-                <select id="mode">
-                    <option value="stacked">Stacked (all packages)</option>
-                    <option value="lines">One line per package</option>
-                    <option value="total">Total only</option>
                 </select>
             </label>
             <label>Scale
@@ -100,14 +116,11 @@
             <span id="custom-range" hidden>
                 <input type="date" id="from"> to <input type="date" id="to">
             </span>
+            <label class="check"><input type="checkbox" id="trend" checked> Trend</label>
+            <label class="check"><input type="checkbox" id="yoy"> Year before</label>
         </div>
-        <div>
-            <button id="all">Select all</button>
-            <button id="none">Select none</button>
-        </div>
-        <div class="pkgs" id="pkgs"></div>
         <div class="chart-wrap"><canvas id="npm-chart"></canvas></div>
-        <p class="note">The last week or month is left off until it's complete. Dashed lines mark the events in events.json.</p>
+        <p class="note">Total downloads of the selected packages. The last week or month is left off until it's complete. "Trend" is a rolling average (8 weeks, 3 months or 28 days); "Year before" plots the same period one year earlier. Dashed vertical lines mark the events in events.json.</p>
     </section>
 
     <section id="events-section" hidden>
@@ -123,19 +136,24 @@
     </section>
 
     <section id="vscode-section" hidden>
-        <h2>VS Code extension (running totals)</h2>
+        <h2>VS Code extension downloads</h2>
         <div class="controls">
-            <label>Metric
-                <select id="vscode-metric">
-                    <option value="installs">Marketplace installs</option>
-                    <option value="updates">Marketplace updates</option>
-                    <option value="openvsx">Open VSX downloads</option>
+            <label>Show
+                <select id="vscode-view">
+                    <option value="total">Running total</option>
+                    <option value="daily">Per day</option>
+                </select>
+            </label>
+            <label>Range
+                <select id="vscode-range">
+                    <option value="tracking">Since tracking began</option>
+                    <option value="all">All time (installs from Wayback)</option>
                 </select>
             </label>
         </div>
         <div class="chart-wrap small"><canvas id="vscode-chart"></canvas></div>
-        <p class="note" id="vscode-sparse" hidden>Only one data point so far; this chart fills in as the nightly job runs.</p>
-        <p class="note">Both stores only publish running totals. Marketplace installs before tracking began come from Wayback Machine captures of the extension page; everything else starts when tracking started, with one point per nightly run. Marketplace installs miss anyone on Cursor, Windsurf or VSCodium, who install from Open VSX instead.</p>
+        <p class="note" id="vscode-sparse" hidden>Only one point so far for downloads; this chart fills in as the nightly job runs.</p>
+        <p class="note">Downloads count first installs and updates, which is the only number Open VSX (Cursor, Windsurf, VSCodium, etc.) publishes, so it's the like-for-like comparison. Marketplace installs, in parentheses, count unique installs only. Both stores only publish running totals, so "per day" is the change between nightly snapshots, averaged over any missed days. Marketplace installs before tracking began come from Wayback Machine captures of the extension page.</p>
     </section>
 
     <section id="usage-section" hidden>
@@ -190,12 +208,6 @@
         '#6c2bd9', '#e0457b', '#f08c00', '#2f9e44', '#1c7ed6', '#ae3ec9', '#0ca678', '#f03e3e', '#5c7cfa', '#fab005',
         '#15aabf', '#d6336c', '#82c91e', '#7048e8', '#fd7e14', '#495057', '#e64980', '#20c997', '#4263eb', '#a61e4d'
     ];
-    // index = position in each snapshot row (see scripts/build-site.mjs)
-    const VSCODE_METRICS = [
-        { index: 1, key: 'installs', card: 'VS Code Marketplace installs', label: 'Marketplace installs', note: 'unique installs from Microsoft\'s Marketplace' },
-        { index: 3, key: 'updates', card: 'VS Code Marketplace updates', label: 'Marketplace updates', note: 'update downloads; jumps after each release' },
-        { index: 4, key: 'openvsx', card: 'Open VSX downloads', label: 'Open VSX downloads', note: 'Cursor, Windsurf, VSCodium, etc. (includes updates)' }
-    ];
     const fmt = n => n.toLocaleString('en-US');
     const pct = (a, b) => b > 0 ? (a - b) / b * 100 : null;
     const pctHtml = p => p === null ? '<span>–</span>' : `<span class="${p >= 0 ? 'up' : 'down'}">${p >= 0 ? '+' : ''}${p.toFixed(1)}%</span>`;
@@ -241,7 +253,7 @@
     const pkgBox = $('pkgs');
     for (const p of pkgs) {
         const label = document.createElement('label');
-        label.innerHTML = `<input type="checkbox" checked><span class="swatch" style="background:${p.color}"></span>${p.name}`;
+        label.innerHTML = `<input type="checkbox" checked>${p.name}`;
         label.querySelector('input').addEventListener('change', e => {
             e.target.checked ? selected.add(p.name) : selected.delete(p.name);
             render();
@@ -255,6 +267,10 @@
     };
     $('all').onclick = () => setAll(true);
     $('none').onclick = () => setAll(false);
+    // close the package filter when clicking anywhere else
+    document.addEventListener('click', e => {
+        if (!$('pkg-filter').contains(e.target)) $('pkg-filter').open = false;
+    });
 
     // ---- summary cards ----
     const last30From = addDays(lastDay, -29);
@@ -271,18 +287,30 @@
         [`npm downloads, ${lastDay.slice(0, 4)} to date`, fmt(ytd), `${pctHtml(pct(ytd, ytdPrev))} vs same period last year`],
         ['npm downloads, all time', fmt(allTime), `since ${firstDay}`]
     ];
+    // snapshot rows are [date, marketplace installs, source, marketplace updates, open vsx downloads] (see build-site.mjs)
+    const vscodePoints = ext => ext.snapshots.map(([date, installs, , updates, openVsx]) => ({
+        date, installs, openVsx,
+        // Marketplace downloads = first installs + updates, which is what Open VSX's single counter measures
+        marketplace: updates === null ? null : installs + updates
+    }));
+    const growth = (points, key) => {
+        const known = points.filter(p => p[key] !== null);
+        if (known.length < 2) return `tracking started ${known[0]?.date ?? '-'}`;
+        // compare with the snapshot closest to a year back, or else the oldest one we have
+        const latest = known[known.length - 1];
+        const base = known.filter(p => p.date <= addDays(latest.date, -365)).pop() ?? known[0];
+        return `+${fmt(latest[key] - base[key])} since ${base.date}`;
+    };
     for (const ext of S.vscode) {
-        for (const metric of VSCODE_METRICS) {
-            const points = ext.snapshots.filter(s => s[metric.index] !== null);
-            if (points.length === 0) continue;
-            const latest = points[points.length - 1];
-            const value = latest[metric.index];
-            // compare with the snapshot closest to a year back, or else the oldest one we have
-            const base = points.filter(s => s[0] <= addDays(latest[0], -365)).pop() ?? points[0];
-            const delta = base !== latest
-                ? `+${fmt(value - base[metric.index])} since ${base[0]}`
-                : `tracking started ${latest[0]}`;
-            cards.push([metric.card, fmt(value), `${delta}<br>${metric.note}`]);
+        const points = vscodePoints(ext);
+        const market = points.filter(p => p.marketplace !== null).pop();
+        if (market) {
+            cards.push(['VS Code Marketplace downloads', `${fmt(market.marketplace)} <small>(${fmt(market.installs)} installs)</small>`,
+                `${growth(points, 'marketplace')}<br>installs + updates, from Microsoft's Marketplace`]);
+        }
+        const openVsx = points.filter(p => p.openVsx !== null).pop();
+        if (openVsx) {
+            cards.push(['Open VSX downloads', fmt(openVsx.openVsx), `${growth(points, 'openVsx')}<br>installs + updates; Cursor, Windsurf, VSCodium, etc.`]);
         }
     }
     const usageDays = S.telemetry?.days ?? [];
@@ -355,7 +383,7 @@
 
     let npmChart;
     function renderChart() {
-        const interval = $('interval').value, mode = $('mode').value, scale = $('scale').value;
+        const interval = $('interval').value, scale = $('scale').value;
         const [from, to] = rangeBounds();
         const keys = [], keyIndex = new Map();
         for (let i = Math.max(0, indexOf(from)); i <= Math.min(totalDays - 1, indexOf(to)); i++) {
@@ -369,33 +397,59 @@
         if (keys.length > 1 && !bucketComplete(keys[keys.length - 1], interval)) {
             keyIndex.delete(keys.pop());
         }
-        const bucketed = p => {
-            const out = new Array(keys.length).fill(0);
-            for (let i = Math.max(0, indexOf(from)); i <= Math.min(totalDays - 1, indexOf(to)); i++) {
-                const k = keyIndex.get(bucketKey(dayLabels[i], interval));
-                if (k !== undefined) out[k] += p.series[i];
-            }
-            return out;
-        };
-        const active = pkgs.filter(p => selected.has(p.name));
-        let datasets;
-        if (mode === 'total') {
-            const total = new Array(keys.length).fill(0);
-            active.forEach(p => bucketed(p).forEach((v, i) => { total[i] += v; }));
-            datasets = [{ label: 'Total', data: total, borderColor: '#6c2bd9', backgroundColor: 'rgba(108,43,217,.15)', fill: true, pointRadius: 0, tension: .2, borderWidth: 2 }];
-        } else {
-            datasets = active.map(p => ({
-                label: p.name,
-                data: bucketed(p).map(v => scale === 'logarithmic' && v === 0 ? null : v),
-                borderColor: p.color,
-                backgroundColor: mode === 'stacked' ? p.color + 'cc' : p.color,
-                fill: mode === 'stacked',
-                pointRadius: 0,
-                borderWidth: mode === 'stacked' ? 1 : 2,
-                tension: .2
-            }));
+        // and a leading one that starts before the range, so the line doesn't start with a dip either
+        const bucketStart = k => interval === 'month' ? `${k}-01` : k;
+        if (keys.length > 1 && bucketStart(keys[0]) < from && from > firstDay) {
+            keyIndex.delete(keys.shift());
         }
-        const stacked = mode === 'stacked' && scale === 'linear';
+        const active = pkgs.filter(p => selected.has(p.name));
+        $('pkg-summary').textContent = `Packages: ${active.length === pkgs.length ? 'all' : active.length} of ${pkgs.length}`;
+        // one total per day across the selected packages
+        const daily = new Array(totalDays).fill(0);
+        active.forEach(p => p.series.forEach((v, i) => { daily[i] += v; }));
+        const sumDays = (a, b) => {
+            let s = 0;
+            for (let i = Math.max(0, indexOf(a)); i <= Math.min(totalDays - 1, indexOf(b)); i++) s += daily[i];
+            return s;
+        };
+        // each bucket's first and last day, so it can be summed (and shifted back a year)
+        const monthEnd = ym => {
+            const [y, m] = ym.split('-').map(Number);
+            return addDays(m === 12 ? `${y + 1}-01-01` : `${y}-${String(m + 1).padStart(2, '0')}-01`, -1);
+        };
+        const bucketDays = keys.map(k => {
+            const [a, b] = interval === 'day' ? [k, k] : interval === 'week' ? [k, addDays(k, 6)] : [`${k}-01`, monthEnd(k)];
+            // the first bucket can start before the range does
+            return [a < from ? from : a, b > to ? to : b];
+        });
+        const total = bucketDays.map(([a, b]) => sumDays(a, b));
+        const zeroToNull = v => scale === 'logarithmic' && v === 0 ? null : v;
+        const pointRadius = keys.length > 200 ? 0 : keys.length > 80 ? 2 : 3;
+        const datasets = [{
+            label: 'Downloads', data: total.map(zeroToNull), borderColor: '#6c2bd9', backgroundColor: '#6c2bd9',
+            pointRadius, pointHoverRadius: 5, borderWidth: 1.5, tension: 0, order: 1
+        }];
+        if ($('trend').checked) {
+            const window = { day: 28, week: 8, month: 3 }[interval];
+            datasets.push({
+                label: `Trend (${window}-${interval} average)`,
+                data: total.map((_, i) => i < window - 1 ? null : Math.round(total.slice(i - window + 1, i + 1).reduce((s, v) => s + v, 0) / window)),
+                borderColor: '#f08c00', backgroundColor: '#f08c00', pointRadius: 0, borderWidth: 3, tension: .3, order: 0
+            });
+        }
+        if ($('yoy').checked) {
+            // months line up by calendar month; days and weeks go back 364 days so weekdays line up
+            const yearBefore = ([a, b]) => {
+                if (interval !== 'month') return [addDays(a, -364), addDays(b, -364)];
+                const prior = `${Number(a.slice(0, 4)) - 1}${a.slice(4, 7)}`;
+                return [`${prior}${a.slice(7)}`, b === monthEnd(b.slice(0, 7)) ? monthEnd(prior) : `${prior}${b.slice(7)}`];
+            };
+            datasets.push({
+                label: 'Year before',
+                data: bucketDays.map(yearBefore).map(([a, b]) => a < firstDay ? null : zeroToNull(sumDays(a, b))),
+                borderColor: '#98a2b3', backgroundColor: '#98a2b3', borderDash: [4, 3], pointRadius: 0, borderWidth: 1.5, tension: 0, order: 2
+            });
+        }
         const config = {
             type: 'line',
             data: { labels: keys, datasets },
@@ -405,19 +459,24 @@
                 interaction: { mode: 'index', intersect: false },
                 scales: {
                     x: { ticks: { maxTicksLimit: 14, autoSkip: true } },
-                    y: { type: scale, stacked, beginAtZero: scale === 'linear', ticks: { callback: v => fmt(v) } }
+                    y: { type: scale, beginAtZero: scale === 'linear', ticks: { callback: v => fmt(v) } }
                 },
                 plugins: {
-                    legend: { display: false },
+                    legend: { display: datasets.length > 1, position: 'bottom' },
                     tooltip: {
-                        itemSort: (a, b) => b.raw - a.raw,
                         callbacks: {
                             title: items => {
                                 const k = items[0].label;
                                 return interval === 'week' ? `Week of ${k}` : k;
                             },
-                            label: item => `${item.dataset.label}: ${fmt(item.raw ?? 0)}`,
-                            footer: items => items.length > 1 ? `Total: ${fmt(items.reduce((s, i) => s + (i.raw ?? 0), 0))}` : ''
+                            label: item => {
+                                const base = `${item.dataset.label}: ${fmt(item.raw ?? 0)}`;
+                                // show how this bucket compares with the year before
+                                if (item.datasetIndex !== 0 || !$('yoy').checked) return base;
+                                const prior = item.chart.data.datasets.at(-1).data[item.dataIndex];
+                                const p = pct(item.raw ?? 0, prior ?? 0);
+                                return p === null ? base : `${base} (${p >= 0 ? '+' : ''}${p.toFixed(1)}% vs year before)`;
+                            }
                         }
                     }
                 }
@@ -486,20 +545,27 @@
         const ext = S.vscode.find(e => e.snapshots.length > 0);
         if (!ext) return;
         $('vscode-section').hidden = false;
-        const metric = VSCODE_METRICS.find(m => m.key === $('vscode-metric').value);
-        const datasets = S.vscode.map((e, i) => {
-            const points = e.snapshots.filter(s => s[metric.index] !== null);
-            return {
-                label: e.extension,
-                data: points.map(s => ({ x: new Date(s[0] + 'T00:00:00Z').getTime(), y: s[metric.index], date: s[0] })),
-                borderColor: PALETTE[i],
-                backgroundColor: PALETTE[i],
-                pointRadius: points.length > 60 ? 0 : 3,
-                tension: .1
-            };
-        });
-        const pointCount = datasets.reduce((n, d) => n + d.data.length, 0);
-        $('vscode-sparse').hidden = pointCount > 1;
+        const daily = $('vscode-view').value === 'daily', allTime = $('vscode-range').value === 'all';
+        const points = vscodePoints(ext);
+        const trackingStart = points.find(p => p.marketplace !== null || p.openVsx !== null)?.date ?? points[0].date;
+        const inRange = points.filter(p => allTime || p.date >= trackingStart);
+        const time = date => new Date(date + 'T00:00:00Z').getTime();
+        // running totals as-is, or the change since the previous snapshot spread evenly over the days between them
+        const series = key => {
+            const known = inRange.filter(p => p[key] !== null);
+            if (!daily) return known.map(p => ({ x: time(p.date), y: p[key], p }));
+            return known.slice(1).map((p, i) => ({ x: time(p.date), y: Math.round((p[key] - known[i][key]) / daysBetween(known[i].date, p.date)), p }));
+        };
+        const line = (label, key, color, extra = {}) => {
+            const data = series(key);
+            return { label, key, data, borderColor: color, backgroundColor: color, pointRadius: data.length > 60 ? 0 : 3, pointHoverRadius: 5, borderWidth: 2, tension: 0, ...extra };
+        };
+        const datasets = [
+            line('Marketplace downloads', 'marketplace', '#6c2bd9'),
+            line('Open VSX downloads', 'openVsx', '#f08c00'),
+            line('Marketplace installs', 'installs', '#6c2bd9', { borderDash: [5, 4], borderWidth: 1.5, backgroundColor: '#fff' })
+        ];
+        $('vscode-sparse').hidden = datasets[0].data.length > 1;
         if (vscodeChart) vscodeChart.destroy();
         vscodeChart = new Chart($('vscode-chart'), {
             type: 'line',
@@ -508,13 +574,30 @@
                 animation: false,
                 maintainAspectRatio: false,
                 parsing: false,
+                interaction: { mode: 'x', intersect: false },
                 scales: {
-                    x: { type: 'linear', ticks: { callback: v => new Date(v).toISOString().slice(0, 7), maxTicksLimit: 12 } },
-                    y: { ticks: { callback: v => fmt(v) } }
+                    x: {
+                        type: 'linear',
+                        // whole days only, so short ranges don't repeat a date
+                        ticks: allTime
+                            ? { callback: v => new Date(v).toISOString().slice(0, 7), maxTicksLimit: 12 }
+                            : { callback: v => new Date(v).toISOString().slice(0, 10), stepSize: 86400000 * Math.max(1, Math.ceil(daysBetween(trackingStart, points.at(-1).date) / 10)) }
+                    },
+                    y: { beginAtZero: daily, ticks: { callback: v => fmt(v) } }
                 },
                 plugins: {
-                    legend: { display: S.vscode.length > 1 },
-                    tooltip: { callbacks: { title: items => items[0].raw.date, label: item => `${fmt(item.raw.y)} ${metric.label.toLowerCase()}` } }
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            title: items => items[0].raw.p.date,
+                            label: item => {
+                                const { p } = item.raw;
+                                const value = `${item.dataset.label}: ${fmt(item.raw.y)}${daily ? ' per day' : ''}`;
+                                // the Marketplace total reads "downloads (installs)"
+                                return item.dataset.key === 'marketplace' && !daily ? `${value} (${fmt(p.installs)} installs)` : value;
+                            }
+                        }
+                    }
                 }
             }
         });
@@ -591,8 +674,8 @@
         renderEvents();
     }
 
-    ['interval', 'mode', 'scale', 'range', 'from', 'to'].forEach(id => $(id).addEventListener('change', render));
-    $('vscode-metric').addEventListener('change', renderVscode);
+    ['interval', 'scale', 'range', 'from', 'to', 'trend', 'yoy'].forEach(id => $(id).addEventListener('change', render));
+    ['vscode-view', 'vscode-range'].forEach(id => $(id).addEventListener('change', renderVscode));
     $('from').min = $('to').min = firstDay;
     $('from').max = $('to').max = lastDay;
     render();
