@@ -556,12 +556,15 @@
     }
     $('more-packages').onclick = () => { showAllPackages = !showAllPackages; renderTopPackages(); };
 
-    // ---------- yearly: whole calendar years the range touches ----------
+    // ---------- yearly: every year, with the years the range touches highlighted ----------
     function renderYearly() {
         const r = getRange();
         const years = [];
-        for (let y = +r.from.slice(0, 4); y <= +npmLast.slice(0, 4); y++) years.push(y);
-        $('yearly-sub').textContent = years.length === 1 ? `${years[0]} so far, the calendar year in the selected range.` : `Full calendar years ${years[0]}–${years.at(-1)}, covering the selected range.`;
+        for (let y = +npmFirst.slice(0, 4); y <= +npmLast.slice(0, 4); y++) years.push(y);
+        const firstInRange = +r.from.slice(0, 4);
+        const inRange = y => y >= firstInRange;
+        $('yearly-sub').textContent = r.all ? 'npm and VS Code extension downloads per calendar year.'
+            : `npm and VS Code extension downloads per calendar year; ${firstInRange === years.at(-1) ? years.at(-1) : `${firstInRange}–${years.at(-1)}`} highlighted for the selected range.`;
         const npm = years.map(y => npmSum(allNpm, `${y}-01-01`, `${y}-12-31`));
         const vs = years.map(y => {
             const end = marketplaceOn(`${y}-12-31` > vscodeLast ? vscodeLast : `${y}-12-31`), start = marketplaceOn(`${y - 1}-12-31`);
@@ -572,21 +575,23 @@
             type: 'bar',
             data: {
                 labels: years.map(y => y === current ? `${y} (to date)` : String(y)),
-                datasets: [
-                    { label: 'npm', data: npm, backgroundColor: BRAND, borderRadius: 4, stack: 's' },
-                    { label: 'VS Code extension (Marketplace, est. before Dec 2026)', data: vs, backgroundColor: '#5b3d9e', borderRadius: 4, stack: 's' }
-                ]
+                datasets: [{
+                    label: 'Downloads', data: years.map((_, i) => npm[i] + vs[i]),
+                    backgroundColor: years.map(y => inRange(y) ? BRAND : '#3a3150'),
+                    hoverBackgroundColor: years.map(y => inRange(y) ? '#b593ff' : '#4a3f66'),
+                    borderRadius: 4, maxBarThickness: 72
+                }]
             },
             options: baseOptions({
                 plugins: {
-                    legend: { display: true, position: 'bottom', labels: { usePointStyle: true, pointStyle: 'rectRounded' } },
-                    tooltip: { padding: 10, usePointStyle: true, callbacks: {
-                        label: item => `${item.dataset.label}: ${fmt(item.raw)}`,
-                        footer: items => `Total: ${fmt(items.reduce((s, i) => s + i.raw, 0))}`
+                    legend: { display: false },
+                    tooltip: { padding: 10, displayColors: false, callbacks: {
+                        label: item => `Total: ${fmt(item.raw)}`,
+                        afterLabel: item => [`npm: ${fmt(npm[item.dataIndex])}`, `VS Code extension: ${anchor && `${years[item.dataIndex]}-01-01` < anchor.date ? '~' : ''}${fmt(vs[item.dataIndex])}`]
                     } }
                 },
                 layout: { padding: { top: 18 } },
-                scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, border: { display: false }, ticks: { callback: v => compact(v), maxTicksLimit: 6 } } }
+                scales: { x: { grid: { display: false } }, y: { border: { display: false }, ticks: { callback: v => compact(v), maxTicksLimit: 6 } } }
             })
         });
         charts['yearly-chart'].$totals = true;
