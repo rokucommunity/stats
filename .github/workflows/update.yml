@@ -23,7 +23,19 @@ jobs:
         with:
           node-version: 22
 
+      # read-only token for telemetry-archive (private), where the VS Code usage aggregates come from
+      - uses: actions/create-github-app-token@v2
+        id: telemetry-token
+        with:
+          app-id: ${{ secrets.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          owner: rokucommunity
+          repositories: telemetry-archive
+          permission-contents: read
+
       - run: npm run update
+        env:
+          TELEMETRY_ARCHIVE_TOKEN: ${{ steps.telemetry-token.outputs.token }}
 
       - name: Commit new data
         run: |

@@ -9,8 +9,9 @@
     "scripts": {
         "fetch": "node scripts/fetch.mjs",
         "fetch:vscode": "node scripts/fetch-vscode.mjs",
+        "fetch:telemetry": "node scripts/fetch-telemetry.mjs",
         "build": "node scripts/build-site.mjs",
-        "update": "npm run fetch && npm run fetch:vscode && npm run build",
+        "update": "npm run fetch && npm run fetch:vscode && npm run fetch:telemetry && npm run build",
         "backfill:vscode": "node scripts/backfill-vscode-wayback.mjs"
     }
 }
