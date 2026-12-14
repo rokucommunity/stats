@@ -145,7 +145,7 @@
         <div class="brand"><div class="brand-mark">R</div>RokuCommunity</div>
         <nav class="topnav">
             <a href="#npm">npm</a>
-            <a href="#yearly">By year</a>
+            <a href="#overview">All downloads</a>
             <a href="#vscode">VS Code</a>
             <a href="#developers">Developers</a>
         </nav>
@@ -200,15 +200,15 @@
         </div>
     </section>
 
-    <section id="yearly">
+    <section id="overview">
         <div class="section-head">
             <div>
-                <h2>Downloads by year</h2>
-                <p id="yearly-sub"></p>
+                <h2 id="overview-title"></h2>
+                <p id="overview-sub"></p>
             </div>
         </div>
         <div class="card">
-            <div class="chart"><canvas id="yearly-chart"></canvas></div>
+            <div class="chart"><canvas id="overview-chart"></canvas></div>
         </div>
     </section>
 
@@ -374,12 +374,12 @@
     }
     // bucket size follows the range so every chart has a readable number of points
     const intervalFor = len => len <= 45 ? 'day' : len <= 400 ? 'week' : 'month';
-    const bucketStart = (d, iv) => iv === 'day' ? d : iv === 'month' ? d.slice(0, 7) + '-01' : addDays(d, -((new Date(toMs(d)).getUTCDay() + 6) % 7));
+    const bucketStart = (d, iv) => iv === 'day' ? d : iv === 'year' ? d.slice(0, 4) + '-01-01' : iv === 'month' ? d.slice(0, 7) + '-01' : addDays(d, -((new Date(toMs(d)).getUTCDay() + 6) % 7));
     const monthEnd = start => {
         const y = +start.slice(0, 4), m = +start.slice(5, 7);
         return addDays(m === 12 ? `${y + 1}-01-01` : `${y}-${String(m + 1).padStart(2, '0')}-01`, -1);
     };
-    const bucketEnd = (start, iv) => iv === 'day' ? start : iv === 'week' ? addDays(start, 6) : monthEnd(start);
+    const bucketEnd = (start, iv) => iv === 'day' ? start : iv === 'week' ? addDays(start, 6) : iv === 'year' ? start.slice(0, 4) + '-12-31' : monthEnd(start);
     const buckets = (from, to, iv) => {
         const out = [];
         for (let s = bucketStart(from, iv); s <= to; s = addDays(bucketEnd(s, iv), 1)) {
@@ -388,7 +388,7 @@
         }
         return out;
     };
-    const bucketLabel = (b, iv) => iv === 'month' ? `${MONTHS[+b.key.slice(5, 7) - 1]} ${b.key.slice(2, 4)}` : `${MONTHS[+b.key.slice(5, 7) - 1]} ${+b.key.slice(8, 10)}`;
+    const bucketLabel = (b, iv) => iv === 'month' ? `${MONTHS[+b.key.slice(5, 7) - 1]} '${b.key.slice(2, 4)}` : `${MONTHS[+b.key.slice(5, 7) - 1]} ${+b.key.slice(8, 10)}`;
 
     // event markers: a dashed vertical line with a label at the bucket containing each event
     const eventPlugin = {
@@ -556,46 +556,49 @@
     }
     $('more-packages').onclick = () => { showAllPackages = !showAllPackages; renderTopPackages(); };
 
-    // ---------- yearly: every year, with the years the range touches highlighted ----------
-    function renderYearly() {
-        const r = getRange();
-        const years = [];
-        for (let y = +npmFirst.slice(0, 4); y <= +npmLast.slice(0, 4); y++) years.push(y);
-        const firstInRange = +r.from.slice(0, 4);
-        const inRange = y => y >= firstInRange;
-        $('yearly-sub').textContent = r.all ? 'npm and VS Code extension downloads per calendar year.'
-            : `npm and VS Code extension downloads per calendar year; ${firstInRange === years.at(-1) ? years.at(-1) : `${firstInRange}–${years.at(-1)}`} highlighted for the selected range.`;
-        const npm = years.map(y => npmSum(allNpm, `${y}-01-01`, `${y}-12-31`));
-        const vs = years.map(y => {
-            const end = marketplaceOn(`${y}-12-31` > vscodeLast ? vscodeLast : `${y}-12-31`), start = marketplaceOn(`${y - 1}-12-31`);
+    // ---------- all downloads over the selected range ----------
+    // coarser buckets than the npm chart: years for all time, months for a year or more, weeks, then days
+    const overviewInterval = r => r.all ? 'year' : r.len > 182 ? 'month' : r.len > 45 ? 'week' : 'day';
+    function renderOverview() {
+        const r = getRange(), iv = overviewInterval(r);
+        // start at the beginning of the bucket the range starts in, so no bar is a misleading part-bucket; the current one is "to date"
+        const bs = buckets(r.all ? r.from : bucketStart(r.from, iv), r.to, iv);
+        const npm = bs.map(b => npmSum(allNpm, b.start, b.end));
+        const vs = bs.map(b => {
+            const end = marketplaceOn(b.end > vscodeLast ? vscodeLast : b.end), start = marketplaceOn(addDays(b.start, -1));
             return end === null ? 0 : Math.max(0, end - (start ?? 0));
         });
-        const current = +npmLast.slice(0, 4);
-        draw('yearly-chart', {
+        const total = bs.reduce((s, _, i) => s + npm[i] + vs[i], 0);
+        const per = { year: 'year', month: 'month', week: 'week', day: 'day' }[iv];
+        $('overview-title').textContent = `Downloads by ${per}`;
+        $('overview-sub').textContent = `npm packages and the VS Code extension together: ${compact(total)} from ${nice(bs[0].start)} to ${nice(bs.at(-1).end)}.`;
+        const last = bs.length - 1, partial = !bs[last].full || iv === 'year' && bs[last].end < `${bs[last].key.slice(0, 4)}-12-31`;
+        const label = (b, i) => (iv === 'year' ? b.key.slice(0, 4) : bucketLabel(b, iv)) + (i === last && partial && iv !== 'day' ? ' (to date)' : '');
+        draw('overview-chart', {
             type: 'bar',
             data: {
-                labels: years.map(y => y === current ? `${y} (to date)` : String(y)),
+                labels: bs.map(label),
                 datasets: [{
-                    label: 'Downloads', data: years.map((_, i) => npm[i] + vs[i]),
-                    backgroundColor: years.map(y => inRange(y) ? BRAND : '#3a3150'),
-                    hoverBackgroundColor: years.map(y => inRange(y) ? '#b593ff' : '#4a3f66'),
-                    borderRadius: 4, maxBarThickness: 72
+                    label: 'Downloads', data: bs.map((_, i) => npm[i] + vs[i]),
+                    backgroundColor: bs.map((_, i) => i === last && partial ? BRAND_SOFT : BRAND),
+                    hoverBackgroundColor: '#b593ff', borderRadius: 4, maxBarThickness: 72
                 }]
             },
             options: baseOptions({
                 plugins: {
                     legend: { display: false },
                     tooltip: { padding: 10, displayColors: false, callbacks: {
+                        title: items => { const b = bs[items[0].dataIndex]; return iv === 'day' ? nice(b.start) : `${nice(b.start)} – ${nice(b.end)}`; },
                         label: item => `Total: ${fmt(item.raw)}`,
-                        afterLabel: item => [`npm: ${fmt(npm[item.dataIndex])}`, `VS Code extension: ${anchor && `${years[item.dataIndex]}-01-01` < anchor.date ? '~' : ''}${fmt(vs[item.dataIndex])}`]
+                        afterLabel: item => [`npm: ${fmt(npm[item.dataIndex])}`, `VS Code extension: ${anchor && bs[item.dataIndex].start < anchor.date ? '~' : ''}${fmt(vs[item.dataIndex])}`]
                     } }
                 },
-                layout: { padding: { top: 18 } },
-                scales: { x: { grid: { display: false } }, y: { border: { display: false }, ticks: { callback: v => compact(v), maxTicksLimit: 6 } } }
+                layout: { padding: { top: 18 } }
             })
-        });
-        charts['yearly-chart'].$totals = true;
-        charts['yearly-chart'].draw();
+        }, eventMarks(bs));
+        // totals on top of the bars while there's room for them
+        charts['overview-chart'].$totals = bs.length <= 16;
+        charts['overview-chart'].draw();
     }
 
     // ---------- VS Code section ----------
@@ -709,7 +712,7 @@
         renderKpis(r);
         renderNpmChart();
         renderTopPackages();
-        renderYearly();
+        renderOverview();
         renderVscode();
         renderDevelopers();
     }
