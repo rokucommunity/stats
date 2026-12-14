@@ -282,12 +282,20 @@
         ['npm downloads, all time', fmt(allTime), `since ${firstDay}`]
     ];
     // snapshot rows are [date, marketplace installs, source, marketplace updates, open vsx downloads] (see build-site.mjs)
-    // downloads = Marketplace first installs + updates (what Open VSX's single counter measures) + Open VSX downloads;
-    // only known from the first snapshot that has both stores
-    const vscodePoints = ext => ext.snapshots.map(([date, installs, , updates, openVsx]) => ({
-        date, installs,
-        downloads: updates === null || openVsx === null ? null : installs + updates + openVsx
-    }));
+    // downloads = Marketplace first installs + updates (what Open VSX's single counter measures) + Open VSX downloads.
+    // A snapshot missing the Open VSX number gets it from the snapshots either side (straight line between them),
+    // or the nearest one at the start, so every day with Marketplace numbers has a total.
+    const vscodePoints = ext => {
+        const rows = ext.snapshots.map(([date, installs, , updates, openVsx]) => ({ date, installs, updates, openVsx }));
+        const known = rows.filter(r => r.openVsx !== null);
+        const openVsxOn = date => {
+            const before = known.filter(r => r.date <= date).pop(), after = known.find(r => r.date >= date);
+            if (!before || !after) return (before ?? after)?.openVsx ?? 0;
+            if (before === after) return before.openVsx;
+            return Math.round(before.openVsx + (after.openVsx - before.openVsx) * daysBetween(before.date, date) / daysBetween(before.date, after.date));
+        };
+        return rows.map(r => ({ date: r.date, installs: r.installs, downloads: r.updates === null ? null : r.installs + r.updates + openVsxOn(r.date) }));
+    };
     const growth = (points, key) => {
         const known = points.filter(p => p[key] !== null);
         if (known.length < 2) return `tracking started ${known[0]?.date ?? '-'}`;
