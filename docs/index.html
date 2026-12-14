@@ -3,8 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>RokuCommunity by the numbers</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <title>RokuCommunity by the numbers</title>    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="data.js"></script>
     <style>
         :root {
@@ -223,17 +222,10 @@
         <div class="card" style="margin-bottom:14px">
             <div class="stats-row" id="vscode-stats"></div>
         </div>
-        <div class="grid halves">
-            <div class="card">
-                <h3>Marketplace downloads</h3>
-                <p class="sub">Running total. Dashed where estimated from install history and releases (before Dec 2026).</p>
-                <div class="chart short"><canvas id="vscode-downloads-chart"></canvas></div>
-            </div>
-            <div class="card">
-                <h3>Marketplace installs</h3>
-                <p class="sub">Running total of unique installs.</p>
-                <div class="chart short"><canvas id="vscode-installs-chart"></canvas></div>
-            </div>
+        <div class="card">
+            <h3>Marketplace downloads and installs</h3>
+            <p class="sub">Running totals. Downloads use the left axis and are dashed where estimated from install history and releases (before Dec 2026); unique installs use the right axis.</p>
+            <div class="chart"><canvas id="vscode-chart"></canvas></div>
         </div>
     </section>
 
@@ -411,7 +403,8 @@
                 ctx.strokeStyle = RED; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.25;
                 ctx.beginPath(); ctx.moveTo(x, chartArea.top); ctx.lineTo(x, chartArea.bottom); ctx.stroke();
                 ctx.setLineDash([]); ctx.fillStyle = RED; ctx.font = '600 11px ' + Chart.defaults.font.family;
-                ctx.textAlign = x > chartArea.right - 110 ? 'right' : 'left';
+                // flip the label to the left of the line when it would run past the plot area
+                ctx.textAlign = x + 5 + ctx.measureText(label).width > chartArea.right ? 'right' : 'left';
                 ctx.fillText(label, x + (ctx.textAlign === 'right' ? -5 : 5), chartArea.top + 11);
                 ctx.restore();
             }
@@ -631,17 +624,35 @@
             pointRadius: 0, pointHoverRadius: 4,
             segment: dashedUntil === undefined ? {} : { borderDash: ctx => ctx.p1DataIndex <= dashedUntil ? [5, 4] : undefined }
         });
-        const tooltip = (estimated) => ({ padding: 10, callbacks: {
-            title: items => nice(bs[items[0].dataIndex].end),
-            label: item => `${estimated && item.dataIndex < estimatedUntil ? '~' : ''}${fmt(item.raw)}${estimated && item.dataIndex < estimatedUntil ? ' (estimated)' : ''}`
-        } });
-        draw('vscode-downloads-chart', {
-            data: { labels, datasets: [{ label: 'Marketplace downloads', ...lineOpts(BRAND, dl, estimatedUntil) }] },
-            options: baseOptions({ plugins: { legend: { display: false }, tooltip: tooltip(true) }, scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, maxTicksLimit: 8 } }, y: { beginAtZero: false, border: { display: false }, ticks: { callback: v => compact(v), maxTicksLimit: 5 } } } })
-        }, eventMarks(bs));
-        draw('vscode-installs-chart', {
-            data: { labels, datasets: [{ label: 'Marketplace installs', ...lineOpts(GREEN, bs.map(b => installsOn(b.end))) }] },
-            options: baseOptions({ plugins: { legend: { display: false }, tooltip: tooltip(false) }, scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, maxTicksLimit: 8 } }, y: { beginAtZero: false, border: { display: false }, ticks: { callback: v => compact(v), maxTicksLimit: 5 } } } })
+        const axis = (color, position, grid) => ({
+            position, beginAtZero: false, border: { display: false }, grid: { display: grid },
+            ticks: { color, callback: v => compact(v), maxTicksLimit: 6 }
+        });
+        draw('vscode-chart', {
+            data: {
+                labels,
+                datasets: [
+                    { label: 'Downloads (left axis)', yAxisID: 'y', ...lineOpts(BRAND, dl, estimatedUntil) },
+                    { label: 'Installs (right axis)', yAxisID: 'y1', ...lineOpts(GREEN, bs.map(b => installsOn(b.end))), fill: false }
+                ]
+            },
+            options: baseOptions({
+                plugins: {
+                    legend: { display: true, position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+                    tooltip: { padding: 10, usePointStyle: true, callbacks: {
+                        title: items => nice(bs[items[0].dataIndex].end),
+                        label: item => {
+                            const est = item.datasetIndex === 0 && item.dataIndex < estimatedUntil;
+                            return `${item.dataset.label}: ${est ? '~' : ''}${fmt(item.raw)}${est ? ' (estimated)' : ''}`;
+                        }
+                    } }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
+                    y: axis(BRAND, 'left', true),
+                    y1: axis(GREEN, 'right', false)
+                }
+            })
         }, eventMarks(bs));
     }
 
