@@ -48,12 +48,14 @@
         .topnav a { text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: 8px; font-weight: 500; }
         .topnav a:hover { color: var(--text); background: var(--raised); }
         .range { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--muted); }
-        .range select {
+        .range select, .range-pick {
             font: inherit; font-weight: 600; color: var(--text); padding: 7px 34px 7px 12px; border-radius: 10px;
             border: 1px solid var(--border); background: var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239b98ae' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
             appearance: none; cursor: pointer;
         }
-        .range select:focus { outline: 2px solid var(--brand-soft); border-color: var(--brand); }
+        .range select:focus, .range-pick:focus { outline: 2px solid var(--brand-soft); border-color: var(--brand); }
+        .range-pick { flex-shrink: 0; }
+        .head-tools { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
 
         main { max-width: 1200px; margin: 0 auto; padding: 28px 24px 64px; }
 
@@ -133,6 +135,7 @@
         }
         @media (max-width: 560px) {
             .kpis, .kpis.two, .grid.quads { grid-template-columns: 1fr; }
+            .section-head { flex-wrap: wrap; align-items: flex-start; }
             .range span { display: none; }
         }
     </style>
@@ -170,13 +173,16 @@
                 <h2>npm downloads</h2>
                 <p id="npm-sub"></p>
             </div>
-            <details class="filter" id="pkg-filter">
-                <summary id="pkg-summary"></summary>
-                <div class="panel">
-                    <div class="actions"><button id="pkg-all">Select all</button><button id="pkg-none">Clear</button></div>
-                    <div class="pkgs" id="pkgs"></div>
-                </div>
-            </details>
+            <div class="head-tools">
+                <details class="filter" id="pkg-filter">
+                    <summary id="pkg-summary"></summary>
+                    <div class="panel">
+                        <div class="actions"><button id="pkg-all">Select all</button><button id="pkg-none">Clear</button></div>
+                        <div class="pkgs" id="pkgs"></div>
+                    </div>
+                </details>
+                <select class="range-pick" aria-label="Date range"></select>
+            </div>
         </div>
         <div class="grid two">
             <div class="card">
@@ -199,6 +205,7 @@
                 <h2 id="overview-title"></h2>
                 <p id="overview-sub"></p>
             </div>
+            <select class="range-pick" aria-label="Date range"></select>
         </div>
         <div class="card">
             <div class="chart"><canvas id="overview-chart"></canvas></div>
@@ -211,6 +218,7 @@
                 <h2>VS Code extension</h2>
                 <p>BrightScript Language, from the VS Code Marketplace and Open VSX (Cursor, Windsurf, VSCodium and other editors).</p>
             </div>
+            <select class="range-pick" aria-label="Date range"></select>
         </div>
         <div class="card" style="margin-bottom:14px">
             <div class="stats-row" id="vscode-stats"></div>
@@ -228,6 +236,7 @@
                 <h2>Developer activity</h2>
                 <p id="dev-sub"></p>
             </div>
+            <select class="range-pick" aria-label="Date range"></select>
         </div>
         <div class="kpis two" id="dev-kpis"></div>
         <div class="grid quads">
@@ -688,7 +697,13 @@
         renderVscode();
         renderDevelopers();
     }
-    $('range').addEventListener('change', render);
+    // one range for the whole page: the top picker and the one in each section stay in step
+    const pickers = [$('range'), ...document.querySelectorAll('.range-pick')];
+    pickers.slice(1).forEach(p => { p.innerHTML = $('range').innerHTML; p.value = $('range').value; });
+    pickers.forEach(p => p.addEventListener('change', () => {
+        pickers.forEach(o => { o.value = p.value; });
+        render();
+    }));
     $('updated').innerHTML = `<b>Updated</b> ${new Date(S.generatedAt).toLocaleString()} by a nightly job; source on <a href="https://github.com/rokucommunity/stats-tracking">GitHub</a>.`;
     render();
 })();
