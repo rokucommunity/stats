@@ -61,6 +61,22 @@
         .seg button.on { background: var(--brand); color: #fff; }
         .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
         .card-head .sub { margin: 0; }
+        .seg .cal { display: inline-flex; align-items: center; gap: 6px; padding: 4px 7px; }
+        .seg .cal svg { width: 14px; height: 14px; }
+        .seg .cal span:empty { display: none; }
+
+        /* custom date range popover */
+        .pop { position: absolute; z-index: 40; width: 300px; padding: 14px; background: var(--raised); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 16px 40px rgba(0, 0, 0, .55); }
+        .pop-title { font-weight: 600; margin-bottom: 10px; }
+        .pop-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .pop label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12px; }
+        .pop input { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
+        .pop input:focus { outline: 2px solid var(--brand-soft); border-color: var(--brand); }
+        .pop-error { color: var(--red); font-size: 12px; min-height: 16px; margin-top: 6px; }
+        .pop-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+        .pop-actions button { font: inherit; font-weight: 600; padding: 6px 14px; border-radius: 8px; cursor: pointer; border: 1px solid var(--border); }
+        .pop-actions .ghost { background: none; color: var(--muted); }
+        .pop-actions .primary { background: var(--brand); border-color: var(--brand); color: #fff; }
         .head-tools { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
 
         main { max-width: 1200px; margin: 0 auto; padding: 28px 24px 64px; }
@@ -167,6 +183,7 @@
                 <option value="365" selected>Last 12 months</option>
                 <option value="730">Last 2 years</option>
                 <option value="all">All time</option>
+                <option value="custom" id="range-custom">Custom…</option>
             </select>
         </label>
     </div>
@@ -273,6 +290,19 @@
         </ul>
     </footer>
 </main>
+
+<div class="pop" id="custom-pop" role="dialog" aria-label="Custom date range" hidden>
+    <div class="pop-title">Custom date range</div>
+    <div class="pop-fields">
+        <label>From<input type="date" id="custom-from"></label>
+        <label>To<input type="date" id="custom-to"></label>
+    </div>
+    <div class="pop-error" id="custom-error"></div>
+    <div class="pop-actions">
+        <button type="button" class="ghost" id="custom-cancel">Cancel</button>
+        <button type="button" class="primary" id="custom-apply">Apply</button>
+    </div>
+</div>
 
 <script>
 (() => {
@@ -382,13 +412,22 @@
 
     // ---------- range ----------
     const dataEnd = npmLast;
+    // "Mar 1 – Jun 30, 2026", or with both years when they differ
+    const span = (a, b) => a.slice(0, 4) === b.slice(0, 4) ? `${nice(a).slice(0, -6)} – ${nice(b)}` : `${nice(a)} – ${nice(b)}`;
+    let custom = null; // { from, to } once someone picks their own dates
     function getRange() {
         const v = $('range').value;
+        if (v === 'custom' && custom) {
+            const from = custom.from < npmFirst ? npmFirst : custom.from, to = custom.to > dataEnd ? dataEnd : custom.to;
+            const len = daysBetween(from, to) + 1;
+            return { from, to, len, prev: { from: addDays(from, -len), to: addDays(from, -1) }, phrase: `from ${nice(from)} to ${nice(to)}`, all: false, custom: true };
+        }
         const to = dataEnd;
         const from = v === 'all' ? npmFirst : v === 'ytd' ? `${to.slice(0, 4)}-01-01` : addDays(to, -Number(v) + 1);
         const len = daysBetween(from, to) + 1;
         const prev = v === 'all' ? null : { from: addDays(from, -len), to: addDays(from, -1) };
-        return { from, to, len, prev, label: $('range').selectedOptions[0].text.toLowerCase(), all: v === 'all' };
+        const label = $('range').selectedOptions[0].text.toLowerCase();
+        return { from, to, len, prev, phrase: v === 'all' ? 'all time' : `in the ${label}`, all: v === 'all' };
     }
     // bucket size follows the range so every chart has a readable number of points
     const intervalFor = len => len <= 45 ? 'day' : len <= 400 ? 'week' : 'month';
@@ -509,17 +548,18 @@
         const sessions = sum(tNow, 'debugSessions');
         // unique developers over exactly the selected period, from the matching window in the aggregates
         const tAt = date => tDays.filter(d => d.date <= date).pop();
-        const windowKey = r.all || (tFirst && r.from < tFirst) ? 'activeMachinesAllTime'
+        // a custom range only has a count when its length matches one of the stored windows (or it reaches back to the start)
+        const windowKey = r.all || (tFirst && r.from <= tFirst) ? 'activeMachinesAllTime'
             : $('range').value === 'ytd' ? 'activeMachinesYtd' : `activeMachines${r.len}d`;
         const uniqueNow = tAt(r.to)?.[windowKey] ?? null;
+        const uniqueMissing = !tNow.length ? 'telemetry starts Sep 2026' : uniqueNow === null ? 'not counted for this exact range' : null;
         const uniquePrev = tPrev && windowKey.endsWith('d') ? tAt(r.prev.to)?.[windowKey] ?? null : null;
         const weeklyUnique = tNow.filter((_, i) => (tNow.length - 1 - i) % 7 === 0).map(d => d.activeMachines7d).filter(v => v !== null);
         const iv = intervalFor(r.len), bs = buckets(r.from, r.to, iv);
 
         // each card says which period it covers, so it reads on its own without the picker
-        const span = (a, b) => a.slice(0, 4) === b.slice(0, 4) ? `${nice(a).slice(0, -6)} – ${nice(b)}` : `${nice(a)} – ${nice(b)}`;
         const period = span(r.from, r.to);
-        const tPeriod = !tNow.length ? period : r.from < tFirst ? `Since ${nice(tFirst)}` : period;
+        const tPeriod = !tNow.length ? period : r.from < tFirst ? (r.to >= tLast ? `Since ${nice(tFirst)}` : span(tFirst, r.to)) : period;
         const vs = vsNow ?? 0, totalNow = npmNow + vs, totalPrev = npmPrev === null ? null : npmPrev + (vsPrev ?? 0);
         const sparkBs = bs.filter(b => b.full || bs.length < 3);
         const npmBy = sparkBs.map(b => npmSum(allNpm, b.start, b.end));
@@ -531,7 +571,7 @@
             { label: 'Total downloads', color: C.total, period, value: compact(totalNow), delta: vsDelta || `npm packages + VS Code extension`, spark: spark(npmBy.map((n, i) => n + vsBy[i]), C.total) },
             { label: 'npm downloads', color: C.npm, period, value: compact(npmNow), delta: r.prev ? `${pill(pct(npmNow, npmPrev))} vs previous ${r.len} days` : `across ${pkgs.length} packages`, spark: spark(npmBy, C.npm) },
             { label: 'VS Code extension downloads', color: C.vscode, period, value: vsNow === null ? '–' : compact(vsNow), delta: r.prev && vsPrev ? `${pill(pct(vsNow, vsPrev))} vs previous ${r.len} days` : 'Marketplace, installs + updates', spark: spark(vsBy, C.vscode) },
-            { label: 'Unique developers', color: C.dev, period: tPeriod, value: uniqueNow === null ? '–' : fmt(uniqueNow), delta: uniquePrev ? `${pill(pct(uniqueNow, uniquePrev))} vs previous ${r.len} days` : 'using the VS Code extension', spark: spark(weeklyUnique, C.dev) }
+            { label: 'Unique developers', color: C.dev, period: tPeriod, value: uniqueNow === null ? '–' : fmt(uniqueNow), delta: uniquePrev ? `${pill(pct(uniqueNow, uniquePrev))} vs previous ${r.len} days` : uniqueMissing ?? 'using the VS Code extension', spark: spark(weeklyUnique, C.dev) }
         ].map(card).join('');
 
         // extension-only detail lives in the developer section
@@ -558,7 +598,7 @@
         const win = { day: 7, week: 4, month: 3 }[iv];
         const trend = values.map((_, i) => i < win - 1 ? null : values.slice(i - win + 1, i + 1).reduce((s, v) => s + v, 0) / win);
         $('npm-chart-title').textContent = `${{ day: 'Daily', week: 'Weekly', month: 'Monthly' }[iv]} downloads`;
-        $('npm-sub').textContent = `${compact(npmSum(series, r.from, r.to))} downloads ${r.all ? 'all time' : `in the ${r.label}`}${active.length < pkgs.length ? ` from ${active.length} selected packages` : ''}.`;
+        $('npm-sub').textContent = `${compact(npmSum(series, r.from, r.to))} downloads ${r.phrase}${active.length < pkgs.length ? ` from ${active.length} selected packages` : ''}.`;
         draw('npm-chart', {
             data: {
                 labels: bs.map(b => bucketLabel(b, iv)),
@@ -597,7 +637,7 @@
     function renderOverview() {
         const r = getRange(), iv = overviewInterval(r);
         // start at the beginning of the bucket the range starts in, so no bar is a misleading part-bucket; the current one is "to date"
-        const bs = buckets(r.all ? r.from : bucketStart(r.from, iv), r.to, iv);
+        const bs = buckets(r.all || r.custom ? r.from : bucketStart(r.from, iv), r.to, iv);
         const npm = bs.map(b => npmSum(allNpm, b.start, b.end));
         const vs = bs.map(b => {
             const end = marketplaceOn(b.end > vscodeLast ? vscodeLast : b.end), start = marketplaceOn(addDays(b.start, -1));
@@ -655,7 +695,8 @@
             ovsxFirst && !ovsxCovered && { v: '–', l: `Open VSX: daily history starts ${nice(ovsxFirst.date)}`, muted: true }
         ].filter(Boolean).map(s => `<div class="stat"${s.muted ? ' style="color:var(--faint)"' : ''}><div class="v">${s.v}</div><div class="l">${s.l}</div></div>`).join('');
 
-        const to = vscodeLast > r.to ? vscodeLast : r.to;
+        // presets run through the newest VS Code snapshot; a custom range stops where it was asked to
+        const to = !r.custom && vscodeLast > r.to ? vscodeLast : r.to;
         const iv = intervalFor(daysBetween(r.from, to) + 1);
         const bs = buckets(r.from, to, iv);
         const labels = bs.map(b => bucketLabel(b, iv));
@@ -731,21 +772,79 @@
     segs.forEach(seg => {
         seg.setAttribute('role', 'group');
         seg.setAttribute('aria-label', 'Date range');
-        seg.innerHTML = SHORT.map(([v, label]) => {
-            const full = [...$('range').options].find(o => o.value === v).text;
-            return `<button type="button" data-v="${v}" title="${full}" aria-label="${full}">${label}</button>`;
-        }).join('');
+        // the calendar button opens the custom date picker, and shows the dates while a custom range is on
+        seg.innerHTML = `<button type="button" class="cal" data-v="custom" title="Pick your own dates" aria-label="Pick your own dates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span></span></button>`
+            + SHORT.map(([v, label]) => {
+                const full = [...$('range').options].find(o => o.value === v).text;
+                return `<button type="button" data-v="${v}" title="${full}" aria-label="${full}">${label}</button>`;
+            }).join('');
     });
+    let current = $('range').value;
     const setRange = v => {
+        current = v;
         $('range').value = v;
+        const customText = custom ? span(custom.from, custom.to) : '';
+        $('range-custom').text = custom ? customText : 'Custom…';
         segs.forEach(seg => seg.querySelectorAll('button').forEach(b => {
             b.classList.toggle('on', b.dataset.v === v);
             b.setAttribute('aria-pressed', b.dataset.v === v);
         }));
+        segs.forEach(seg => { seg.querySelector('.cal span').textContent = v === 'custom' ? customText : ''; });
         render();
     };
-    $('range').addEventListener('change', () => setRange($('range').value));
-    segs.forEach(seg => seg.addEventListener('click', e => { if (e.target.dataset.v) setRange(e.target.dataset.v); }));
+
+    // ---------- custom date picker ----------
+    const pop = $('custom-pop'), cf = $('custom-from'), ct = $('custom-to');
+    [cf, ct].forEach(i => { i.min = npmFirst; i.max = dataEnd; });
+    const openPop = anchor => {
+        const r = getRange();
+        cf.value = custom?.from ?? r.from;
+        ct.value = custom?.to ?? r.to;
+        $('custom-error').textContent = '';
+        pop.hidden = false;
+        const a = anchor.getBoundingClientRect();
+        const left = Math.max(12, Math.min(a.left, document.documentElement.clientWidth - pop.offsetWidth - 12));
+        pop.style.top = `${a.bottom + scrollY + 6}px`;
+        pop.style.left = `${left + scrollX}px`;
+        cf.focus();
+    };
+    const closePop = () => { pop.hidden = true; $('range').value = current; };
+    $('custom-apply').onclick = () => {
+        if (!cf.value || !ct.value || cf.value > ct.value) {
+            $('custom-error').textContent = 'Pick a start date on or before the end date.';
+            return;
+        }
+        custom = { from: cf.value, to: ct.value };
+        pop.hidden = true;
+        setRange('custom');
+    };
+    $('custom-cancel').onclick = closePop;
+    pop.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closePop();
+        if (e.key === 'Enter') $('custom-apply').click();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.cal') && e.target !== $('range')) closePop();
+    });
+
+    $('range').addEventListener('change', () => {
+        if ($('range').value === 'custom') {
+            // keep showing the current range until dates are applied
+            $('range').value = current;
+            openPop($('range'));
+        } else {
+            setRange($('range').value);
+        }
+    });
+    segs.forEach(seg => seg.addEventListener('click', e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.dataset.v === 'custom') {
+            openPop(b);
+        } else {
+            setRange(b.dataset.v);
+        }
+    }));
     $('updated').innerHTML = `<b>Updated</b> ${new Date(S.generatedAt).toLocaleString()} by a nightly job; source on <a href="https://github.com/rokucommunity/stats-tracking">GitHub</a>.`;
     setRange($('range').value);
 })();
