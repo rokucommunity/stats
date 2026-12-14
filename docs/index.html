@@ -620,7 +620,7 @@
         const dl = bs.map(b => marketplaceOn(b.end));
         const estimatedUntil = anchor ? bs.findIndex(b => b.end >= anchor.date) : bs.length;
         const lineOpts = (color, data, dashedUntil) => ({
-            type: 'line', data, borderColor: color, backgroundColor: color + '18', fill: true, borderWidth: 2, tension: .2,
+            type: 'line', data, borderColor: color, backgroundColor: color + '18', fill: true, borderWidth: 2, cubicInterpolationMode: 'monotone',
             pointRadius: 0, pointHoverRadius: 4,
             segment: dashedUntil === undefined ? {} : { borderDash: ctx => ctx.p1DataIndex <= dashedUntil ? [5, 4] : undefined }
         });
