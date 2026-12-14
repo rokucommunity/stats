@@ -58,10 +58,8 @@
         main { max-width: 1200px; margin: 0 auto; padding: 28px 24px 64px; }
 
         /* ---- hero ---- */
-        .hero { margin-bottom: 20px; }
-        .hero h1 { font-size: 32px; line-height: 1.15; letter-spacing: -.025em; margin: 0 0 6px; }
-        .hero p { color: var(--muted); margin: 0; font-size: 15px; }
-        .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 28px; }
+        .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 28px; }
+        .kpis.two { grid-template-columns: repeat(2, 1fr); margin-bottom: 14px; }
         .kpi { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 18px 14px; display: flex; flex-direction: column; min-height: 168px; }
         .kpi-label { color: var(--text); font-size: 13.5px; font-weight: 600; }
         .kpi-period { color: var(--faint); font-size: 12px; margin-top: 1px; }
@@ -129,13 +127,12 @@
         footer li { margin: 3px 0; }
 
         @media (max-width: 980px) {
-            .kpis, .grid.quads { grid-template-columns: repeat(2, 1fr); }
+            .grid.quads { grid-template-columns: repeat(2, 1fr); }
             .grid.two, .grid.halves { grid-template-columns: 1fr; }
             .topnav { display: none; }
         }
         @media (max-width: 560px) {
-            .kpis, .grid.quads { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 26px; }
+            .kpis, .kpis.two, .grid.quads { grid-template-columns: 1fr; }
             .range span { display: none; }
         }
     </style>
@@ -165,11 +162,6 @@
 </div>
 
 <main>
-    <div class="hero">
-        <h1 id="headline"></h1>
-        <p id="subhead"></p>
-    </div>
-
     <div class="kpis" id="kpis"></div>
 
     <section id="npm">
@@ -237,6 +229,7 @@
                 <p id="dev-sub"></p>
             </div>
         </div>
+        <div class="kpis two" id="dev-kpis"></div>
         <div class="card" style="margin-bottom:14px">
             <h3>Developers active each week</h3>
             <p class="sub">Unique machines that used the extension during the week. Hover for the daily average.</p>
@@ -492,21 +485,28 @@
         const activeNow = avg(tNow, 'activeMachines'), sessions = sum(tNow, 'debugSessions');
         const iv = intervalFor(r.len), bs = buckets(r.from, r.to, iv);
 
-        $('headline').textContent = `${compact(npmNow + (vsNow ?? 0))} downloads ${r.all ? 'all time' : `in the ${r.label}`}`;
-        const growth = pct(npmNow + (vsNow ?? 0), (npmPrev ?? 0) + (vsPrev ?? 0));
-        $('subhead').innerHTML = `Across ${pkgs.length} npm packages and the BrightScript Language VS Code extension${growth !== null && npmPrev ? ` — ${growth >= 0 ? 'up' : 'down'} <b>${Math.abs(growth).toFixed(0)}%</b> from the ${r.len} days before` : ''}. Data through ${nice(r.to)}.`;
-
         // each card says which period it covers, so it reads on its own without the picker
         const span = (a, b) => a.slice(0, 4) === b.slice(0, 4) ? `${nice(a).slice(0, -6)} – ${nice(b)}` : `${nice(a)} – ${nice(b)}`;
         const period = span(r.from, r.to);
         const tPeriod = !tNow.length ? period : r.from < tFirst ? `Since ${nice(tFirst)}` : period;
-        const cards = [
-            { label: 'npm downloads', period, value: compact(npmNow), delta: r.prev ? `${pill(pct(npmNow, npmPrev))} vs previous ${r.len} days` : `across ${pkgs.length} packages`, spark: spark(bs.filter(b => b.full || bs.length < 3).map(b => npmSum(allNpm, b.start, b.end))) },
-            { label: 'VS Code extension downloads', period, value: vsNow === null ? '–' : compact(vsNow), delta: r.prev && vsPrev ? `${pill(pct(vsNow, vsPrev))} vs previous ${r.len} days` : 'Marketplace, installs + updates', spark: spark(bs.map(b => marketplaceOn(b.end))) },
+        const vs = vsNow ?? 0, totalNow = npmNow + vs, totalPrev = npmPrev === null ? null : npmPrev + (vsPrev ?? 0);
+        const sparkBs = bs.filter(b => b.full || bs.length < 3);
+        const npmBy = sparkBs.map(b => npmSum(allNpm, b.start, b.end));
+        const vsBy = sparkBs.map(b => (marketplaceOn(b.end > vscodeLast ? vscodeLast : b.end) ?? 0) - (marketplaceOn(addDays(b.start, -1)) ?? 0));
+        const vsDelta = r.prev ? `${pill(pct(totalNow, totalPrev))} vs previous ${r.len} days` : '';
+        const card = c => `<div class="kpi"><div class="kpi-label">${c.label}</div><div class="kpi-period">${c.period}</div><div class="kpi-value">${c.value}</div><div class="kpi-delta">${c.delta}</div>${c.spark}</div>`;
+
+        $('kpis').innerHTML = [
+            { label: 'Total downloads', period, value: compact(totalNow), delta: vsDelta || `npm packages + VS Code extension`, spark: spark(npmBy.map((n, i) => n + vsBy[i])) },
+            { label: 'npm downloads', period, value: compact(npmNow), delta: r.prev ? `${pill(pct(npmNow, npmPrev))} vs previous ${r.len} days` : `across ${pkgs.length} packages`, spark: spark(npmBy) },
+            { label: 'VS Code extension downloads', period, value: vsNow === null ? '–' : compact(vsNow), delta: r.prev && vsPrev ? `${pill(pct(vsNow, vsPrev))} vs previous ${r.len} days` : 'Marketplace, installs + updates', spark: spark(vsBy) }
+        ].map(card).join('');
+
+        // extension-only metrics live in the developer section
+        $('dev-kpis').innerHTML = [
             { label: 'Active developers per day', period: tPeriod, value: activeNow === null ? '–' : compact(activeNow), delta: tNow.length ? tDelta(activeNow, tPrev && avg(tPrev, 'activeMachines'), 'average over the period') : 'telemetry starts Sep 2026', spark: spark(weekly(tNow, 'activeMachines'), GREEN) },
             { label: 'Debug sessions', period: tPeriod, value: tNow.length ? compact(sessions) : '–', delta: tNow.length ? tDelta(sessions, tPrev && sum(tPrev, 'debugSessions'), 'launched from VS Code onto a Roku') : 'telemetry starts Sep 2026', spark: spark(weekly(tNow, 'debugSessions'), ACCENT) }
-        ];
-        $('kpis').innerHTML = cards.map(c => `<div class="kpi"><div class="kpi-label">${c.label}</div><div class="kpi-period">${c.period}</div><div class="kpi-value">${c.value}</div><div class="kpi-delta">${c.delta}</div>${c.spark}</div>`).join('');
+        ].map(card).join('');
     }
     const weekly = (days, key) => {
         const out = [];
@@ -669,8 +669,8 @@
         $('dev-sub').textContent = days.length === 0
             ? 'Extension telemetry starts Sep 12, 2026; pick a longer range to see it.'
             : r.from < tFirst
-                ? `From the extension's anonymous telemetry, which began ${nice(tFirst)}.`
-                : `From the extension's anonymous telemetry, ${nice(days[0].date)} – ${nice(days.at(-1).date)}.`;
+                ? `Developers using the VS Code extension, from its anonymous telemetry (which began ${nice(tFirst)}). npm users aren't included.`
+                : `Developers using the VS Code extension, from its anonymous telemetry, ${nice(days[0].date)} – ${nice(days.at(-1).date)}. npm users aren't included.`;
         // one bar per whole week, counted back from the latest day: unique machines active in those 7 days
         const weeks = [];
         for (let i = days.length - 1; i >= 6; i -= 7) {
