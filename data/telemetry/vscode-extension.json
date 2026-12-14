@@ -3,7 +3,6 @@
  "days": [
   {
    "date": "2026-09-12",
-   "activeMachines": 92,
    "activeMachines7d": null,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -13,10 +12,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 92,
-   "debuggingMachines": 27,
-   "startups": 160,
    "debugSessions": 424,
-   "remoteControlToggles": 8,
    "editor": {
     "Visual Studio Code": 84,
     "Antigravity IDE": 5,
@@ -26,11 +22,6 @@
     "Windows": 48,
     "macOS": 36,
     "Linux": 8
-   },
-   "extensionVersion": {
-    "2.69.1": 70,
-    "2.69.0": 12,
-    "Other": 11
    },
    "country": {
     "United States": 34,
@@ -43,20 +34,10 @@
     "15.3": 21,
     "Unknown": 6,
     "Other": 5
-   },
-   "debugConnection": {
-    "debugProtocol": 24,
-    "Other": 4
-   },
-   "resolution": {
-    "1080p": 19,
-    "720p": 8,
-    "Unknown": 6
    }
   },
   {
    "date": "2026-09-13",
-   "activeMachines": 249,
    "activeMachines7d": null,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -66,10 +47,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 296,
-   "debuggingMachines": 57,
-   "startups": 485,
    "debugSessions": 1106,
-   "remoteControlToggles": 9,
    "editor": {
     "Visual Studio Code": 216,
     "Cursor": 17,
@@ -80,14 +58,6 @@
     "Windows": 120,
     "macOS": 112,
     "Linux": 17
-   },
-   "extensionVersion": {
-    "2.69.1": 188,
-    "2.69.0": 32,
-    "2.68.0": 9,
-    "2.67.3": 8,
-    "2.67.0": 5,
-    "Other": 18
    },
    "country": {
     "United States": 84,
@@ -104,20 +74,10 @@
     "15.3": 50,
     "Unknown": 21,
     "Other": 4
-   },
-   "debugConnection": {
-    "debugProtocol": 49,
-    "telnet": 8
-   },
-   "resolution": {
-    "1080p": 35,
-    "Unknown": 21,
-    "720p": 21
    }
   },
   {
    "date": "2026-09-14",
-   "activeMachines": 850,
    "activeMachines7d": null,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -127,10 +87,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 1004,
-   "debuggingMachines": 304,
-   "startups": 1671,
    "debugSessions": 6685,
-   "remoteControlToggles": 227,
    "editor": {
     "Visual Studio Code": 672,
     "Cursor": 130,
@@ -142,19 +99,6 @@
     "macOS": 488,
     "Windows": 270,
     "Linux": 95
-   },
-   "extensionVersion": {
-    "2.69.1": 637,
-    "2.69.0": 132,
-    "2.68.0": 24,
-    "2.67.3": 15,
-    "2.67.0": 9,
-    "2.66.4": 8,
-    "2.60.1": 6,
-    "2.66.3": 6,
-    "2.67.2": 6,
-    "9001.0.0-rsg.1782823528997": 5,
-    "Other": 47
    },
    "country": {
     "United States": 291,
@@ -190,20 +134,10 @@
     "Unknown": 106,
     "16.0": 27,
     "Other": 10
-   },
-   "debugConnection": {
-    "debugProtocol": 280,
-    "telnet": 37
-   },
-   "resolution": {
-    "1080p": 229,
-    "Unknown": 106,
-    "720p": 92
    }
   },
   {
    "date": "2026-09-15",
-   "activeMachines": 954,
    "activeMachines7d": null,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -213,10 +147,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 1398,
-   "debuggingMachines": 374,
-   "startups": 1910,
    "debugSessions": 8962,
-   "remoteControlToggles": 419,
    "editor": {
     "Visual Studio Code": 761,
     "Cursor": 140,
@@ -229,20 +160,6 @@
     "macOS": 533,
     "Windows": 335,
     "Linux": 90
-   },
-   "extensionVersion": {
-    "2.69.1": 752,
-    "2.69.0": 96,
-    "2.68.0": 22,
-    "2.67.3": 15,
-    "2.67.0": 13,
-    "2.66.4": 10,
-    "2.60.1": 7,
-    "2.59.2": 6,
-    "2.67.2": 5,
-    "2.63.4": 5,
-    "2.66.3": 5,
-    "Other": 57
    },
    "country": {
     "United States": 321,
@@ -276,21 +193,10 @@
     "Unknown": 138,
     "16.0": 20,
     "Other": 8
-   },
-   "debugConnection": {
-    "debugProtocol": 349,
-    "telnet": 36,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 285,
-    "Unknown": 138,
-    "720p": 122
    }
   },
   {
    "date": "2026-09-16",
-   "activeMachines": 932,
    "activeMachines7d": null,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -300,10 +206,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 1638,
-   "debuggingMachines": 366,
-   "startups": 1765,
    "debugSessions": 8953,
-   "remoteControlToggles": 334,
    "editor": {
     "Visual Studio Code": 752,
     "Cursor": 122,
@@ -315,19 +218,6 @@
     "macOS": 521,
     "Windows": 318,
     "Linux": 96
-   },
-   "extensionVersion": {
-    "2.69.1": 736,
-    "2.69.0": 74,
-    "2.68.0": 22,
-    "2.67.3": 14,
-    "2.60.1": 10,
-    "2.66.4": 10,
-    "2.67.0": 10,
-    "2.66.3": 5,
-    "2.59.2": 5,
-    "9001.0.0-rsg.1782823528997": 5,
-    "Other": 65
    },
    "country": {
     "United States": 313,
@@ -362,20 +252,10 @@
     "16.0": 28,
     "15.2": 5,
     "Other": 5
-   },
-   "debugConnection": {
-    "debugProtocol": 334,
-    "telnet": 45
-   },
-   "resolution": {
-    "1080p": 291,
-    "Unknown": 126,
-    "720p": 91
    }
   },
   {
    "date": "2026-09-17",
-   "activeMachines": 925,
    "activeMachines7d": null,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -385,10 +265,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 1816,
-   "debuggingMachines": 365,
-   "startups": 1753,
    "debugSessions": 8829,
-   "remoteControlToggles": 297,
    "editor": {
     "Visual Studio Code": 763,
     "Cursor": 114,
@@ -401,17 +278,6 @@
     "macOS": 514,
     "Windows": 320,
     "Linux": 93
-   },
-   "extensionVersion": {
-    "2.69.1": 763,
-    "2.69.0": 62,
-    "2.68.0": 22,
-    "2.67.3": 17,
-    "2.66.4": 8,
-    "2.67.0": 7,
-    "2.59.2": 7,
-    "2.60.1": 5,
-    "Other": 66
    },
    "country": {
     "United States": 289,
@@ -443,21 +309,10 @@
     "Unknown": 135,
     "16.0": 31,
     "Other": 7
-   },
-   "debugConnection": {
-    "debugProtocol": 334,
-    "telnet": 45
-   },
-   "resolution": {
-    "1080p": 276,
-    "Unknown": 135,
-    "720p": 111,
-    "Other": 1
    }
   },
   {
    "date": "2026-09-18",
-   "activeMachines": 837,
    "activeMachines7d": 1935,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -467,10 +322,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 1935,
-   "debuggingMachines": 349,
-   "startups": 1577,
    "debugSessions": 7763,
-   "remoteControlToggles": 249,
    "editor": {
     "Visual Studio Code": 673,
     "Cursor": 121,
@@ -482,18 +334,6 @@
     "macOS": 463,
     "Windows": 298,
     "Linux": 78
-   },
-   "extensionVersion": {
-    "2.69.1": 696,
-    "2.69.0": 43,
-    "2.67.3": 14,
-    "2.68.0": 11,
-    "2.67.0": 8,
-    "2.69.3": 7,
-    "2.59.2": 6,
-    "2.60.1": 5,
-    "2.66.4": 5,
-    "Other": 58
    },
    "country": {
     "United States": 271,
@@ -524,21 +364,10 @@
     "Unknown": 127,
     "16.0": 31,
     "Other": 6
-   },
-   "debugConnection": {
-    "debugProtocol": 322,
-    "telnet": 35,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 281,
-    "Unknown": 127,
-    "720p": 83
    }
   },
   {
    "date": "2026-09-19",
-   "activeMachines": 268,
    "activeMachines7d": 1970,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -548,10 +377,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 1991,
-   "debuggingMachines": 63,
-   "startups": 467,
    "debugSessions": 1217,
-   "remoteControlToggles": 12,
    "editor": {
     "Visual Studio Code": 230,
     "Cursor": 19,
@@ -562,12 +388,6 @@
     "Windows": 134,
     "macOS": 113,
     "Linux": 22
-   },
-   "extensionVersion": {
-    "2.69.1": 145,
-    "2.69.3": 128,
-    "2.69.0": 13,
-    "Other": 22
    },
    "country": {
     "United States": 75,
@@ -586,20 +406,10 @@
     "Unknown": 20,
     "16.0": 10,
     "Other": 3
-   },
-   "debugConnection": {
-    "debugProtocol": 56,
-    "telnet": 8
-   },
-   "resolution": {
-    "1080p": 49,
-    "Unknown": 20,
-    "720p": 16
    }
   },
   {
    "date": "2026-09-20",
-   "activeMachines": 297,
    "activeMachines7d": 1982,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -609,10 +419,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 2052,
-   "debuggingMachines": 65,
-   "startups": 514,
    "debugSessions": 877,
-   "remoteControlToggles": 53,
    "editor": {
     "Visual Studio Code": 252,
     "Cursor": 27,
@@ -623,13 +430,6 @@
     "macOS": 141,
     "Windows": 137,
     "Linux": 20
-   },
-   "extensionVersion": {
-    "2.69.3": 191,
-    "2.69.1": 88,
-    "2.67.3": 9,
-    "2.69.0": 6,
-    "Other": 28
    },
    "country": {
     "United States": 90,
@@ -648,20 +448,10 @@
     "Unknown": 18,
     "16.0": 5,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 56,
-    "telnet": 9
-   },
-   "resolution": {
-    "1080p": 50,
-    "Unknown": 18,
-    "720p": 15
    }
   },
   {
    "date": "2026-09-21",
-   "activeMachines": 935,
    "activeMachines7d": 2011,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -671,10 +461,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 2187,
-   "debuggingMachines": 386,
-   "startups": 1875,
    "debugSessions": 8572,
-   "remoteControlToggles": 373,
    "editor": {
     "Visual Studio Code": 749,
     "Cursor": 133,
@@ -687,19 +474,6 @@
     "macOS": 523,
     "Windows": 335,
     "Linux": 79
-   },
-   "extensionVersion": {
-    "2.69.3": 579,
-    "2.69.1": 343,
-    "2.69.0": 39,
-    "2.67.3": 14,
-    "2.68.0": 14,
-    "2.67.0": 8,
-    "2.66.4": 8,
-    "2.59.2": 6,
-    "2.60.1": 5,
-    "2.66.3": 5,
-    "Other": 62
    },
    "country": {
     "United States": 305,
@@ -732,20 +506,10 @@
     "Unknown": 136,
     "16.0": 38,
     "Other": 7
-   },
-   "debugConnection": {
-    "debugProtocol": 360,
-    "telnet": 40
-   },
-   "resolution": {
-    "1080p": 304,
-    "Unknown": 136,
-    "720p": 96
    }
   },
   {
    "date": "2026-09-22",
-   "activeMachines": 955,
    "activeMachines7d": 2017,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -755,10 +519,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 2303,
-   "debuggingMachines": 382,
-   "startups": 1852,
    "debugSessions": 9332,
-   "remoteControlToggles": 526,
    "editor": {
     "Visual Studio Code": 764,
     "Cursor": 139,
@@ -771,20 +532,6 @@
     "macOS": 544,
     "Windows": 323,
     "Linux": 89
-   },
-   "extensionVersion": {
-    "2.69.3": 691,
-    "2.69.1": 153,
-    "2.69.0": 33,
-    "2.68.0": 22,
-    "2.67.3": 16,
-    "2.67.0": 9,
-    "2.66.4": 8,
-    "2.60.1": 7,
-    "2.63.7": 5,
-    "2.66.3": 5,
-    "2.59.2": 5,
-    "Other": 63
    },
    "country": {
     "United States": 330,
@@ -814,20 +561,10 @@
     "Unknown": 138,
     "16.0": 39,
     "Other": 6
-   },
-   "debugConnection": {
-    "debugProtocol": 357,
-    "telnet": 34
-   },
-   "resolution": {
-    "1080p": 292,
-    "Unknown": 138,
-    "720p": 112
    }
   },
   {
    "date": "2026-09-23",
-   "activeMachines": 955,
    "activeMachines7d": 2036,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -837,10 +574,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 2420,
-   "debuggingMachines": 384,
-   "startups": 1923,
    "debugSessions": 8869,
-   "remoteControlToggles": 391,
    "editor": {
     "Visual Studio Code": 783,
     "Cursor": 125,
@@ -853,19 +587,6 @@
     "macOS": 510,
     "Windows": 351,
     "Linux": 95
-   },
-   "extensionVersion": {
-    "2.69.3": 768,
-    "2.69.1": 88,
-    "2.69.0": 22,
-    "2.68.0": 17,
-    "2.67.3": 13,
-    "2.66.4": 8,
-    "2.67.0": 6,
-    "2.55.3": 5,
-    "2.60.1": 5,
-    "2.63.7": 5,
-    "Other": 66
    },
    "country": {
     "United States": 318,
@@ -896,20 +617,10 @@
     "Unknown": 133,
     "16.0": 36,
     "Other": 11
-   },
-   "debugConnection": {
-    "debugProtocol": 356,
-    "telnet": 44
-   },
-   "resolution": {
-    "1080p": 300,
-    "Unknown": 133,
-    "720p": 113
    }
   },
   {
    "date": "2026-09-24",
-   "activeMachines": 931,
    "activeMachines7d": 2013,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -919,10 +630,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 2496,
-   "debuggingMachines": 359,
-   "startups": 1918,
    "debugSessions": 8727,
-   "remoteControlToggles": 382,
    "editor": {
     "Visual Studio Code": 749,
     "Cursor": 125,
@@ -935,20 +643,6 @@
     "macOS": 514,
     "Windows": 328,
     "Linux": 90
-   },
-   "extensionVersion": {
-    "2.69.3": 534,
-    "3.0.0": 413,
-    "2.69.1": 61,
-    "2.67.3": 14,
-    "2.69.0": 14,
-    "2.68.0": 10,
-    "2.66.4": 10,
-    "2.67.0": 9,
-    "2.55.3": 5,
-    "2.59.2": 5,
-    "2.54.0": 5,
-    "Other": 58
    },
    "country": {
     "United States": 303,
@@ -980,21 +674,10 @@
     "Unknown": 132,
     "16.0": 39,
     "Other": 6
-   },
-   "debugConnection": {
-    "debugProtocol": 336,
-    "telnet": 37,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 268,
-    "Unknown": 132,
-    "720p": 108
    }
   },
   {
    "date": "2026-09-25",
-   "activeMachines": 830,
    "activeMachines7d": 2013,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -1004,10 +687,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 2572,
-   "debuggingMachines": 331,
-   "startups": 1626,
    "debugSessions": 7683,
-   "remoteControlToggles": 317,
    "editor": {
     "Visual Studio Code": 679,
     "Cursor": 105,
@@ -1020,18 +700,6 @@
     "macOS": 448,
     "Windows": 312,
     "Linux": 72
-   },
-   "extensionVersion": {
-    "3.0.0": 593,
-    "2.69.3": 145,
-    "2.69.1": 50,
-    "2.69.0": 18,
-    "2.67.3": 10,
-    "2.66.4": 9,
-    "2.67.0": 7,
-    "2.68.0": 7,
-    "2.55.3": 5,
-    "Other": 57
    },
    "country": {
     "United States": 278,
@@ -1063,21 +731,10 @@
     "16.0": 54,
     "15.2": 5,
     "Other": 8
-   },
-   "debugConnection": {
-    "debugProtocol": 311,
-    "telnet": 29,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 252,
-    "Unknown": 114,
-    "720p": 96
    }
   },
   {
    "date": "2026-09-26",
-   "activeMachines": 299,
    "activeMachines7d": 2017,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -1087,10 +744,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 2616,
-   "debuggingMachines": 76,
-   "startups": 533,
    "debugSessions": 1636,
-   "remoteControlToggles": 27,
    "editor": {
     "Visual Studio Code": 262,
     "Cursor": 18,
@@ -1101,13 +755,6 @@
     "Windows": 161,
     "macOS": 112,
     "Linux": 26
-   },
-   "extensionVersion": {
-    "3.0.0": 240,
-    "2.69.3": 29,
-    "2.69.1": 14,
-    "2.55.3": 5,
-    "Other": 26
    },
    "country": {
     "United States": 99,
@@ -1127,20 +774,10 @@
     "Unknown": 26,
     "16.0": 14,
     "Other": 3
-   },
-   "debugConnection": {
-    "debugProtocol": 68,
-    "telnet": 8
-   },
-   "resolution": {
-    "1080p": 57,
-    "Unknown": 26,
-    "720p": 22
    }
   },
   {
    "date": "2026-09-27",
-   "activeMachines": 259,
    "activeMachines7d": 2009,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -1150,10 +787,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 2650,
-   "debuggingMachines": 54,
-   "startups": 475,
    "debugSessions": 957,
-   "remoteControlToggles": 4,
    "editor": {
     "Visual Studio Code": 226,
     "Cursor": 19,
@@ -1164,12 +798,6 @@
     "Windows": 127,
     "macOS": 104,
     "Linux": 28
-   },
-   "extensionVersion": {
-    "3.0.0": 220,
-    "2.69.3": 15,
-    "2.69.1": 7,
-    "Other": 27
    },
    "country": {
     "United States": 71,
@@ -1191,20 +819,10 @@
     "Unknown": 17,
     "16.0": 8,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 48,
-    "telnet": 7
-   },
-   "resolution": {
-    "1080p": 36,
-    "720p": 18,
-    "Unknown": 17
    }
   },
   {
    "date": "2026-09-28",
-   "activeMachines": 981,
    "activeMachines7d": 2023,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -1214,10 +832,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 2730,
-   "debuggingMachines": 358,
-   "startups": 1937,
    "debugSessions": 8583,
-   "remoteControlToggles": 419,
    "editor": {
     "Visual Studio Code": 788,
     "Cursor": 131,
@@ -1230,20 +845,6 @@
     "macOS": 544,
     "Windows": 339,
     "Linux": 101
-   },
-   "extensionVersion": {
-    "3.0.0": 767,
-    "2.69.3": 75,
-    "2.69.1": 43,
-    "2.69.0": 19,
-    "2.68.0": 16,
-    "2.67.3": 15,
-    "2.67.0": 8,
-    "2.55.3": 6,
-    "2.59.2": 6,
-    "2.66.4": 6,
-    "2.60.1": 5,
-    "Other": 66
    },
    "country": {
     "United States": 323,
@@ -1276,21 +877,10 @@
     "Unknown": 152,
     "16.0": 60,
     "Other": 3
-   },
-   "debugConnection": {
-    "debugProtocol": 337,
-    "telnet": 30,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 279,
-    "Unknown": 152,
-    "720p": 93
    }
   },
   {
    "date": "2026-09-29",
-   "activeMachines": 975,
    "activeMachines7d": 2051,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -1300,10 +890,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 2814,
-   "debuggingMachines": 392,
-   "startups": 1903,
    "debugSessions": 8998,
-   "remoteControlToggles": 470,
    "editor": {
     "Visual Studio Code": 797,
     "Cursor": 123,
@@ -1316,21 +903,6 @@
     "macOS": 545,
     "Windows": 348,
     "Linux": 88
-   },
-   "extensionVersion": {
-    "3.0.0": 777,
-    "2.69.3": 59,
-    "2.69.1": 34,
-    "2.69.0": 18,
-    "2.67.3": 12,
-    "2.67.0": 11,
-    "2.68.0": 9,
-    "2.66.4": 9,
-    "3.0.1": 6,
-    "2.66.3": 5,
-    "2.59.2": 5,
-    "2.64.0": 5,
-    "Other": 65
    },
    "country": {
     "United States": 310,
@@ -1362,21 +934,10 @@
     "Unknown": 149,
     "16.0": 69,
     "Other": 6
-   },
-   "debugConnection": {
-    "debugProtocol": 361,
-    "telnet": 43,
-    "Other": 3
-   },
-   "resolution": {
-    "1080p": 300,
-    "Unknown": 149,
-    "720p": 104
    }
   },
   {
    "date": "2026-09-30",
-   "activeMachines": 944,
    "activeMachines7d": 2048,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -1386,10 +947,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 2877,
-   "debuggingMachines": 371,
-   "startups": 1871,
    "debugSessions": 8052,
-   "remoteControlToggles": 392,
    "editor": {
     "Visual Studio Code": 768,
     "Cursor": 120,
@@ -1402,21 +960,6 @@
     "macOS": 507,
     "Windows": 341,
     "Linux": 99
-   },
-   "extensionVersion": {
-    "3.0.0": 537,
-    "3.0.1": 429,
-    "2.69.3": 37,
-    "2.69.1": 34,
-    "2.69.0": 16,
-    "2.67.3": 10,
-    "2.68.0": 10,
-    "2.67.0": 8,
-    "2.66.4": 8,
-    "2.55.3": 6,
-    "2.59.2": 6,
-    "2.66.3": 5,
-    "Other": 51
    },
    "country": {
     "United States": 323,
@@ -1451,21 +994,10 @@
     "Unknown": 141,
     "16.0": 64,
     "Other": 6
-   },
-   "debugConnection": {
-    "debugProtocol": 354,
-    "telnet": 28,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 293,
-    "Unknown": 141,
-    "720p": 96
    }
   },
   {
    "date": "2026-10-01",
-   "activeMachines": 925,
    "activeMachines7d": 2039,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -1475,10 +1007,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 2942,
-   "debuggingMachines": 358,
-   "startups": 1791,
    "debugSessions": 8597,
-   "remoteControlToggles": 389,
    "editor": {
     "Visual Studio Code": 766,
     "Cursor": 107,
@@ -1491,19 +1020,6 @@
     "macOS": 543,
     "Windows": 299,
     "Linux": 86
-   },
-   "extensionVersion": {
-    "3.0.1": 690,
-    "3.0.0": 158,
-    "2.69.3": 28,
-    "2.69.1": 22,
-    "2.69.0": 13,
-    "2.67.3": 11,
-    "2.67.0": 9,
-    "2.68.0": 9,
-    "2.66.4": 6,
-    "2.55.3": 6,
-    "Other": 61
    },
    "country": {
     "United States": 336,
@@ -1535,21 +1051,10 @@
     "Unknown": 125,
     "16.0": 63,
     "Other": 6
-   },
-   "debugConnection": {
-    "debugProtocol": 334,
-    "telnet": 34,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 272,
-    "Unknown": 125,
-    "720p": 110
    }
   },
   {
    "date": "2026-10-02",
-   "activeMachines": 712,
    "activeMachines7d": 2044,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -1559,10 +1064,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 2998,
-   "debuggingMachines": 255,
-   "startups": 1472,
    "debugSessions": 5392,
-   "remoteControlToggles": 81,
    "editor": {
     "Visual Studio Code": 591,
     "Cursor": 85,
@@ -1575,17 +1077,6 @@
     "macOS": 437,
     "Windows": 209,
     "Linux": 70
-   },
-   "extensionVersion": {
-    "3.0.1": 561,
-    "3.0.0": 63,
-    "2.69.3": 13,
-    "2.69.1": 12,
-    "2.69.0": 9,
-    "2.67.3": 8,
-    "2.66.4": 7,
-    "2.68.0": 7,
-    "Other": 57
    },
    "country": {
     "United States": 297,
@@ -1613,22 +1104,10 @@
     "Unknown": 96,
     "16.0": 47,
     "Other": 6
-   },
-   "debugConnection": {
-    "debugProtocol": 231,
-    "telnet": 32,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 184,
-    "Unknown": 96,
-    "720p": 81,
-    "Other": 1
    }
   },
   {
    "date": "2026-10-03",
-   "activeMachines": 247,
    "activeMachines7d": 2021,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -1638,10 +1117,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3023,
-   "debuggingMachines": 64,
-   "startups": 442,
    "debugSessions": 1183,
-   "remoteControlToggles": 11,
    "editor": {
     "Visual Studio Code": 207,
     "Cursor": 17,
@@ -1653,13 +1129,6 @@
     "Windows": 120,
     "macOS": 113,
     "Linux": 16
-   },
-   "extensionVersion": {
-    "3.0.1": 211,
-    "3.0.0": 11,
-    "2.69.1": 7,
-    "2.69.3": 6,
-    "Other": 19
    },
    "country": {
     "United States": 91,
@@ -1678,20 +1147,10 @@
     "Unknown": 20,
     "16.0": 8,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 59,
-    "telnet": 5
-   },
-   "resolution": {
-    "1080p": 41,
-    "720p": 21,
-    "Unknown": 20
    }
   },
   {
    "date": "2026-10-04",
-   "activeMachines": 231,
    "activeMachines7d": 2012,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -1701,10 +1160,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3049,
-   "debuggingMachines": 46,
-   "startups": 422,
    "debugSessions": 983,
-   "remoteControlToggles": 29,
    "editor": {
     "Visual Studio Code": 199,
     "Cursor": 22,
@@ -1715,12 +1171,6 @@
     "Windows": 110,
     "macOS": 96,
     "Linux": 25
-   },
-   "extensionVersion": {
-    "3.0.1": 195,
-    "3.0.0": 12,
-    "2.69.1": 7,
-    "Other": 22
    },
    "country": {
     "United States": 76,
@@ -1740,20 +1190,10 @@
     "15.3": 40,
     "Unknown": 14,
     "16.0": 8
-   },
-   "debugConnection": {
-    "debugProtocol": 44,
-    "Other": 3
-   },
-   "resolution": {
-    "1080p": 34,
-    "720p": 17,
-    "Unknown": 14
    }
   },
   {
    "date": "2026-10-05",
-   "activeMachines": 936,
    "activeMachines7d": 2016,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -1763,10 +1203,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3123,
-   "debuggingMachines": 369,
-   "startups": 1855,
    "debugSessions": 8207,
-   "remoteControlToggles": 376,
    "editor": {
     "Visual Studio Code": 761,
     "Cursor": 119,
@@ -1779,18 +1216,6 @@
     "macOS": 516,
     "Windows": 330,
     "Linux": 93
-   },
-   "extensionVersion": {
-    "3.0.1": 760,
-    "3.0.0": 55,
-    "2.69.3": 16,
-    "2.67.3": 13,
-    "2.69.1": 13,
-    "2.68.0": 13,
-    "2.69.0": 12,
-    "2.66.4": 8,
-    "2.67.0": 6,
-    "Other": 71
    },
    "country": {
     "United States": 329,
@@ -1819,21 +1244,10 @@
     "Unknown": 137,
     "16.0": 59,
     "Other": 9
-   },
-   "debugConnection": {
-    "debugProtocol": 339,
-    "telnet": 40
-   },
-   "resolution": {
-    "1080p": 279,
-    "Unknown": 137,
-    "720p": 109,
-    "Other": 1
    }
   },
   {
    "date": "2026-10-06",
-   "activeMachines": 928,
    "activeMachines7d": 1997,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -1843,10 +1257,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3175,
-   "debuggingMachines": 396,
-   "startups": 1874,
    "debugSessions": 8980,
-   "remoteControlToggles": 302,
    "editor": {
     "Visual Studio Code": 756,
     "Cursor": 116,
@@ -1859,19 +1270,6 @@
     "macOS": 528,
     "Windows": 306,
     "Linux": 97
-   },
-   "extensionVersion": {
-    "3.0.1": 759,
-    "3.0.0": 40,
-    "2.67.3": 17,
-    "2.69.1": 16,
-    "2.69.0": 12,
-    "2.68.0": 10,
-    "2.69.3": 10,
-    "2.66.4": 9,
-    "2.67.0": 9,
-    "2.60.1": 7,
-    "Other": 69
    },
    "country": {
     "United States": 305,
@@ -1903,20 +1301,10 @@
     "Unknown": 169,
     "16.0": 78,
     "Other": 11
-   },
-   "debugConnection": {
-    "debugProtocol": 370,
-    "telnet": 39
-   },
-   "resolution": {
-    "1080p": 304,
-    "Unknown": 169,
-    "720p": 124
    }
   },
   {
    "date": "2026-10-07",
-   "activeMachines": 919,
    "activeMachines7d": 1969,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -1926,10 +1314,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3213,
-   "debuggingMachines": 396,
-   "startups": 1748,
    "debugSessions": 8945,
-   "remoteControlToggles": 399,
    "editor": {
     "Visual Studio Code": 762,
     "Cursor": 109,
@@ -1942,18 +1327,6 @@
     "macOS": 512,
     "Windows": 324,
     "Linux": 84
-   },
-   "extensionVersion": {
-    "3.0.1": 777,
-    "3.0.0": 28,
-    "2.67.3": 13,
-    "2.69.3": 12,
-    "2.69.1": 12,
-    "2.69.0": 11,
-    "2.68.0": 8,
-    "2.67.0": 7,
-    "2.66.4": 5,
-    "Other": 67
    },
    "country": {
     "United States": 317,
@@ -1986,21 +1359,10 @@
     "Unknown": 133,
     "16.0": 67,
     "Other": 5
-   },
-   "debugConnection": {
-    "debugProtocol": 367,
-    "telnet": 36,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 295,
-    "Unknown": 133,
-    "720p": 118
    }
   },
   {
    "date": "2026-10-08",
-   "activeMachines": 921,
    "activeMachines7d": 1966,
    "activeMachines28d": null,
    "activeMachines30d": null,
@@ -2010,10 +1372,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3254,
-   "debuggingMachines": 381,
-   "startups": 1848,
    "debugSessions": 8235,
-   "remoteControlToggles": 479,
    "editor": {
     "Visual Studio Code": 748,
     "Cursor": 112,
@@ -2026,20 +1385,6 @@
     "macOS": 519,
     "Windows": 309,
     "Linux": 97
-   },
-   "extensionVersion": {
-    "3.0.1": 777,
-    "3.0.0": 24,
-    "2.69.3": 13,
-    "2.67.3": 13,
-    "2.69.1": 12,
-    "2.67.0": 11,
-    "2.69.0": 9,
-    "2.68.0": 6,
-    "2.64.0": 5,
-    "2.60.1": 5,
-    "2.54.0": 5,
-    "Other": 61
    },
    "country": {
     "United States": 317,
@@ -2073,21 +1418,10 @@
     "Unknown": 123,
     "16.0": 70,
     "Other": 4
-   },
-   "debugConnection": {
-    "debugProtocol": 354,
-    "telnet": 36,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 289,
-    "Unknown": 123,
-    "720p": 113
    }
   },
   {
    "date": "2026-10-09",
-   "activeMachines": 842,
    "activeMachines7d": 1959,
    "activeMachines28d": 3293,
    "activeMachines30d": null,
@@ -2097,10 +1431,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3293,
-   "debuggingMachines": 358,
-   "startups": 1596,
    "debugSessions": 7507,
-   "remoteControlToggles": 478,
    "editor": {
     "Visual Studio Code": 688,
     "Cursor": 113,
@@ -2113,20 +1444,6 @@
     "macOS": 450,
     "Windows": 323,
     "Linux": 72
-   },
-   "extensionVersion": {
-    "3.0.1": 712,
-    "3.0.0": 14,
-    "2.67.3": 13,
-    "2.69.3": 9,
-    "2.67.0": 9,
-    "2.69.1": 9,
-    "2.69.0": 8,
-    "2.68.0": 5,
-    "2.64.0": 5,
-    "2.66.4": 5,
-    "2.60.1": 5,
-    "Other": 58
    },
    "country": {
     "United States": 285,
@@ -2155,20 +1472,10 @@
     "Unknown": 133,
     "16.0": 70,
     "Other": 3
-   },
-   "debugConnection": {
-    "debugProtocol": 339,
-    "telnet": 28
-   },
-   "resolution": {
-    "1080p": 268,
-    "Unknown": 133,
-    "720p": 111
    }
   },
   {
    "date": "2026-10-10",
-   "activeMachines": 292,
    "activeMachines7d": 1969,
    "activeMachines28d": 3313,
    "activeMachines30d": null,
@@ -2178,10 +1485,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3323,
-   "debuggingMachines": 74,
-   "startups": 540,
    "debugSessions": 1119,
-   "remoteControlToggles": 20,
    "editor": {
     "Visual Studio Code": 248,
     "Cursor": 27,
@@ -2192,11 +1496,6 @@
     "Windows": 144,
     "macOS": 126,
     "Linux": 24
-   },
-   "extensionVersion": {
-    "3.0.1": 258,
-    "3.0.0": 9,
-    "Other": 30
    },
    "country": {
     "United States": 81,
@@ -2216,20 +1515,10 @@
     "Unknown": 33,
     "16.0": 12,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 70,
-    "telnet": 5
-   },
-   "resolution": {
-    "1080p": 48,
-    "Unknown": 33,
-    "720p": 25
    }
   },
   {
    "date": "2026-10-11",
-   "activeMachines": 251,
    "activeMachines7d": 1983,
    "activeMachines28d": 3317,
    "activeMachines30d": 3356,
@@ -2239,10 +1528,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3356,
-   "debuggingMachines": 58,
-   "startups": 430,
    "debugSessions": 779,
-   "remoteControlToggles": 9,
    "editor": {
     "Visual Studio Code": 217,
     "Cursor": 22,
@@ -2253,11 +1539,6 @@
     "Windows": 132,
     "macOS": 93,
     "Linux": 26
-   },
-   "extensionVersion": {
-    "3.0.1": 224,
-    "3.0.0": 5,
-    "Other": 27
    },
    "country": {
     "United States": 82,
@@ -2274,20 +1555,10 @@
     "15.3": 46,
     "Unknown": 21,
     "16.0": 10
-   },
-   "debugConnection": {
-    "debugProtocol": 50,
-    "telnet": 8
-   },
-   "resolution": {
-    "1080p": 40,
-    "Unknown": 21,
-    "720p": 19
    }
   },
   {
    "date": "2026-10-12",
-   "activeMachines": 833,
    "activeMachines7d": 1958,
    "activeMachines28d": 3335,
    "activeMachines30d": 3400,
@@ -2297,10 +1568,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3410,
-   "debuggingMachines": 312,
-   "startups": 1675,
    "debugSessions": 6778,
-   "remoteControlToggles": 316,
    "editor": {
     "Visual Studio Code": 675,
     "Cursor": 115,
@@ -2314,18 +1582,6 @@
     "Windows": 328,
     "Linux": 92,
     "Other": 1
-   },
-   "extensionVersion": {
-    "3.0.1": 709,
-    "3.0.0": 14,
-    "2.67.3": 12,
-    "2.67.0": 9,
-    "2.69.3": 9,
-    "2.69.0": 8,
-    "2.68.0": 6,
-    "2.69.1": 6,
-    "2.55.3": 5,
-    "Other": 64
    },
    "country": {
     "United States": 274,
@@ -2360,20 +1616,10 @@
     "Unknown": 122,
     "16.0": 52,
     "Other": 3
-   },
-   "debugConnection": {
-    "debugProtocol": 284,
-    "telnet": 37
-   },
-   "resolution": {
-    "1080p": 249,
-    "Unknown": 122,
-    "720p": 73
    }
   },
   {
    "date": "2026-10-13",
-   "activeMachines": 966,
    "activeMachines7d": 1994,
    "activeMachines28d": 3348,
    "activeMachines30d": 3426,
@@ -2383,10 +1629,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3462,
-   "debuggingMachines": 392,
-   "startups": 1857,
    "debugSessions": 8676,
-   "remoteControlToggles": 382,
    "editor": {
     "Visual Studio Code": 760,
     "Cursor": 147,
@@ -2399,19 +1642,6 @@
     "macOS": 544,
     "Windows": 336,
     "Linux": 89
-   },
-   "extensionVersion": {
-    "3.0.1": 818,
-    "3.0.0": 18,
-    "2.67.3": 13,
-    "2.69.1": 9,
-    "2.69.0": 9,
-    "2.68.0": 9,
-    "2.69.3": 9,
-    "2.67.0": 7,
-    "2.66.4": 7,
-    "2.60.1": 6,
-    "Other": 73
    },
    "country": {
     "United States": 357,
@@ -2442,21 +1672,10 @@
     "Unknown": 138,
     "16.0": 69,
     "Other": 4
-   },
-   "debugConnection": {
-    "debugProtocol": 358,
-    "telnet": 41,
-    "Other": 3
-   },
-   "resolution": {
-    "1080p": 297,
-    "Unknown": 138,
-    "720p": 111
    }
   },
   {
    "date": "2026-10-14",
-   "activeMachines": 964,
    "activeMachines7d": 2019,
    "activeMachines28d": 3352,
    "activeMachines30d": 3442,
@@ -2466,10 +1685,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3512,
-   "debuggingMachines": 377,
-   "startups": 1994,
    "debugSessions": 9280,
-   "remoteControlToggles": 603,
    "editor": {
     "Visual Studio Code": 795,
     "Cursor": 118,
@@ -2482,21 +1698,6 @@
     "macOS": 555,
     "Windows": 320,
     "Linux": 92
-   },
-   "extensionVersion": {
-    "3.0.1": 824,
-    "3.0.0": 18,
-    "2.67.3": 13,
-    "2.68.0": 10,
-    "2.67.0": 10,
-    "2.69.1": 9,
-    "2.69.3": 9,
-    "2.69.0": 8,
-    "2.60.1": 5,
-    "2.67.2": 5,
-    "2.66.3": 5,
-    "2.63.4": 5,
-    "Other": 59
    },
    "country": {
     "United States": 332,
@@ -2528,21 +1729,10 @@
     "Unknown": 145,
     "16.0": 101,
     "Other": 4
-   },
-   "debugConnection": {
-    "debugProtocol": 345,
-    "telnet": 41,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 283,
-    "Unknown": 145,
-    "720p": 111
    }
   },
   {
    "date": "2026-10-15",
-   "activeMachines": 927,
    "activeMachines7d": 2013,
    "activeMachines28d": 3351,
    "activeMachines30d": 3444,
@@ -2552,10 +1742,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3552,
-   "debuggingMachines": 357,
-   "startups": 1856,
    "debugSessions": 7928,
-   "remoteControlToggles": 247,
    "editor": {
     "Visual Studio Code": 775,
     "Cursor": 102,
@@ -2568,18 +1755,6 @@
     "macOS": 502,
     "Windows": 333,
     "Linux": 97
-   },
-   "extensionVersion": {
-    "3.0.1": 795,
-    "2.67.3": 14,
-    "2.69.1": 10,
-    "2.67.0": 8,
-    "2.68.0": 7,
-    "2.69.3": 7,
-    "2.69.0": 7,
-    "3.0.0": 7,
-    "2.60.1": 5,
-    "Other": 71
    },
    "country": {
     "United States": 296,
@@ -2612,21 +1787,10 @@
     "Unknown": 122,
     "16.0": 113,
     "Other": 5
-   },
-   "debugConnection": {
-    "debugProtocol": 331,
-    "telnet": 34,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 267,
-    "Unknown": 122,
-    "720p": 111
    }
   },
   {
    "date": "2026-10-16",
-   "activeMachines": 828,
    "activeMachines7d": 2019,
    "activeMachines28d": 3345,
    "activeMachines30d": 3439,
@@ -2636,10 +1800,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3588,
-   "debuggingMachines": 311,
-   "startups": 1718,
    "debugSessions": 6339,
-   "remoteControlToggles": 251,
    "editor": {
     "Visual Studio Code": 705,
     "Cursor": 89,
@@ -2652,19 +1813,6 @@
     "macOS": 436,
     "Windows": 315,
     "Linux": 81
-   },
-   "extensionVersion": {
-    "3.0.1": 702,
-    "2.67.3": 11,
-    "2.69.3": 10,
-    "3.0.0": 10,
-    "2.69.1": 8,
-    "2.69.0": 8,
-    "2.67.0": 8,
-    "2.68.0": 7,
-    "2.60.1": 5,
-    "2.66.4": 5,
-    "Other": 57
    },
    "country": {
     "United States": 264,
@@ -2693,21 +1841,10 @@
     "16.0": 122,
     "Unknown": 119,
     "Other": 4
-   },
-   "debugConnection": {
-    "debugProtocol": 289,
-    "telnet": 30,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 233,
-    "Unknown": 119,
-    "720p": 95
    }
   },
   {
    "date": "2026-10-17",
-   "activeMachines": 273,
    "activeMachines7d": 2017,
    "activeMachines28d": 3338,
    "activeMachines30d": 3410,
@@ -2717,10 +1854,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3605,
-   "debuggingMachines": 58,
-   "startups": 491,
    "debugSessions": 787,
-   "remoteControlToggles": 36,
    "editor": {
     "Visual Studio Code": 228,
     "Cursor": 30,
@@ -2731,10 +1865,6 @@
     "Windows": 143,
     "macOS": 106,
     "Linux": 25
-   },
-   "extensionVersion": {
-    "3.0.1": 247,
-    "Other": 27
    },
    "country": {
     "United States": 97,
@@ -2754,20 +1884,10 @@
     "16.0": 21,
     "Unknown": 20,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 53,
-    "telnet": 6
-   },
-   "resolution": {
-    "1080p": 36,
-    "720p": 21,
-    "Unknown": 20
    }
   },
   {
    "date": "2026-10-18",
-   "activeMachines": 250,
    "activeMachines7d": 1991,
    "activeMachines28d": 3324,
    "activeMachines30d": 3379,
@@ -2777,10 +1897,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3619,
-   "debuggingMachines": 45,
-   "startups": 415,
    "debugSessions": 888,
-   "remoteControlToggles": 18,
    "editor": {
     "Visual Studio Code": 215,
     "Cursor": 19,
@@ -2791,11 +1908,6 @@
     "macOS": 126,
     "Windows": 109,
     "Linux": 15
-   },
-   "extensionVersion": {
-    "3.0.1": 218,
-    "2.67.3": 6,
-    "Other": 30
    },
    "country": {
     "United States": 77,
@@ -2814,20 +1926,10 @@
     "15.3": 26,
     "16.0": 19,
     "Unknown": 14
-   },
-   "debugConnection": {
-    "debugProtocol": 39,
-    "telnet": 6
-   },
-   "resolution": {
-    "1080p": 32,
-    "Unknown": 14,
-    "720p": 12
    }
   },
   {
    "date": "2026-10-19",
-   "activeMachines": 861,
    "activeMachines7d": 2004,
    "activeMachines28d": 3330,
    "activeMachines30d": 3400,
@@ -2837,10 +1939,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3657,
-   "debuggingMachines": 308,
-   "startups": 1638,
    "debugSessions": 5971,
-   "remoteControlToggles": 171,
    "editor": {
     "Visual Studio Code": 719,
     "Cursor": 93,
@@ -2854,19 +1953,6 @@
     "Windows": 287,
     "Linux": 84,
     "Other": 1
-   },
-   "extensionVersion": {
-    "3.0.1": 740,
-    "2.69.1": 9,
-    "2.69.3": 9,
-    "2.67.3": 9,
-    "2.69.0": 8,
-    "2.67.0": 8,
-    "2.68.0": 7,
-    "3.0.0": 5,
-    "2.60.1": 5,
-    "2.64.0": 5,
-    "Other": 61
    },
    "country": {
     "United States": 301,
@@ -2900,21 +1986,10 @@
     "16.0": 122,
     "Unknown": 110,
     "Other": 6
-   },
-   "debugConnection": {
-    "debugProtocol": 280,
-    "telnet": 34,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 241,
-    "Unknown": 110,
-    "720p": 75
    }
   },
   {
    "date": "2026-10-20",
-   "activeMachines": 809,
    "activeMachines7d": 1965,
    "activeMachines28d": 3326,
    "activeMachines30d": 3414,
@@ -2924,10 +1999,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3691,
-   "debuggingMachines": 305,
-   "startups": 1591,
    "debugSessions": 7006,
-   "remoteControlToggles": 230,
    "editor": {
     "Visual Studio Code": 667,
     "Cursor": 95,
@@ -2941,18 +2013,6 @@
     "Windows": 271,
     "Linux": 83,
     "Other": 1
-   },
-   "extensionVersion": {
-    "3.0.1": 709,
-    "2.67.3": 17,
-    "2.67.0": 9,
-    "2.69.1": 8,
-    "2.69.0": 8,
-    "2.60.1": 6,
-    "3.0.0": 6,
-    "2.69.3": 5,
-    "2.66.3": 5,
-    "Other": 43
    },
    "country": {
     "United States": 294,
@@ -2987,20 +2047,10 @@
     "16.0": 125,
     "Unknown": 114,
     "Other": 6
-   },
-   "debugConnection": {
-    "debugProtocol": 287,
-    "telnet": 25
-   },
-   "resolution": {
-    "1080p": 237,
-    "Unknown": 114,
-    "720p": 88
    }
   },
   {
    "date": "2026-10-21",
-   "activeMachines": 885,
    "activeMachines7d": 1958,
    "activeMachines28d": 3323,
    "activeMachines30d": 3418,
@@ -3010,10 +2060,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3732,
-   "debuggingMachines": 337,
-   "startups": 1701,
    "debugSessions": 7272,
-   "remoteControlToggles": 259,
    "editor": {
     "Visual Studio Code": 725,
     "Cursor": 112,
@@ -3026,19 +2073,6 @@
     "macOS": 501,
     "Windows": 290,
     "Linux": 100
-   },
-   "extensionVersion": {
-    "3.0.1": 774,
-    "2.67.3": 14,
-    "2.69.3": 10,
-    "2.69.0": 9,
-    "2.68.0": 8,
-    "2.69.1": 7,
-    "2.60.1": 6,
-    "2.64.0": 5,
-    "3.0.0": 5,
-    "2.66.4": 5,
-    "Other": 57
    },
    "country": {
     "United States": 321,
@@ -3069,21 +2103,10 @@
     "16.0": 141,
     "Unknown": 118,
     "Other": 5
-   },
-   "debugConnection": {
-    "debugProtocol": 311,
-    "telnet": 31,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 260,
-    "Unknown": 118,
-    "720p": 103
    }
   },
   {
    "date": "2026-10-22",
-   "activeMachines": 899,
    "activeMachines7d": 1941,
    "activeMachines28d": 3316,
    "activeMachines30d": 3415,
@@ -3093,10 +2116,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3769,
-   "debuggingMachines": 384,
-   "startups": 1764,
    "debugSessions": 8446,
-   "remoteControlToggles": 409,
    "editor": {
     "Visual Studio Code": 740,
     "Cursor": 100,
@@ -3111,20 +2131,6 @@
     "Windows": 309,
     "Linux": 85,
     "Other": 1
-   },
-   "extensionVersion": {
-    "3.0.1": 784,
-    "2.67.3": 13,
-    "2.68.0": 10,
-    "2.67.0": 9,
-    "2.69.0": 8,
-    "2.69.3": 6,
-    "3.0.0": 6,
-    "2.60.1": 6,
-    "2.64.0": 5,
-    "2.66.4": 5,
-    "2.69.1": 5,
-    "Other": 50
    },
    "country": {
     "United States": 315,
@@ -3157,21 +2163,10 @@
     "16.0": 160,
     "Unknown": 142,
     "Other": 4
-   },
-   "debugConnection": {
-    "debugProtocol": 352,
-    "telnet": 41,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 290,
-    "Unknown": 142,
-    "720p": 113
    }
   },
   {
    "date": "2026-10-23",
-   "activeMachines": 863,
    "activeMachines7d": 1943,
    "activeMachines28d": 3332,
    "activeMachines30d": 3413,
@@ -3181,10 +2176,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3803,
-   "debuggingMachines": 346,
-   "startups": 1648,
    "debugSessions": 7916,
-   "remoteControlToggles": 271,
    "editor": {
     "Visual Studio Code": 725,
     "Cursor": 97,
@@ -3197,17 +2189,6 @@
     "macOS": 491,
     "Windows": 292,
     "Linux": 84
-   },
-   "extensionVersion": {
-    "3.0.1": 754,
-    "2.67.3": 12,
-    "2.68.0": 9,
-    "2.69.1": 8,
-    "2.67.0": 8,
-    "2.69.3": 7,
-    "2.69.0": 6,
-    "3.0.0": 6,
-    "Other": 63
    },
    "country": {
     "United States": 298,
@@ -3241,20 +2222,10 @@
     "15.3": 220,
     "16.0": 139,
     "Unknown": 135
-   },
-   "debugConnection": {
-    "debugProtocol": 325,
-    "telnet": 30
-   },
-   "resolution": {
-    "1080p": 262,
-    "Unknown": 135,
-    "720p": 98
    }
   },
   {
    "date": "2026-10-24",
-   "activeMachines": 238,
    "activeMachines7d": 1928,
    "activeMachines28d": 3311,
    "activeMachines30d": 3385,
@@ -3264,10 +2235,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3818,
-   "debuggingMachines": 53,
-   "startups": 458,
    "debugSessions": 1339,
-   "remoteControlToggles": 42,
    "editor": {
     "Visual Studio Code": 199,
     "Cursor": 25,
@@ -3278,10 +2246,6 @@
     "Windows": 122,
     "macOS": 96,
     "Linux": 22
-   },
-   "extensionVersion": {
-    "3.0.1": 215,
-    "Other": 23
    },
    "country": {
     "United States": 76,
@@ -3299,20 +2263,10 @@
     "Unknown": 22,
     "16.0": 15,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 47,
-    "telnet": 6
-   },
-   "resolution": {
-    "1080p": 37,
-    "Unknown": 22,
-    "720p": 17
    }
   },
   {
    "date": "2026-10-25",
-   "activeMachines": 260,
    "activeMachines7d": 1941,
    "activeMachines28d": 3304,
    "activeMachines30d": 3380,
@@ -3322,10 +2276,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3843,
-   "debuggingMachines": 50,
-   "startups": 421,
    "debugSessions": 1300,
-   "remoteControlToggles": 18,
    "editor": {
     "Visual Studio Code": 230,
     "Cursor": 15,
@@ -3336,10 +2287,6 @@
     "macOS": 121,
     "Windows": 113,
     "Linux": 26
-   },
-   "extensionVersion": {
-    "3.0.1": 230,
-    "Other": 30
    },
    "country": {
     "United States": 78,
@@ -3360,20 +2307,10 @@
     "15.3": 29,
     "16.0": 19,
     "Unknown": 14
-   },
-   "debugConnection": {
-    "debugProtocol": 47,
-    "telnet": 5
-   },
-   "resolution": {
-    "1080p": 38,
-    "Unknown": 14,
-    "720p": 10
    }
   },
   {
    "date": "2026-10-26",
-   "activeMachines": 891,
    "activeMachines7d": 1936,
    "activeMachines28d": 3299,
    "activeMachines30d": 3385,
@@ -3383,10 +2320,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3879,
-   "debuggingMachines": 340,
-   "startups": 1752,
    "debugSessions": 7215,
-   "remoteControlToggles": 276,
    "editor": {
     "Visual Studio Code": 728,
     "Cursor": 106,
@@ -3399,18 +2333,6 @@
     "macOS": 505,
     "Windows": 295,
     "Linux": 98
-   },
-   "extensionVersion": {
-    "3.0.1": 782,
-    "2.67.3": 10,
-    "2.69.0": 9,
-    "3.0.0": 8,
-    "2.67.0": 8,
-    "2.60.1": 7,
-    "2.68.0": 7,
-    "2.69.1": 5,
-    "2.66.4": 5,
-    "Other": 57
    },
    "country": {
     "United States": 289,
@@ -3440,20 +2362,10 @@
     "16.0": 135,
     "Unknown": 127,
     "Other": 3
-   },
-   "debugConnection": {
-    "debugProtocol": 310,
-    "telnet": 42
-   },
-   "resolution": {
-    "1080p": 275,
-    "Unknown": 127,
-    "720p": 87
    }
   },
   {
    "date": "2026-10-27",
-   "activeMachines": 884,
    "activeMachines7d": 1924,
    "activeMachines28d": 3273,
    "activeMachines30d": 3387,
@@ -3463,10 +2375,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3906,
-   "debuggingMachines": 348,
-   "startups": 1674,
    "debugSessions": 8055,
-   "remoteControlToggles": 272,
    "editor": {
     "Visual Studio Code": 738,
     "Cursor": 104,
@@ -3480,17 +2389,6 @@
     "Windows": 310,
     "Linux": 87,
     "Other": 1
-   },
-   "extensionVersion": {
-    "3.0.1": 771,
-    "2.67.0": 12,
-    "2.68.0": 9,
-    "2.67.3": 8,
-    "2.69.0": 7,
-    "2.69.1": 5,
-    "2.60.1": 5,
-    "3.0.0": 5,
-    "Other": 65
    },
    "country": {
     "United States": 304,
@@ -3523,20 +2421,10 @@
     "Unknown": 142,
     "16.0": 134,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 324,
-    "telnet": 35
-   },
-   "resolution": {
-    "1080p": 275,
-    "Unknown": 142,
-    "720p": 89
    }
   },
   {
    "date": "2026-10-28",
-   "activeMachines": 884,
    "activeMachines7d": 1931,
    "activeMachines28d": 3254,
    "activeMachines30d": 3367,
@@ -3546,10 +2434,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3929,
-   "debuggingMachines": 349,
-   "startups": 1728,
    "debugSessions": 7387,
-   "remoteControlToggles": 361,
    "editor": {
     "Visual Studio Code": 734,
     "Cursor": 104,
@@ -3562,16 +2447,6 @@
     "macOS": 486,
     "Windows": 318,
     "Linux": 89
-   },
-   "extensionVersion": {
-    "3.0.1": 771,
-    "2.67.3": 10,
-    "2.68.0": 9,
-    "2.67.0": 9,
-    "2.60.1": 8,
-    "2.69.0": 6,
-    "2.69.3": 5,
-    "Other": 73
    },
    "country": {
     "United States": 286,
@@ -3603,21 +2478,10 @@
     "16.0": 137,
     "Unknown": 131,
     "Other": 2
-   },
-   "debugConnection": {
-    "debugProtocol": 318,
-    "telnet": 38,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 266,
-    "Unknown": 131,
-    "720p": 99
    }
   },
   {
    "date": "2026-10-29",
-   "activeMachines": 903,
    "activeMachines7d": 1954,
    "activeMachines28d": 3278,
    "activeMachines30d": 3378,
@@ -3627,10 +2491,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 3988,
-   "debuggingMachines": 338,
-   "startups": 1751,
    "debugSessions": 7237,
-   "remoteControlToggles": 337,
    "editor": {
     "Visual Studio Code": 749,
     "Cursor": 103,
@@ -3643,16 +2504,6 @@
     "macOS": 508,
     "Windows": 309,
     "Linux": 91
-   },
-   "extensionVersion": {
-    "3.0.1": 793,
-    "2.68.0": 11,
-    "2.67.0": 10,
-    "2.67.3": 9,
-    "2.60.1": 8,
-    "2.69.3": 7,
-    "2.66.4": 5,
-    "Other": 72
    },
    "country": {
     "United States": 315,
@@ -3682,20 +2533,10 @@
     "16.0": 144,
     "Unknown": 119,
     "Other": 3
-   },
-   "debugConnection": {
-    "debugProtocol": 309,
-    "telnet": 36
-   },
-   "resolution": {
-    "1080p": 266,
-    "Unknown": 119,
-    "720p": 94
    }
   },
   {
    "date": "2026-10-30",
-   "activeMachines": 811,
    "activeMachines7d": 1954,
    "activeMachines28d": 3289,
    "activeMachines30d": 3377,
@@ -3705,10 +2546,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4028,
-   "debuggingMachines": 301,
-   "startups": 1485,
    "debugSessions": 5963,
-   "remoteControlToggles": 320,
    "editor": {
     "Visual Studio Code": 684,
     "Cursor": 81,
@@ -3721,15 +2559,6 @@
     "macOS": 439,
     "Windows": 309,
     "Linux": 65
-   },
-   "extensionVersion": {
-    "3.0.1": 710,
-    "2.68.0": 9,
-    "2.67.0": 8,
-    "2.67.3": 8,
-    "2.60.1": 8,
-    "2.69.0": 7,
-    "Other": 63
    },
    "country": {
     "United States": 267,
@@ -3760,21 +2589,10 @@
     "16.0": 131,
     "Unknown": 105,
     "Other": 3
-   },
-   "debugConnection": {
-    "debugProtocol": 278,
-    "telnet": 30,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 238,
-    "Unknown": 105,
-    "720p": 84
    }
   },
   {
    "date": "2026-10-31",
-   "activeMachines": 244,
    "activeMachines7d": 1946,
    "activeMachines28d": 3282,
    "activeMachines30d": 3345,
@@ -3784,10 +2602,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4041,
-   "debuggingMachines": 61,
-   "startups": 396,
    "debugSessions": 926,
-   "remoteControlToggles": 39,
    "editor": {
     "Visual Studio Code": 213,
     "Antigravity IDE": 14,
@@ -3798,10 +2613,6 @@
     "Windows": 134,
     "macOS": 84,
     "Linux": 26
-   },
-   "extensionVersion": {
-    "3.0.1": 224,
-    "Other": 21
    },
    "country": {
     "United States": 84,
@@ -3817,20 +2628,10 @@
     "15.3": 36,
     "16.0": 23,
     "Unknown": 22
-   },
-   "debugConnection": {
-    "debugProtocol": 54,
-    "telnet": 7
-   },
-   "resolution": {
-    "1080p": 40,
-    "Unknown": 22,
-    "720p": 19
    }
   },
   {
    "date": "2026-11-01",
-   "activeMachines": 232,
    "activeMachines7d": 1931,
    "activeMachines28d": 3290,
    "activeMachines30d": 3330,
@@ -3840,10 +2641,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4061,
-   "debuggingMachines": 51,
-   "startups": 379,
    "debugSessions": 1096,
-   "remoteControlToggles": 63,
    "editor": {
     "Visual Studio Code": 199,
     "Cursor": 19,
@@ -3854,11 +2652,6 @@
     "Windows": 110,
     "macOS": 103,
     "Linux": 19
-   },
-   "extensionVersion": {
-    "3.0.1": 203,
-    "2.68.0": 5,
-    "Other": 25
    },
    "country": {
     "United States": 77,
@@ -3875,20 +2668,10 @@
     "15.3": 30,
     "16.0": 20,
     "Unknown": 18
-   },
-   "debugConnection": {
-    "debugProtocol": 45,
-    "telnet": 12
-   },
-   "resolution": {
-    "1080p": 33,
-    "720p": 18,
-    "Unknown": 18
    }
   },
   {
    "date": "2026-11-02",
-   "activeMachines": 850,
    "activeMachines7d": 1946,
    "activeMachines28d": 3273,
    "activeMachines30d": 3357,
@@ -3898,10 +2681,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4095,
-   "debuggingMachines": 324,
-   "startups": 1719,
    "debugSessions": 7277,
-   "remoteControlToggles": 321,
    "editor": {
     "Visual Studio Code": 696,
     "Cursor": 101,
@@ -3914,17 +2694,6 @@
     "macOS": 470,
     "Windows": 291,
     "Linux": 92
-   },
-   "extensionVersion": {
-    "3.0.1": 741,
-    "2.67.0": 9,
-    "2.67.3": 7,
-    "2.69.0": 6,
-    "2.68.0": 5,
-    "2.66.4": 5,
-    "2.69.1": 5,
-    "2.60.1": 5,
-    "Other": 73
    },
    "country": {
     "United States": 294,
@@ -3955,21 +2724,10 @@
     "16.0": 125,
     "Unknown": 123,
     "Other": 2
-   },
-   "debugConnection": {
-    "debugProtocol": 289,
-    "telnet": 43,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 256,
-    "Unknown": 123,
-    "720p": 84
    }
   },
   {
    "date": "2026-11-03",
-   "activeMachines": 959,
    "activeMachines7d": 1988,
    "activeMachines28d": 3279,
    "activeMachines30d": 3389,
@@ -3979,10 +2737,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4138,
-   "debuggingMachines": 378,
-   "startups": 1930,
    "debugSessions": 8607,
-   "remoteControlToggles": 356,
    "editor": {
     "Visual Studio Code": 804,
     "Cursor": 107,
@@ -3995,17 +2750,6 @@
     "macOS": 534,
     "Windows": 336,
     "Linux": 93
-   },
-   "extensionVersion": {
-    "3.0.1": 839,
-    "2.67.3": 10,
-    "2.67.0": 9,
-    "2.69.0": 8,
-    "2.63.4": 5,
-    "2.68.0": 5,
-    "2.60.1": 5,
-    "2.66.4": 5,
-    "Other": 75
    },
    "country": {
     "United States": 332,
@@ -4036,21 +2780,10 @@
     "16.0": 153,
     "Unknown": 140,
     "Other": 8
-   },
-   "debugConnection": {
-    "debugProtocol": 344,
-    "telnet": 42,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 284,
-    "Unknown": 140,
-    "720p": 108
    }
   },
   {
    "date": "2026-11-04",
-   "activeMachines": 912,
    "activeMachines7d": 1994,
    "activeMachines28d": 3282,
    "activeMachines30d": 3360,
@@ -4060,10 +2793,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4162,
-   "debuggingMachines": 352,
-   "startups": 1867,
    "debugSessions": 7975,
-   "remoteControlToggles": 318,
    "editor": {
     "Visual Studio Code": 758,
     "Cursor": 103,
@@ -4076,16 +2806,6 @@
     "macOS": 494,
     "Windows": 344,
     "Linux": 76
-   },
-   "extensionVersion": {
-    "3.0.1": 803,
-    "2.67.0": 11,
-    "2.67.3": 9,
-    "2.66.4": 7,
-    "2.60.1": 7,
-    "2.68.0": 6,
-    "2.69.1": 5,
-    "Other": 73
    },
    "country": {
     "United States": 288,
@@ -4122,21 +2842,10 @@
     "16.0": 142,
     "Unknown": 131,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 314,
-    "telnet": 46,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 269,
-    "Unknown": 131,
-    "720p": 101
    }
   },
   {
    "date": "2026-11-05",
-   "activeMachines": 847,
    "activeMachines7d": 1981,
    "activeMachines28d": 3270,
    "activeMachines30d": 3357,
@@ -4146,10 +2855,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4189,
-   "debuggingMachines": 343,
-   "startups": 1676,
    "debugSessions": 7273,
-   "remoteControlToggles": 428,
    "editor": {
     "Visual Studio Code": 706,
     "Cursor": 99,
@@ -4162,15 +2868,6 @@
     "macOS": 467,
     "Windows": 309,
     "Linux": 74
-   },
-   "extensionVersion": {
-    "3.0.1": 744,
-    "2.67.0": 9,
-    "2.69.0": 7,
-    "2.67.3": 6,
-    "3.0.0": 6,
-    "2.68.0": 5,
-    "Other": 73
    },
    "country": {
     "United States": 292,
@@ -4198,21 +2895,10 @@
     "15.3": 213,
     "16.0": 151,
     "Unknown": 132
-   },
-   "debugConnection": {
-    "debugProtocol": 314,
-    "telnet": 38,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 263,
-    "Unknown": 132,
-    "720p": 94
    }
   },
   {
    "date": "2026-11-06",
-   "activeMachines": 822,
    "activeMachines7d": 1953,
    "activeMachines28d": 3280,
    "activeMachines30d": 3364,
@@ -4222,10 +2908,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4214,
-   "debuggingMachines": 316,
-   "startups": 1513,
    "debugSessions": 5893,
-   "remoteControlToggles": 205,
    "editor": {
     "Visual Studio Code": 706,
     "Cursor": 75,
@@ -4238,12 +2921,6 @@
     "macOS": 449,
     "Windows": 305,
     "Linux": 72
-   },
-   "extensionVersion": {
-    "3.0.1": 722,
-    "2.67.3": 8,
-    "2.67.0": 7,
-    "Other": 88
    },
    "country": {
     "United States": 284,
@@ -4275,21 +2952,10 @@
     "16.0": 136,
     "Unknown": 117,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 291,
-    "telnet": 30,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 247,
-    "Unknown": 117,
-    "720p": 83
    }
   },
   {
    "date": "2026-11-07",
-   "activeMachines": 259,
    "activeMachines7d": 1952,
    "activeMachines28d": 3277,
    "activeMachines30d": 3338,
@@ -4299,10 +2965,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4232,
-   "debuggingMachines": 47,
-   "startups": 449,
    "debugSessions": 1206,
-   "remoteControlToggles": 29,
    "editor": {
     "Visual Studio Code": 227,
     "Cursor": 23,
@@ -4313,10 +2976,6 @@
     "Windows": 125,
     "macOS": 116,
     "Linux": 18
-   },
-   "extensionVersion": {
-    "3.0.1": 232,
-    "Other": 29
    },
    "country": {
     "United States": 90,
@@ -4332,21 +2991,10 @@
     "15.3": 26,
     "16.0": 22,
     "Unknown": 14
-   },
-   "debugConnection": {
-    "debugProtocol": 41,
-    "telnet": 5,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 28,
-    "720p": 21,
-    "Unknown": 14
    }
   },
   {
    "date": "2026-11-08",
-   "activeMachines": 208,
    "activeMachines7d": 1943,
    "activeMachines28d": 3269,
    "activeMachines30d": 3328,
@@ -4356,10 +3004,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4250,
-   "debuggingMachines": 41,
-   "startups": 383,
    "debugSessions": 1272,
-   "remoteControlToggles": 42,
    "editor": {
     "Visual Studio Code": 189,
     "Antigravity IDE": 8,
@@ -4370,10 +3015,6 @@
     "Windows": 109,
     "macOS": 76,
     "Linux": 24
-   },
-   "extensionVersion": {
-    "3.0.1": 192,
-    "Other": 18
    },
    "country": {
     "United States": 79,
@@ -4390,20 +3031,10 @@
     "15.3": 23,
     "Unknown": 18,
     "16.0": 18
-   },
-   "debugConnection": {
-    "debugProtocol": 39,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 26,
-    "720p": 19,
-    "Unknown": 18
    }
   },
   {
    "date": "2026-11-09",
-   "activeMachines": 737,
    "activeMachines7d": 1929,
    "activeMachines28d": 3261,
    "activeMachines30d": 3350,
@@ -4413,10 +3044,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4289,
-   "debuggingMachines": 251,
-   "startups": 1449,
    "debugSessions": 5369,
-   "remoteControlToggles": 190,
    "editor": {
     "Visual Studio Code": 602,
     "Cursor": 92,
@@ -4429,14 +3057,6 @@
     "macOS": 420,
     "Windows": 247,
     "Linux": 71
-   },
-   "extensionVersion": {
-    "3.0.1": 650,
-    "2.67.3": 8,
-    "2.67.0": 6,
-    "3.0.0": 5,
-    "2.60.1": 5,
-    "Other": 64
    },
    "country": {
     "United States": 266,
@@ -4468,20 +3088,10 @@
     "Unknown": 83,
     "15.2": 5,
     "Other": 2
-   },
-   "debugConnection": {
-    "debugProtocol": 226,
-    "telnet": 27
-   },
-   "resolution": {
-    "1080p": 185,
-    "Unknown": 83,
-    "720p": 72
    }
   },
   {
    "date": "2026-11-10",
-   "activeMachines": 849,
    "activeMachines7d": 1936,
    "activeMachines28d": 3252,
    "activeMachines30d": 3373,
@@ -4491,10 +3101,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4325,
-   "debuggingMachines": 309,
-   "startups": 1549,
    "debugSessions": 5947,
-   "remoteControlToggles": 240,
    "editor": {
     "Visual Studio Code": 704,
     "Cursor": 100,
@@ -4508,15 +3115,6 @@
     "Windows": 306,
     "Linux": 86,
     "Other": 1
-   },
-   "extensionVersion": {
-    "3.0.1": 750,
-    "2.60.1": 11,
-    "2.67.0": 8,
-    "2.67.3": 7,
-    "2.68.0": 6,
-    "2.66.3": 6,
-    "Other": 67
    },
    "country": {
     "United States": 316,
@@ -4550,21 +3148,10 @@
     "16.0": 128,
     "Unknown": 90,
     "Other": 4
-   },
-   "debugConnection": {
-    "debugProtocol": 282,
-    "telnet": 33,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 232,
-    "Unknown": 90,
-    "720p": 87
    }
   },
   {
    "date": "2026-11-11",
-   "activeMachines": 832,
    "activeMachines7d": 1902,
    "activeMachines28d": 3240,
    "activeMachines30d": 3350,
@@ -4574,10 +3161,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4343,
-   "debuggingMachines": 280,
-   "startups": 1628,
    "debugSessions": 5762,
-   "remoteControlToggles": 215,
    "editor": {
     "Visual Studio Code": 683,
     "Cursor": 101,
@@ -4591,14 +3175,6 @@
     "Windows": 299,
     "Linux": 80,
     "Other": 1
-   },
-   "extensionVersion": {
-    "3.0.1": 747,
-    "2.67.0": 10,
-    "2.67.3": 7,
-    "2.68.0": 6,
-    "2.60.1": 5,
-    "Other": 59
    },
    "country": {
     "United States": 301,
@@ -4625,20 +3201,10 @@
     "15.3": 133,
     "Unknown": 106,
     "Other": 3
-   },
-   "debugConnection": {
-    "debugProtocol": 257,
-    "telnet": 28
-   },
-   "resolution": {
-    "1080p": 208,
-    "Unknown": 106,
-    "720p": 86
    }
   },
   {
    "date": "2026-11-12",
-   "activeMachines": 904,
    "activeMachines7d": 1914,
    "activeMachines28d": 3241,
    "activeMachines30d": 3346,
@@ -4648,10 +3214,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4383,
-   "debuggingMachines": 343,
-   "startups": 1756,
    "debugSessions": 6599,
-   "remoteControlToggles": 308,
    "editor": {
     "Visual Studio Code": 751,
     "Cursor": 103,
@@ -4665,17 +3228,6 @@
     "Windows": 336,
     "Linux": 82,
     "Other": 1
-   },
-   "extensionVersion": {
-    "3.0.1": 798,
-    "2.67.0": 10,
-    "2.67.3": 9,
-    "3.0.0": 7,
-    "2.69.0": 6,
-    "2.66.4": 5,
-    "2.68.0": 5,
-    "2.60.1": 5,
-    "Other": 63
    },
    "country": {
     "United States": 295,
@@ -4707,21 +3259,10 @@
     "Unknown": 135,
     "15.3": 75,
     "Other": 5
-   },
-   "debugConnection": {
-    "debugProtocol": 310,
-    "telnet": 35,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 263,
-    "Unknown": 135,
-    "720p": 94
    }
   },
   {
    "date": "2026-11-13",
-   "activeMachines": 816,
    "activeMachines7d": 1923,
    "activeMachines28d": 3241,
    "activeMachines30d": 3348,
@@ -4731,10 +3272,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4419,
-   "debuggingMachines": 306,
-   "startups": 1484,
    "debugSessions": 6470,
-   "remoteControlToggles": 227,
    "editor": {
     "Visual Studio Code": 669,
     "Cursor": 96,
@@ -4748,15 +3286,6 @@
     "macOS": 428,
     "Windows": 321,
     "Linux": 68
-   },
-   "extensionVersion": {
-    "3.0.1": 728,
-    "2.67.0": 8,
-    "2.67.3": 7,
-    "2.60.1": 6,
-    "3.0.0": 6,
-    "2.68.0": 5,
-    "Other": 58
    },
    "country": {
     "United States": 249,
@@ -4788,21 +3317,10 @@
     "Unknown": 119,
     "15.3": 60,
     "Other": 2
-   },
-   "debugConnection": {
-    "debugProtocol": 278,
-    "telnet": 35,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 229,
-    "Unknown": 119,
-    "720p": 95
    }
   },
   {
    "date": "2026-11-14",
-   "activeMachines": 277,
    "activeMachines7d": 1928,
    "activeMachines28d": 3240,
    "activeMachines30d": 3320,
@@ -4812,10 +3330,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4436,
-   "debuggingMachines": 54,
-   "startups": 487,
    "debugSessions": 1054,
-   "remoteControlToggles": 49,
    "editor": {
     "Visual Studio Code": 238,
     "Cursor": 17,
@@ -4827,10 +3342,6 @@
     "Windows": 135,
     "macOS": 112,
     "Linux": 30
-   },
-   "extensionVersion": {
-    "3.0.1": 253,
-    "Other": 25
    },
    "country": {
     "United States": 86,
@@ -4852,20 +3363,10 @@
     "16.0": 47,
     "Unknown": 17,
     "15.3": 8
-   },
-   "debugConnection": {
-    "debugProtocol": 49,
-    "telnet": 6
-   },
-   "resolution": {
-    "1080p": 39,
-    "720p": 21,
-    "Unknown": 17
    }
   },
   {
    "date": "2026-11-15",
-   "activeMachines": 234,
    "activeMachines7d": 1937,
    "activeMachines28d": 3253,
    "activeMachines30d": 3302,
@@ -4875,10 +3376,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4459,
-   "debuggingMachines": 47,
-   "startups": 383,
    "debugSessions": 778,
-   "remoteControlToggles": 4,
    "editor": {
     "Visual Studio Code": 196,
     "Cursor": 17,
@@ -4890,10 +3388,6 @@
     "Windows": 110,
     "macOS": 99,
     "Linux": 26
-   },
-   "extensionVersion": {
-    "3.0.1": 218,
-    "Other": 16
    },
    "country": {
     "United States": 83,
@@ -4910,21 +3404,10 @@
     "16.0": 40,
     "Unknown": 19,
     "15.3": 5
-   },
-   "debugConnection": {
-    "debugProtocol": 42,
-    "telnet": 5,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 32,
-    "Unknown": 19,
-    "720p": 15
    }
   },
   {
    "date": "2026-11-16",
-   "activeMachines": 823,
    "activeMachines7d": 1934,
    "activeMachines28d": 3238,
    "activeMachines30d": 3312,
@@ -4934,10 +3417,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4489,
-   "debuggingMachines": 300,
-   "startups": 1626,
    "debugSessions": 6145,
-   "remoteControlToggles": 236,
    "editor": {
     "Visual Studio Code": 672,
     "Cursor": 101,
@@ -4950,17 +3430,6 @@
     "macOS": 448,
     "Windows": 289,
     "Linux": 89
-   },
-   "extensionVersion": {
-    "3.0.1": 722,
-    "2.67.0": 10,
-    "2.67.3": 7,
-    "2.69.0": 7,
-    "2.66.4": 6,
-    "2.68.0": 6,
-    "2.64.0": 5,
-    "2.60.1": 5,
-    "Other": 57
    },
    "country": {
     "United States": 260,
@@ -4990,21 +3459,10 @@
     "Unknown": 103,
     "15.3": 33,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 277,
-    "telnet": 28,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 236,
-    "Unknown": 103,
-    "720p": 82
    }
   },
   {
    "date": "2026-11-17",
-   "activeMachines": 876,
    "activeMachines7d": 1957,
    "activeMachines28d": 3243,
    "activeMachines30d": 3341,
@@ -5014,10 +3472,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4517,
-   "debuggingMachines": 317,
-   "startups": 1568,
    "debugSessions": 7289,
-   "remoteControlToggles": 280,
    "editor": {
     "Visual Studio Code": 715,
     "Cursor": 103,
@@ -5030,16 +3485,6 @@
     "macOS": 484,
     "Windows": 316,
     "Linux": 78
-   },
-   "extensionVersion": {
-    "3.0.1": 777,
-    "2.67.0": 11,
-    "2.68.0": 7,
-    "2.67.3": 7,
-    "2.69.0": 5,
-    "2.60.1": 5,
-    "2.54.0": 5,
-    "Other": 62
    },
    "country": {
     "United States": 286,
@@ -5070,21 +3515,10 @@
     "Unknown": 129,
     "15.3": 26,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 291,
-    "telnet": 30,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 242,
-    "Unknown": 129,
-    "720p": 90
    }
   },
   {
    "date": "2026-11-18",
-   "activeMachines": 853,
    "activeMachines7d": 1974,
    "activeMachines28d": 3246,
    "activeMachines30d": 3336,
@@ -5094,10 +3528,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4550,
-   "debuggingMachines": 311,
-   "startups": 1647,
    "debugSessions": 6796,
-   "remoteControlToggles": 251,
    "editor": {
     "Visual Studio Code": 699,
     "Cursor": 100,
@@ -5110,16 +3541,6 @@
     "macOS": 475,
     "Windows": 294,
     "Linux": 86
-   },
-   "extensionVersion": {
-    "3.0.1": 748,
-    "2.67.3": 8,
-    "2.60.1": 7,
-    "2.67.0": 6,
-    "2.68.0": 6,
-    "3.0.0": 5,
-    "2.69.0": 5,
-    "Other": 71
    },
    "country": {
     "United States": 287,
@@ -5148,21 +3569,10 @@
     "Unknown": 131,
     "15.3": 15,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 279,
-    "telnet": 36,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 243,
-    "Unknown": 131,
-    "720p": 79
    }
   },
   {
    "date": "2026-11-19",
-   "activeMachines": 842,
    "activeMachines7d": 1944,
    "activeMachines28d": 3244,
    "activeMachines30d": 3340,
@@ -5172,10 +3582,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4582,
-   "debuggingMachines": 313,
-   "startups": 1619,
    "debugSessions": 6311,
-   "remoteControlToggles": 275,
    "editor": {
     "Visual Studio Code": 706,
     "Cursor": 80,
@@ -5188,15 +3595,6 @@
     "macOS": 445,
     "Windows": 306,
     "Linux": 93
-   },
-   "extensionVersion": {
-    "3.0.1": 751,
-    "2.67.3": 7,
-    "2.67.0": 7,
-    "2.68.0": 6,
-    "2.60.1": 6,
-    "2.54.0": 5,
-    "Other": 65
    },
    "country": {
     "United States": 285,
@@ -5227,21 +3625,10 @@
     "Unknown": 132,
     "15.3": 8,
     "Other": 3
-   },
-   "debugConnection": {
-    "debugProtocol": 287,
-    "telnet": 33,
-    "Other": 3
-   },
-   "resolution": {
-    "1080p": 242,
-    "Unknown": 132,
-    "720p": 87
    }
   },
   {
    "date": "2026-11-20",
-   "activeMachines": 728,
    "activeMachines7d": 1904,
    "activeMachines28d": 3220,
    "activeMachines30d": 3317,
@@ -5251,10 +3638,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4597,
-   "debuggingMachines": 277,
-   "startups": 1259,
    "debugSessions": 5778,
-   "remoteControlToggles": 190,
    "editor": {
     "Visual Studio Code": 596,
     "Cursor": 84,
@@ -5267,12 +3651,6 @@
     "macOS": 401,
     "Windows": 268,
     "Linux": 62
-   },
-   "extensionVersion": {
-    "3.0.1": 652,
-    "2.67.3": 9,
-    "2.67.0": 7,
-    "Other": 63
    },
    "country": {
     "United States": 237,
@@ -5301,21 +3679,10 @@
     "16.0": 270,
     "Unknown": 92,
     "Other": 4
-   },
-   "debugConnection": {
-    "debugProtocol": 256,
-    "telnet": 24,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 212,
-    "Unknown": 92,
-    "720p": 78
    }
   },
   {
    "date": "2026-11-21",
-   "activeMachines": 285,
    "activeMachines7d": 1896,
    "activeMachines28d": 3228,
    "activeMachines30d": 3294,
@@ -5325,10 +3692,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4614,
-   "debuggingMachines": 56,
-   "startups": 499,
    "debugSessions": 1327,
-   "remoteControlToggles": 37,
    "editor": {
     "Visual Studio Code": 233,
     "Cursor": 33,
@@ -5340,10 +3704,6 @@
     "macOS": 132,
     "Windows": 127,
     "Linux": 26
-   },
-   "extensionVersion": {
-    "3.0.1": 253,
-    "Other": 32
    },
    "country": {
     "United States": 99,
@@ -5360,21 +3720,10 @@
    "rokuOs": {
     "16.0": 52,
     "Unknown": 21
-   },
-   "debugConnection": {
-    "debugProtocol": 46,
-    "telnet": 11,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 38,
-    "Unknown": 21,
-    "720p": 18
    }
   },
   {
    "date": "2026-11-22",
-   "activeMachines": 211,
    "activeMachines7d": 1882,
    "activeMachines28d": 3218,
    "activeMachines30d": 3274,
@@ -5384,10 +3733,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4630,
-   "debuggingMachines": 47,
-   "startups": 411,
    "debugSessions": 1094,
-   "remoteControlToggles": 25,
    "editor": {
     "Visual Studio Code": 175,
     "Cursor": 17,
@@ -5399,10 +3745,6 @@
     "Windows": 99,
     "macOS": 89,
     "Linux": 24
-   },
-   "extensionVersion": {
-    "3.0.1": 192,
-    "Other": 20
    },
    "country": {
     "United States": 76,
@@ -5418,20 +3760,10 @@
     "16.0": 45,
     "Unknown": 19,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 41,
-    "telnet": 7
-   },
-   "resolution": {
-    "1080p": 31,
-    "Unknown": 19,
-    "720p": 15
    }
   },
   {
    "date": "2026-11-23",
-   "activeMachines": 851,
    "activeMachines7d": 1902,
    "activeMachines28d": 3231,
    "activeMachines30d": 3307,
@@ -5441,10 +3773,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4658,
-   "debuggingMachines": 312,
-   "startups": 1654,
    "debugSessions": 6260,
-   "remoteControlToggles": 239,
    "editor": {
     "Visual Studio Code": 703,
     "Cursor": 108,
@@ -5457,13 +3786,6 @@
     "macOS": 444,
     "Windows": 326,
     "Linux": 82
-   },
-   "extensionVersion": {
-    "3.0.1": 759,
-    "2.68.0": 6,
-    "2.67.0": 5,
-    "2.66.3": 5,
-    "Other": 77
    },
    "country": {
     "United States": 252,
@@ -5497,21 +3819,10 @@
     "Unknown": 118,
     "15.3": 12,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 281,
-    "telnet": 35,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 235,
-    "Unknown": 118,
-    "720p": 93
    }
   },
   {
    "date": "2026-11-24",
-   "activeMachines": 831,
    "activeMachines7d": 1878,
    "activeMachines28d": 3236,
    "activeMachines30d": 3311,
@@ -5521,10 +3832,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4678,
-   "debuggingMachines": 305,
-   "startups": 1560,
    "debugSessions": 6766,
-   "remoteControlToggles": 200,
    "editor": {
     "Visual Studio Code": 674,
     "Cursor": 110,
@@ -5537,15 +3845,6 @@
     "macOS": 452,
     "Windows": 312,
     "Linux": 70
-   },
-   "extensionVersion": {
-    "3.0.1": 741,
-    "2.67.3": 7,
-    "2.69.0": 5,
-    "2.67.0": 5,
-    "2.66.4": 5,
-    "2.60.1": 5,
-    "Other": 64
    },
    "country": {
     "United States": 258,
@@ -5578,21 +3877,10 @@
     "16.1": 11,
     "15.3": 6,
     "Other": 2
-   },
-   "debugConnection": {
-    "debugProtocol": 277,
-    "telnet": 29,
-    "Other": 3
-   },
-   "resolution": {
-    "1080p": 233,
-    "Unknown": 110,
-    "720p": 88
    }
   },
   {
    "date": "2026-11-25",
-   "activeMachines": 768,
    "activeMachines7d": 1856,
    "activeMachines28d": 3238,
    "activeMachines30d": 3318,
@@ -5602,10 +3890,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4705,
-   "debuggingMachines": 278,
-   "startups": 1505,
    "debugSessions": 6267,
-   "remoteControlToggles": 281,
    "editor": {
     "Visual Studio Code": 641,
     "Cursor": 81,
@@ -5618,14 +3903,6 @@
     "macOS": 426,
     "Windows": 271,
     "Linux": 74
-   },
-   "extensionVersion": {
-    "3.0.1": 683,
-    "2.67.3": 8,
-    "2.60.1": 6,
-    "2.69.0": 5,
-    "2.67.0": 5,
-    "Other": 62
    },
    "country": {
     "United States": 212,
@@ -5657,21 +3934,10 @@
     "15.3": 10,
     "16.1": 8,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 258,
-    "telnet": 28,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 211,
-    "Unknown": 101,
-    "720p": 86
    }
   },
   {
    "date": "2026-11-26",
-   "activeMachines": 671,
    "activeMachines7d": 1794,
    "activeMachines28d": 3227,
    "activeMachines30d": 3315,
@@ -5681,10 +3947,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4729,
-   "debuggingMachines": 248,
-   "startups": 1256,
    "debugSessions": 5494,
-   "remoteControlToggles": 336,
    "editor": {
     "Visual Studio Code": 567,
     "Cursor": 67,
@@ -5696,11 +3959,6 @@
     "macOS": 335,
     "Windows": 273,
     "Linux": 65
-   },
-   "extensionVersion": {
-    "3.0.1": 595,
-    "2.60.1": 7,
-    "Other": 69
    },
    "country": {
     "United States": 145,
@@ -5731,21 +3989,10 @@
     "16.1": 8,
     "15.3": 6,
     "Other": 3
-   },
-   "debugConnection": {
-    "debugProtocol": 226,
-    "telnet": 29,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 184,
-    "Unknown": 107,
-    "720p": 81
    }
   },
   {
    "date": "2026-11-27",
-   "activeMachines": 606,
    "activeMachines7d": 1754,
    "activeMachines28d": 3211,
    "activeMachines30d": 3305,
@@ -5755,10 +4002,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4744,
-   "debuggingMachines": 217,
-   "startups": 1072,
    "debugSessions": 4466,
-   "remoteControlToggles": 260,
    "editor": {
     "Visual Studio Code": 531,
     "Cursor": 45,
@@ -5770,11 +4014,6 @@
     "macOS": 278,
     "Windows": 274,
     "Linux": 55
-   },
-   "extensionVersion": {
-    "3.0.1": 541,
-    "2.60.1": 5,
-    "Other": 61
    },
    "country": {
     "India": 142,
@@ -5806,21 +4045,10 @@
     "16.1": 7,
     "15.3": 5,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 205,
-    "telnet": 16,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 161,
-    "Unknown": 82,
-    "720p": 73
    }
   },
   {
    "date": "2026-11-28",
-   "activeMachines": 213,
    "activeMachines7d": 1748,
    "activeMachines28d": 3207,
    "activeMachines30d": 3277,
@@ -5830,10 +4058,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4755,
-   "debuggingMachines": 41,
-   "startups": 342,
    "debugSessions": 691,
-   "remoteControlToggles": 6,
    "editor": {
     "Visual Studio Code": 184,
     "Cursor": 16,
@@ -5844,10 +4069,6 @@
     "Windows": 116,
     "macOS": 81,
     "Linux": 17
-   },
-   "extensionVersion": {
-    "3.0.1": 187,
-    "Other": 26
    },
    "country": {
     "United States": 72,
@@ -5863,20 +4084,10 @@
     "16.0": 39,
     "Unknown": 16,
     "Other": 2
-   },
-   "debugConnection": {
-    "debugProtocol": 39,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 27,
-    "720p": 17,
-    "Unknown": 16
    }
   },
   {
    "date": "2026-11-29",
-   "activeMachines": 205,
    "activeMachines7d": 1744,
    "activeMachines28d": 3199,
    "activeMachines30d": 3251,
@@ -5886,10 +4097,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4773,
-   "debuggingMachines": 31,
-   "startups": 360,
    "debugSessions": 807,
-   "remoteControlToggles": 6,
    "editor": {
     "Visual Studio Code": 179,
     "Antigravity IDE": 11,
@@ -5900,10 +4108,6 @@
     "Windows": 98,
     "macOS": 94,
     "Linux": 13
-   },
-   "extensionVersion": {
-    "3.0.1": 188,
-    "Other": 17
    },
    "country": {
     "United States": 68,
@@ -5919,20 +4123,10 @@
     "16.0": 26,
     "Unknown": 13,
     "Other": 3
-   },
-   "debugConnection": {
-    "debugProtocol": 25,
-    "telnet": 6
-   },
-   "resolution": {
-    "1080p": 25,
-    "Unknown": 13,
-    "720p": 5
    }
   },
   {
    "date": "2026-11-30",
-   "activeMachines": 841,
    "activeMachines7d": 1780,
    "activeMachines28d": 3217,
    "activeMachines30d": 3292,
@@ -5942,10 +4136,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4807,
-   "debuggingMachines": 273,
-   "startups": 1636,
    "debugSessions": 5644,
-   "remoteControlToggles": 283,
    "editor": {
     "Visual Studio Code": 693,
     "Cursor": 94,
@@ -5958,14 +4149,6 @@
     "macOS": 459,
     "Windows": 303,
     "Linux": 81
-   },
-   "extensionVersion": {
-    "3.0.1": 757,
-    "2.67.3": 7,
-    "2.69.1": 5,
-    "2.60.1": 5,
-    "2.54.0": 5,
-    "Other": 65
    },
    "country": {
     "United States": 285,
@@ -5995,21 +4178,10 @@
     "16.1": 11,
     "15.3": 10,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 248,
-    "telnet": 34,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 203,
-    "Unknown": 107,
-    "720p": 87
    }
   },
   {
    "date": "2026-12-01",
-   "activeMachines": 810,
    "activeMachines7d": 1783,
    "activeMachines28d": 3199,
    "activeMachines30d": 3304,
@@ -6019,10 +4191,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4822,
-   "debuggingMachines": 287,
-   "startups": 1491,
    "debugSessions": 5539,
-   "remoteControlToggles": 188,
    "editor": {
     "Visual Studio Code": 666,
     "Cursor": 98,
@@ -6036,11 +4205,6 @@
     "Windows": 300,
     "Linux": 74,
     "Other": 1
-   },
-   "extensionVersion": {
-    "3.0.1": 728,
-    "2.60.1": 5,
-    "Other": 79
    },
    "country": {
     "United States": 270,
@@ -6070,21 +4234,10 @@
     "16.1": 13,
     "15.3": 7,
     "Other": 4
-   },
-   "debugConnection": {
-    "debugProtocol": 266,
-    "telnet": 22,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 212,
-    "Unknown": 106,
-    "720p": 88
    }
   },
   {
    "date": "2026-12-02",
-   "activeMachines": 791,
    "activeMachines7d": 1782,
    "activeMachines28d": 3172,
    "activeMachines30d": 3289,
@@ -6094,10 +4247,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4837,
-   "debuggingMachines": 294,
-   "startups": 1597,
    "debugSessions": 5918,
-   "remoteControlToggles": 262,
    "editor": {
     "Visual Studio Code": 649,
     "Cursor": 93,
@@ -6110,12 +4260,6 @@
     "macOS": 437,
     "Windows": 283,
     "Linux": 72
-   },
-   "extensionVersion": {
-    "3.0.1": 717,
-    "2.67.3": 5,
-    "2.67.0": 5,
-    "Other": 66
    },
    "country": {
     "United States": 279,
@@ -6150,20 +4294,10 @@
     "16.1": 12,
     "15.3": 6,
     "Other": 4
-   },
-   "debugConnection": {
-    "debugProtocol": 270,
-    "telnet": 29
-   },
-   "resolution": {
-    "1080p": 229,
-    "Unknown": 95,
-    "720p": 87
    }
   },
   {
    "date": "2026-12-03",
-   "activeMachines": 784,
    "activeMachines7d": 1799,
    "activeMachines28d": 3156,
    "activeMachines30d": 3264,
@@ -6173,10 +4307,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4855,
-   "debuggingMachines": 300,
-   "startups": 1460,
    "debugSessions": 6123,
-   "remoteControlToggles": 194,
    "editor": {
     "Visual Studio Code": 662,
     "Cursor": 81,
@@ -6189,12 +4320,6 @@
     "macOS": 418,
     "Windows": 307,
     "Linux": 62
-   },
-   "extensionVersion": {
-    "3.0.1": 704,
-    "2.67.0": 5,
-    "2.54.0": 5,
-    "Other": 72
    },
    "country": {
     "United States": 241,
@@ -6225,21 +4350,10 @@
     "16.1": 22,
     "15.3": 7,
     "Other": 5
-   },
-   "debugConnection": {
-    "debugProtocol": 279,
-    "telnet": 27,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 229,
-    "Unknown": 106,
-    "720p": 91
    }
   },
   {
    "date": "2026-12-04",
-   "activeMachines": 736,
    "activeMachines7d": 1805,
    "activeMachines28d": 3150,
    "activeMachines30d": 3238,
@@ -6249,10 +4363,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4874,
-   "debuggingMachines": 277,
-   "startups": 1275,
    "debugSessions": 5728,
-   "remoteControlToggles": 155,
    "editor": {
     "Visual Studio Code": 620,
     "Cursor": 81,
@@ -6264,14 +4375,6 @@
     "macOS": 394,
     "Windows": 278,
     "Linux": 66
-   },
-   "extensionVersion": {
-    "3.0.1": 649,
-    "2.67.0": 6,
-    "2.54.0": 6,
-    "2.67.3": 6,
-    "2.60.1": 5,
-    "Other": 67
    },
    "country": {
     "United States": 262,
@@ -6301,21 +4404,10 @@
     "Unknown": 114,
     "16.1": 18,
     "Other": 4
-   },
-   "debugConnection": {
-    "debugProtocol": 260,
-    "telnet": 23,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 216,
-    "Unknown": 114,
-    "720p": 79
    }
   },
   {
    "date": "2026-12-05",
-   "activeMachines": 202,
    "activeMachines7d": 1806,
    "activeMachines28d": 3143,
    "activeMachines30d": 3206,
@@ -6325,10 +4417,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4887,
-   "debuggingMachines": 39,
-   "startups": 349,
    "debugSessions": 749,
-   "remoteControlToggles": 12,
    "editor": {
     "Visual Studio Code": 171,
     "Cursor": 18,
@@ -6339,10 +4428,6 @@
     "Windows": 100,
     "macOS": 85,
     "Linux": 17
-   },
-   "extensionVersion": {
-    "3.0.1": 183,
-    "Other": 21
    },
    "country": {
     "United States": 76,
@@ -6359,20 +4444,10 @@
     "16.0": 33,
     "Unknown": 14,
     "Other": 5
-   },
-   "debugConnection": {
-    "debugProtocol": 35,
-    "telnet": 5
-   },
-   "resolution": {
-    "1080p": 24,
-    "720p": 14,
-    "Unknown": 14
    }
   },
   {
    "date": "2026-12-06",
-   "activeMachines": 239,
    "activeMachines7d": 1809,
    "activeMachines28d": 3142,
    "activeMachines30d": 3192,
@@ -6382,10 +4457,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4902,
-   "debuggingMachines": 42,
-   "startups": 379,
    "debugSessions": 573,
-   "remoteControlToggles": 11,
    "editor": {
     "Visual Studio Code": 215,
     "Cursor": 10,
@@ -6396,10 +4468,6 @@
     "Windows": 114,
     "macOS": 98,
     "Linux": 28
-   },
-   "extensionVersion": {
-    "3.0.1": 223,
-    "Other": 17
    },
    "country": {
     "United States": 82,
@@ -6415,20 +4483,10 @@
     "16.0": 35,
     "Unknown": 14,
     "Other": 3
-   },
-   "debugConnection": {
-    "debugProtocol": 36,
-    "telnet": 6
-   },
-   "resolution": {
-    "1080p": 23,
-    "720p": 18,
-    "Unknown": 14
    }
   },
   {
    "date": "2026-12-07",
-   "activeMachines": 816,
    "activeMachines7d": 1821,
    "activeMachines28d": 3140,
    "activeMachines30d": 3217,
@@ -6438,10 +4496,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4928,
-   "debuggingMachines": 298,
-   "startups": 1556,
    "debugSessions": 6488,
-   "remoteControlToggles": 235,
    "editor": {
     "Visual Studio Code": 671,
     "Cursor": 98,
@@ -6454,16 +4509,6 @@
     "macOS": 429,
     "Windows": 320,
     "Linux": 71
-   },
-   "extensionVersion": {
-    "3.0.1": 726,
-    "2.67.0": 6,
-    "2.68.0": 5,
-    "2.66.4": 5,
-    "2.67.3": 5,
-    "2.60.1": 5,
-    "2.54.0": 5,
-    "Other": 62
    },
    "country": {
     "United States": 268,
@@ -6493,21 +4538,10 @@
     "Unknown": 124,
     "16.1": 22,
     "Other": 5
-   },
-   "debugConnection": {
-    "debugProtocol": 273,
-    "telnet": 35,
-    "Other": 2
-   },
-   "resolution": {
-    "1080p": 232,
-    "Unknown": 124,
-    "720p": 83
    }
   },
   {
    "date": "2026-12-08",
-   "activeMachines": 751,
    "activeMachines7d": 1781,
    "activeMachines28d": 3126,
    "activeMachines30d": 3228,
@@ -6517,10 +4551,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4950,
-   "debuggingMachines": 285,
-   "startups": 1459,
    "debugSessions": 5600,
-   "remoteControlToggles": 294,
    "editor": {
     "Visual Studio Code": 616,
     "Cursor": 91,
@@ -6533,12 +4564,6 @@
     "macOS": 396,
     "Windows": 293,
     "Linux": 66
-   },
-   "extensionVersion": {
-    "3.0.1": 672,
-    "2.60.1": 6,
-    "2.66.3": 5,
-    "Other": 69
    },
    "country": {
     "United States": 281,
@@ -6565,21 +4590,10 @@
     "Unknown": 106,
     "16.1": 15,
     "Other": 6
-   },
-   "debugConnection": {
-    "debugProtocol": 262,
-    "telnet": 31,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 207,
-    "Unknown": 106,
-    "720p": 84
    }
   },
   {
    "date": "2026-12-09",
-   "activeMachines": 832,
    "activeMachines7d": 1792,
    "activeMachines28d": 3127,
    "activeMachines30d": 3214,
@@ -6589,10 +4603,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4966,
-   "debuggingMachines": 305,
-   "startups": 1632,
    "debugSessions": 5651,
-   "remoteControlToggles": 262,
    "editor": {
     "Visual Studio Code": 710,
     "Cursor": 89,
@@ -6605,15 +4616,6 @@
     "macOS": 445,
     "Windows": 311,
     "Linux": 81
-   },
-   "extensionVersion": {
-    "3.0.1": 736,
-    "2.67.3": 9,
-    "2.67.0": 8,
-    "2.60.1": 6,
-    "2.68.0": 6,
-    "2.63.7": 5,
-    "Other": 64
    },
    "country": {
     "United States": 282,
@@ -6644,21 +4646,10 @@
     "Unknown": 104,
     "16.1": 22,
     "Other": 2
-   },
-   "debugConnection": {
-    "debugProtocol": 281,
-    "telnet": 31,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 230,
-    "Unknown": 104,
-    "720p": 90
    }
   },
   {
    "date": "2026-12-10",
-   "activeMachines": 749,
    "activeMachines7d": 1792,
    "activeMachines28d": 3096,
    "activeMachines30d": 3202,
@@ -6668,10 +4659,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 4982,
-   "debuggingMachines": 274,
-   "startups": 1460,
    "debugSessions": 5173,
-   "remoteControlToggles": 265,
    "editor": {
     "Visual Studio Code": 632,
     "Cursor": 76,
@@ -6684,11 +4672,6 @@
     "macOS": 420,
     "Windows": 262,
     "Linux": 70
-   },
-   "extensionVersion": {
-    "3.0.1": 668,
-    "2.67.0": 8,
-    "Other": 75
    },
    "country": {
     "United States": 270,
@@ -6717,21 +4700,10 @@
     "Unknown": 110,
     "16.1": 24,
     "Other": 4
-   },
-   "debugConnection": {
-    "debugProtocol": 252,
-    "telnet": 26,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 210,
-    "Unknown": 110,
-    "720p": 72
    }
   },
   {
    "date": "2026-12-11",
-   "activeMachines": 700,
    "activeMachines7d": 1766,
    "activeMachines28d": 3084,
    "activeMachines30d": 3203,
@@ -6741,10 +4713,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 5002,
-   "debuggingMachines": 259,
-   "startups": 1239,
    "debugSessions": 4965,
-   "remoteControlToggles": 221,
    "editor": {
     "Visual Studio Code": 597,
     "Cursor": 72,
@@ -6757,13 +4726,6 @@
     "macOS": 379,
     "Windows": 258,
     "Linux": 67
-   },
-   "extensionVersion": {
-    "3.0.1": 629,
-    "2.67.0": 6,
-    "2.68.0": 5,
-    "2.67.3": 5,
-    "Other": 57
    },
    "country": {
     "United States": 252,
@@ -6792,21 +4754,10 @@
     "Unknown": 95,
     "16.1": 26,
     "Other": 2
-   },
-   "debugConnection": {
-    "debugProtocol": 241,
-    "telnet": 23,
-    "Other": 1
-   },
-   "resolution": {
-    "1080p": 192,
-    "Unknown": 95,
-    "720p": 75
    }
   },
   {
    "date": "2026-12-12",
-   "activeMachines": 256,
    "activeMachines7d": 1781,
    "activeMachines28d": 3076,
    "activeMachines30d": 3166,
@@ -6816,10 +4767,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 5021,
-   "debuggingMachines": 52,
-   "startups": 509,
    "debugSessions": 840,
-   "remoteControlToggles": 16,
    "editor": {
     "Visual Studio Code": 212,
     "Cursor": 29,
@@ -6830,10 +4778,6 @@
     "Windows": 125,
     "macOS": 112,
     "Linux": 20
-   },
-   "extensionVersion": {
-    "3.0.1": 239,
-    "Other": 19
    },
    "country": {
     "United States": 95,
@@ -6852,20 +4796,10 @@
     "16.0": 46,
     "Unknown": 16,
     "Other": 6
-   },
-   "debugConnection": {
-    "debugProtocol": 44,
-    "telnet": 9
-   },
-   "resolution": {
-    "1080p": 34,
-    "720p": 19,
-    "Unknown": 16
    }
   },
   {
    "date": "2026-12-13",
-   "activeMachines": 215,
    "activeMachines7d": 1768,
    "activeMachines28d": 3063,
    "activeMachines30d": 3127,
@@ -6875,10 +4809,7 @@
    "activeMachines730d": null,
    "activeMachinesYtd": null,
    "activeMachinesAllTime": 5029,
-   "debuggingMachines": 35,
-   "startups": 388,
    "debugSessions": 710,
-   "remoteControlToggles": 12,
    "editor": {
     "Visual Studio Code": 186,
     "Cursor": 17,
@@ -6889,10 +4820,6 @@
     "Windows": 107,
     "macOS": 92,
     "Linux": 16
-   },
-   "extensionVersion": {
-    "3.0.1": 201,
-    "Other": 15
    },
    "country": {
     "United States": 79,
@@ -6907,15 +4834,6 @@
     "16.0": 33,
     "Unknown": 13,
     "Other": 1
-   },
-   "debugConnection": {
-    "debugProtocol": 31,
-    "Other": 4
-   },
-   "resolution": {
-    "1080p": 21,
-    "720p": 16,
-    "Unknown": 13
    }
   }
  ]

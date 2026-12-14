@@ -1,7 +1,8 @@
 // Copies the VS Code extension's daily usage aggregates from the private telemetry-archive repo into
 // data/telemetry/vscode-extension.json. telemetry-archive builds that file from its raw App Insights export with only
-// counts in it; this script only keeps the fields it knows and checks every value is a number, so an accidental change
-// over there can't leak anything into this public repo.
+// counts in it; this script only keeps the fields the site shows, checks every count is a number, checks every
+// breakdown value looks like a plain name seen on at least minMachines machines, and never prints a rejected value
+// (Actions logs on this public repo are public), so an accidental change over there can't leak anything here.
 //
 // Auth: TELEMETRY_ARCHIVE_TOKEN (CI mints one from the rokucommunity-bot app), else your `gh` login.
 //
@@ -15,12 +16,16 @@ import { root } from './vscode-common.mjs';
 const SOURCE = 'https://api.github.com/repos/rokucommunity/telemetry-archive/contents/aggregates/vscode-extension.json';
 const outFile = path.join(root, 'data', 'telemetry', 'vscode-extension.json');
 
+// Only what the site shows. telemetry-archive produces more (startups, extension versions, screen resolutions...);
+// those stay private unless a chart needs them, at which point add them here.
 const COUNTS = [
-    'activeMachines', 'activeMachines7d', 'activeMachines28d',
+    'activeMachines7d', 'activeMachines28d',
     'activeMachines30d', 'activeMachines90d', 'activeMachines182d', 'activeMachines365d', 'activeMachines730d', 'activeMachinesYtd', 'activeMachinesAllTime',
-    'debuggingMachines', 'startups', 'debugSessions', 'remoteControlToggles'
+    'debugSessions'
 ];
-const BREAKDOWNS = ['editor', 'os', 'extensionVersion', 'country', 'rokuOs', 'debugConnection', 'resolution'];
+const BREAKDOWNS = ['editor', 'os', 'country', 'rokuOs'];
+// breakdown values are names like "Visual Studio Code", "United States" or "15.3"; anything else is refused
+const VALUE_NAME = /^[\p{L}\p{N} .,'()&+-]{1,48}$/u;
 
 const fromIndex = process.argv.indexOf('--from');
 const source = fromIndex !== -1
@@ -32,7 +37,7 @@ if (!source) {
 
 const days = source.days.map(day => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day.date)) {
-        throw new Error(`Unexpected date ${JSON.stringify(day.date)}`);
+        throw new Error('A day in the aggregates has a malformed date');
     }
     const out = { date: day.date };
     for (const key of COUNTS) {
@@ -42,9 +47,13 @@ const days = source.days.map(day => {
     for (const key of BREAKDOWNS) {
         out[key] = {};
         for (const [value, n] of Object.entries(day[key] ?? {})) {
-            out[key][value] = count(n, `${day.date} ${key}.${value}`);
+            // the value itself is never echoed: if it's wrong it may be exactly what mustn't be published
+            if (!VALUE_NAME.test(value)) {
+                throw new Error(`${day.date} ${key} has a value that doesn't look like a plain name`);
+            }
+            out[key][value] = count(n, `${day.date} ${key} (one of its values)`);
             if (n < source.minMachines && value !== 'Other') {
-                throw new Error(`${day.date} ${key}.${value} has ${n} machines, under the ${source.minMachines} minimum`);
+                throw new Error(`${day.date} ${key} has a value on fewer than ${source.minMachines} machines`);
             }
         }
     }
@@ -59,7 +68,7 @@ function count(n, label, nullable = false) {
     if ((nullable && n === null) || (Number.isInteger(n) && n >= 0)) {
         return n;
     }
-    throw new Error(`Expected a count for ${label}, got ${JSON.stringify(n)}`);
+    throw new Error(`Expected a count for ${label}`);
 }
 
 async function download() {
