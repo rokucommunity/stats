@@ -433,7 +433,7 @@
         const out = [];
         for (let s = bucketStart(from, iv); s <= to; s = addDays(bucketEnd(s, iv), 1)) {
             const e = bucketEnd(s, iv);
-            out.push({ start: s < from ? from : s, end: e > to ? to : e, full: s >= from && e <= to, key: s });
+            out.push({ start: s < from ? from : s, end: e > to ? to : e, full: s >= from && e <= to, tail: s >= from && e > to, key: s, fullEnd: e });
         }
         return out;
     };
@@ -563,10 +563,27 @@
         const active = pkgs.filter(p => selected.has(p.name));
         $('pkg-summary').textContent = active.length === pkgs.length ? 'All packages' : `${active.length} of ${pkgs.length} packages`;
         const series = totalSeries(active);
-        const bs = buckets(r.from, r.to, iv).filter((b, i, all) => b.full || all.length < 3);
+        // the still-running last bucket is kept: drawn as what we have so far, plus a projection of the rest
+        const bs = buckets(r.from, r.to, iv).filter((b, i, all) => b.full || b.tail || all.length < 3);
         const values = bs.map(b => npmSum(series, b.start, b.end));
+        // projection = average daily downloads over the last 14 days (two whole weeks, so weekends don't skew it) x days left.
+        // Skipped while the bucket is too young for a rate to mean anything.
+        const rate = npmSum(series, addDays(r.to, -13), r.to) / 14;
+        const projected = bs.map(b => {
+            if (!b.tail || iv === 'day') return null;
+            const elapsed = daysBetween(b.start, b.end) + 1, left = daysBetween(b.end, b.fullEnd);
+            return elapsed < (iv === 'month' ? 7 : 4) ? null : rate * left;
+        });
+        const tailIdx = bs.findIndex(b => b.tail);
+        // the trend compares like with like: the running bucket counts at its projected total, or is left out when there's no projection
+        const trendVals = values.map((v, i) => i !== tailIdx ? v : projected[i] === null ? null : v + projected[i]);
         const win = { day: 7, week: 4, month: 3 }[iv];
-        const trend = values.map((_, i) => i < win - 1 ? null : values.slice(i - win + 1, i + 1).reduce((s, v) => s + v, 0) / win);
+        const trend = trendVals.map((_, i) => {
+            const w = i < win - 1 ? null : trendVals.slice(i - win + 1, i + 1);
+            return !w || w.includes(null) ? null : w.reduce((s, v) => s + v, 0) / win;
+        });
+        const ghost = projected.map(p => p ?? 0);
+        const part = i => i === tailIdx;
         $('npm-chart-title').textContent = `${{ day: 'Daily', week: 'Weekly', month: 'Monthly' }[iv]} downloads`;
         $('npm-sub').textContent = `${compact(npmSum(series, r.from, r.to))} downloads ${r.phrase}${active.length < pkgs.length ? ` from ${active.length} selected packages` : ''}.`;
         draw('npm-chart', {
@@ -574,16 +591,31 @@
                 labels: bs.map(b => bucketLabel(b, iv)),
                 datasets: [
                     { type: 'line', label: 'Trend', data: trend, borderColor: '#d3f9f4', borderWidth: 2.5, pointRadius: 0, tension: .35, order: 0 },
-                    { type: 'bar', label: 'Downloads', data: values, backgroundColor: soft(C.npm, .5), hoverBackgroundColor: soft(C.npm, .8), borderRadius: 3, order: 1 }
+                    { type: 'bar', label: 'Downloads', data: values, backgroundColor: ctx => soft(C.npm, part(ctx.dataIndex) ? .3 : .5), hoverBackgroundColor: ctx => soft(C.npm, part(ctx.dataIndex) ? .5 : .8), borderRadius: 3, order: 1, stack: 'dl' },
+                    { type: 'bar', label: 'Projected', data: ghost, backgroundColor: soft(C.npm, .12), hoverBackgroundColor: soft(C.npm, .2), borderColor: soft(C.npm, .6), borderWidth: { top: 1.5, left: 0, right: 0, bottom: 0 }, borderDash: [4, 3], borderRadius: 3, order: 1, stack: 'dl' }
                 ]
             },
             options: baseOptions({
                 plugins: {
                     legend: { display: false },
-                    tooltip: { padding: 10, usePointStyle: true, callbacks: {
-                        title: items => { const b = bs[items[0].dataIndex]; return iv === 'day' ? nice(b.start) : `${nice(b.start)} – ${nice(b.end)}`; },
-                        label: item => `${item.dataset.label}: ${fmt(item.raw ?? 0)}`
-                    } }
+                    tooltip: { padding: 10, usePointStyle: true,
+                        // the projected segment is folded into the Downloads row's tooltip rather than listed twice
+                        filter: item => item.dataset.label !== 'Projected',
+                        callbacks: {
+                            title: items => {
+                                const b = bs[items[0].dataIndex], sofar = part(items[0].dataIndex) ? ` (${iv} to date)` : '';
+                                return iv === 'day' ? nice(b.start) : `${nice(b.start)} – ${nice(b.end)}${sofar}`;
+                            },
+                            label: item => `${item.dataset.label}: ${fmt(item.raw ?? 0)}`,
+                            afterBody: items => {
+                                const i = items[0].dataIndex;
+                                return projected[i] === null ? '' : `Projected ${iv} total: ~${fmt(values[i] + projected[i])}`;
+                            }
+                        } }
+                },
+                scales: {
+                    x: { stacked: true, grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
+                    y: { stacked: true, beginAtZero: true, border: { display: false }, ticks: { callback: v => compact(v), maxTicksLimit: 6 } }
                 }
             })
         }, eventMarks(bs));
