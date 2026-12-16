@@ -161,12 +161,12 @@
       "source": "marketplace-api"
     },
     "2026-12-16": {
-      "installs": 62644,
-      "updateCount": 551397,
-      "downloadCount": 44911,
+      "installs": 62663,
+      "updateCount": 551409,
+      "downloadCount": 44913,
       "ratingCount": 17,
       "averageRating": 4.882,
-      "openVsxDownloads": 90355,
+      "openVsxDownloads": 90360,
       "source": "marketplace-api"
     }
   },
