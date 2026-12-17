@@ -4904,13 +4904,13 @@
    "debugSessions": 5028,
    "editor": {
     "Visual Studio Code": 655,
-    "Cursor": 87,
+    "Cursor": 88,
     "Kiro": 25,
     "Antigravity IDE": 23,
     "Other": 6
    },
    "os": {
-    "macOS": 432,
+    "macOS": 433,
     "Windows": 291,
     "Linux": 74
    },
@@ -4923,8 +4923,8 @@
     "Ukraine": 28,
     "Mexico": 26,
     "Pakistan": 15,
+    "Colombia": 12,
     "Spain": 12,
-    "Colombia": 11,
     "Serbia": 11,
     "Poland": 10,
     "Argentina": 10,
@@ -4942,6 +4942,60 @@
     "16.1": 29,
     "15.3": 7,
     "Other": 3
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "activeMachines7d": 1759,
+   "activeMachines28d": 3026,
+   "activeMachines30d": 3139,
+   "activeMachines90d": 4981,
+   "activeMachines182d": null,
+   "activeMachines365d": null,
+   "activeMachines730d": null,
+   "activeMachinesYtd": null,
+   "activeMachinesAllTime": 5101,
+   "debugSessions": 4486,
+   "editor": {
+    "Visual Studio Code": 615,
+    "Cursor": 83,
+    "Kiro": 23,
+    "Antigravity IDE": 11,
+    "Other": 6
+   },
+   "os": {
+    "macOS": 401,
+    "Windows": 271,
+    "Linux": 71
+   },
+   "country": {
+    "United States": 266,
+    "India": 152,
+    "United Kingdom": 53,
+    "Brazil": 37,
+    "Canada": 34,
+    "Mexico": 26,
+    "Ukraine": 25,
+    "Pakistan": 12,
+    "Poland": 12,
+    "Colombia": 11,
+    "Serbia": 9,
+    "Spain": 9,
+    "Argentina": 9,
+    "Netherlands": 8,
+    "Vietnam": 7,
+    "China": 5,
+    "Hong Kong": 5,
+    "Australia": 5,
+    "Turkey": 5,
+    "France": 5,
+    "Other": 87
+   },
+   "rokuOs": {
+    "16.0": 230,
+    "Unknown": 93,
+    "16.1": 31,
+    "Other": 5
    }
   }
  ]
