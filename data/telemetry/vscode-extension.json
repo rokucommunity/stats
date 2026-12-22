@@ -5185,6 +5185,61 @@
     "Unknown": 17,
     "Other": 2
    }
+  },
+  {
+   "date": "2026-12-21",
+   "activeMachines7d": 1698,
+   "activeMachines28d": 2998,
+   "activeMachines30d": 3079,
+   "activeMachines90d": 4960,
+   "activeMachines182d": null,
+   "activeMachines365d": null,
+   "activeMachines730d": null,
+   "activeMachinesYtd": null,
+   "activeMachinesAllTime": 5194,
+   "debugSessions": 4448,
+   "editor": {
+    "Visual Studio Code": 560,
+    "Cursor": 52,
+    "Antigravity IDE": 18,
+    "Kiro": 11,
+    "Other": 4
+   },
+   "os": {
+    "macOS": 319,
+    "Windows": 269,
+    "Linux": 56
+   },
+   "country": {
+    "United States": 199,
+    "India": 155,
+    "Brazil": 37,
+    "United Kingdom": 29,
+    "Canada": 27,
+    "Ukraine": 23,
+    "Mexico": 15,
+    "Colombia": 14,
+    "Pakistan": 11,
+    "Argentina": 10,
+    "France": 9,
+    "Poland": 9,
+    "Spain": 8,
+    "Serbia": 8,
+    "Portugal": 7,
+    "Netherlands": 6,
+    "Morocco": 6,
+    "Turkey": 6,
+    "Chile": 5,
+    "Armenia": 5,
+    "Other": 82
+   },
+   "rokuOs": {
+    "16.0": 179,
+    "Unknown": 81,
+    "16.1": 15,
+    "15.3": 5,
+    "Other": 1
+   }
   }
  ]
 }
