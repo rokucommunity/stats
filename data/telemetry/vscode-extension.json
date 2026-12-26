@@ -5392,6 +5392,43 @@
     "16.1": 9,
     "Other": 3
    }
+  },
+  {
+   "date": "2026-12-25",
+   "activeMachines7d": 1327,
+   "activeMachines28d": 2927,
+   "activeMachines30d": 3007,
+   "activeMachines90d": 4923,
+   "activeMachines182d": null,
+   "activeMachines365d": null,
+   "activeMachines730d": null,
+   "activeMachinesYtd": null,
+   "activeMachinesAllTime": 5241,
+   "debugSessions": 663,
+   "editor": {
+    "Visual Studio Code": 131,
+    "Cursor": 22,
+    "Other": 6
+   },
+   "os": {
+    "Windows": 81,
+    "macOS": 64,
+    "Linux": 15
+   },
+   "country": {
+    "United States": 43,
+    "India": 30,
+    "Brazil": 9,
+    "Canada": 9,
+    "Serbia": 7,
+    "Pakistan": 6,
+    "Other": 59
+   },
+   "rokuOs": {
+    "16.0": 36,
+    "Unknown": 18,
+    "Other": 2
+   }
   }
  ]
 }

@@ -249,6 +249,15 @@
       "averageRating": 4.882,
       "openVsxDownloads": 90491,
       "source": "marketplace-api"
+    },
+    "2026-12-26": {
+      "installs": 62768,
+      "updateCount": 551529,
+      "downloadCount": 44939,
+      "ratingCount": 17,
+      "averageRating": 4.882,
+      "openVsxDownloads": 90501,
+      "source": "marketplace-api"
     }
   },
   "releases": [
